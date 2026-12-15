@@ -1,7 +1,139 @@
-// EKASTU Safety Theme - SCSS variable overrides
-$sw-color-brand-primary: #32A068;
-$sw-color-brand-secondary: #000000;
-$sw-background-color: #f7f8f5;
-$sw-border-color: #e5e7eb;
-$sw-font-family-base: 'DM Sans', sans-serif;
-$sw-font-family-headline: 'Space Grotesk', sans-serif;
+// EKASTU Safety Theme – variable fallbacks
+//
+// Every value used by the theme comes from the theme configuration
+// (Administration > Content > Themes > EKASTU Safety Theme), which Shopware
+// injects as SCSS variables BEFORE this file. All declarations below use
+// !default, so they only apply if a variable was not injected
+// (e.g. before `theme:refresh` has registered a newly added field).
+// Keep these in sync with the defaults in theme.json.
+
+// Colors
+$sw-color-brand-primary: #32A068 !default;
+$sw-color-brand-secondary: #000000 !default;
+$sw-background-color: #f7f8f5 !default;
+$sw-border-color: #e5e7eb !default;
+$sw-text-color: #111827 !default;
+
+// Font families
+$sw-font-family-base: 'DM Sans', sans-serif !default;
+$sw-font-family-headline: 'Space Grotesk', sans-serif !default;
+
+// Typography – font sizes
+$ekastu-fs-h1-mobile: 40px !default;
+$ekastu-fs-h1-tablet: clamp(40px, 10vw, 56px) !default;
+$ekastu-fs-h1-desktop: clamp(44px, 6vw, 80px) !default;
+$ekastu-fs-h2-mobile: clamp(22px, 6vw, 26px) !default;
+$ekastu-fs-h2-tablet: clamp(28px, 3.5vw, 36px) !default;
+$ekastu-fs-h2-desktop: clamp(28px, 2.5vw, 36px) !default;
+$ekastu-fs-h3-mobile: clamp(16px, 4.5vw, 20px) !default;
+$ekastu-fs-h3-tablet: clamp(17px, 2.2vw, 22px) !default;
+$ekastu-fs-h3-desktop: clamp(17px, 1.7vw, 24px) !default;
+$ekastu-fs-h4-mobile: clamp(13px, 3.5vw, 14px) !default;
+$ekastu-fs-h4-tablet: clamp(13px, 1.4vw, 14px) !default;
+$ekastu-fs-h4-desktop: clamp(13px, 1vw, 14px) !default;
+$ekastu-fs-content-mobile: clamp(14px, 3.8vw, 15px) !default;
+$ekastu-fs-content-tablet: clamp(15px, 1.6vw, 16px) !default;
+$ekastu-fs-content-desktop: clamp(15px, 1.1vw, 16px) !default;
+$ekastu-fs-button-mobile: clamp(13px, 3.5vw, 15px) !default;
+$ekastu-fs-button-tablet: clamp(13px, 1.5vw, 15px) !default;
+$ekastu-fs-button-desktop: clamp(13px, 1.1vw, 15px) !default;
+$ekastu-fs-pdp-h1-mobile: 20px !default;
+$ekastu-fs-pdp-h1-tablet: 22px !default;
+$ekastu-fs-pdp-h1-desktop: 28px !default;
+$ekastu-fs-plp-h1-desktop: 32px !default;
+$ekastu-fs-about-h2-desktop: clamp(42px, 5vw, 68px) !default;
+
+// Buttons
+$ekastu-btn-primary-bg: #32A068 !default;
+$ekastu-btn-primary-color: #ffffff !default;
+$ekastu-btn-primary-hover-bg: #333333 !default;
+$ekastu-btn-primary-hover-color: #ffffff !default;
+$ekastu-btn-revoke-hover-bg: #288053 !default;
+$ekastu-btn-cart-bg: #28a745 !default;
+$ekastu-btn-cart-hover-bg: #218838 !default;
+$ekastu-btn-secondary-bg: #000000 !default;
+$ekastu-btn-secondary-color: #ffffff !default;
+$ekastu-btn-secondary-hover-bg: #222222 !default;
+$ekastu-btn-secondary-hover-color: #ffffff !default;
+$ekastu-btn-dark-bg: #1a2920 !default;
+$ekastu-btn-dark-hover-bg: #243530 !default;
+$ekastu-btn-text-transform: none !default;
+$ekastu-btn-letter-spacing: normal !default;
+
+// Layout
+$ekastu-container-max-width: 1240px !default;
+$ekastu-container-gutter-desktop: 24px !default;
+$ekastu-container-gutter-tablet: 16px !default;
+$ekastu-container-gutter-mobile: 12px !default;
+$ekastu-section-spacing-mobile: clamp(48px, 13vw, 64px) !default;
+$ekastu-section-spacing-tablet: clamp(56px, 7.5vw, 80px) !default;
+$ekastu-section-spacing-desktop: clamp(56px, 5.5vw, 88px) !default;
+
+// Breakpoints from the styling specification
+$ekastu-bp-tablet: 1024px;
+$ekastu-bp-tablet-small: 768px;
+$ekastu-bp-mobile: 480px;
+
+// Shared helpers
+@mixin ekastu-tablet {
+    @media (max-width: $ekastu-bp-tablet) {
+        @content;
+    }
+}
+
+@mixin ekastu-tablet-small {
+    @media (max-width: $ekastu-bp-tablet-small) {
+        @content;
+    }
+}
+
+@mixin ekastu-mobile {
+    @media (max-width: $ekastu-bp-mobile) {
+        @content;
+    }
+}
+
+// Responsive font size: desktop > tablet > mobile
+@mixin ekastu-font-size($desktop, $tablet, $mobile) {
+    font-size: $desktop;
+
+    @include ekastu-tablet {
+        font-size: $tablet;
+    }
+
+    @include ekastu-mobile {
+        font-size: $mobile;
+    }
+}
+
+@mixin ekastu-container {
+    width: min(#{$ekastu-container-max-width}, calc(100% - #{$ekastu-container-gutter-desktop} * 2));
+    max-width: $ekastu-container-max-width;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+
+    @include ekastu-tablet-small {
+        width: min(#{$ekastu-container-max-width}, calc(100% - #{$ekastu-container-gutter-tablet} * 2));
+    }
+
+    @include ekastu-mobile {
+        width: min(#{$ekastu-container-max-width}, calc(100% - #{$ekastu-container-gutter-mobile} * 2));
+    }
+}
+
+@mixin ekastu-section-spacing {
+    padding-top: $ekastu-section-spacing-desktop;
+    padding-bottom: $ekastu-section-spacing-desktop;
+
+    @include ekastu-tablet {
+        padding-top: $ekastu-section-spacing-tablet;
+        padding-bottom: $ekastu-section-spacing-tablet;
+    }
+
+    @include ekastu-mobile {
+        padding-top: $ekastu-section-spacing-mobile;
+        padding-bottom: $ekastu-section-spacing-mobile;
+    }
+}

@@ -9,5 +9,190 @@
                 }
             }
         }
+    },
+    "sw-theme": {
+        "EkastuSafetyTheme": {
+            "default": {
+                "ekastuButtons": {
+                    "label": "Buttons",
+                    "default": {
+                        "ekastu-btn-primary-bg": {
+                            "label": "Primär Hintergrund (.btn-primary / .btn-green / .btn-revoke)"
+                        },
+                        "ekastu-btn-primary-color": {
+                            "label": "Primär Textfarbe"
+                        },
+                        "ekastu-btn-primary-hover-bg": {
+                            "label": "Primär Hover Hintergrund (.btn-primary / .btn-green)"
+                        },
+                        "ekastu-btn-primary-hover-color": {
+                            "label": "Primär Hover Textfarbe"
+                        },
+                        "ekastu-btn-revoke-hover-bg": {
+                            "label": "Revoke-Button Hover Hintergrund (.btn-revoke)"
+                        },
+                        "ekastu-btn-cart-bg": {
+                            "label": "In den Warenkorb Hintergrund (.btn-buy / .btn-add-cart-full)"
+                        },
+                        "ekastu-btn-cart-hover-bg": {
+                            "label": "In den Warenkorb Hover Hintergrund"
+                        },
+                        "ekastu-btn-secondary-bg": {
+                            "label": "Sekundär Hintergrund (.btn-secondary / .btn-black)"
+                        },
+                        "ekastu-btn-secondary-color": {
+                            "label": "Sekundär Textfarbe"
+                        },
+                        "ekastu-btn-secondary-hover-bg": {
+                            "label": "Sekundär Hover Hintergrund (.btn-secondary / .btn-black)"
+                        },
+                        "ekastu-btn-secondary-hover-color": {
+                            "label": "Sekundär Hover Textfarbe"
+                        },
+                        "ekastu-btn-dark-bg": {
+                            "label": "Dunkler Button Hintergrund (.btn-dark)"
+                        },
+                        "ekastu-btn-dark-hover-bg": {
+                            "label": "Dunkler Button Hover Hintergrund (.btn-dark)"
+                        },
+                        "ekastu-btn-text-transform": {
+                            "label": "Text-Transformation (alle Buttons)"
+                        },
+                        "ekastu-btn-letter-spacing": {
+                            "label": "Zeichenabstand (alle Buttons)"
+                        }
+                    }
+                },
+                "ekastuLayout": {
+                    "label": "Layout",
+                    "default": {
+                        "ekastu-container-max-width": {
+                            "label": "Container maximale Breite",
+                            "helpText": "Seitenweiter Container. Breite = min(max. Breite, 100% - 2 × Seitenabstand); Padding 0; Margin 0 auto."
+                        },
+                        "ekastu-container-gutter-desktop": {
+                            "label": "Container Seitenabstand – Desktop"
+                        },
+                        "ekastu-container-gutter-tablet": {
+                            "label": "Container Seitenabstand – Tablet (≤ 768px)"
+                        },
+                        "ekastu-container-gutter-mobile": {
+                            "label": "Container Seitenabstand – Mobil (≤ 480px)"
+                        },
+                        "ekastu-section-spacing-mobile": {
+                            "label": "Sektion vertikales Padding – Mobil (≤ 480px)",
+                            "helpText": "Vorgabe: 48px–64px"
+                        },
+                        "ekastu-section-spacing-tablet": {
+                            "label": "Sektion vertikales Padding – Tablet (≤ 1024px)",
+                            "helpText": "Vorgabe: 56px–80px"
+                        },
+                        "ekastu-section-spacing-desktop": {
+                            "label": "Sektion vertikales Padding – Desktop (> 1024px)",
+                            "helpText": "Vorgabe: 56px–88px"
+                        }
+                    }
+                },
+                "typography": {
+                    "ekastuTypoH1": {
+                        "ekastu-fs-h1-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-h1-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-h1-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "H1 Schriftgröße"
+                    },
+                    "ekastuTypoH2": {
+                        "ekastu-fs-h2-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-h2-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-h2-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "H2 Schriftgröße"
+                    },
+                    "ekastuTypoH3": {
+                        "ekastu-fs-h3-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-h3-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-h3-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "H3 Schriftgröße"
+                    },
+                    "ekastuTypoH4": {
+                        "ekastu-fs-h4-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-h4-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-h4-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "H4 Schriftgröße"
+                    },
+                    "ekastuTypoContent": {
+                        "ekastu-fs-content-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-content-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-content-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Fließtext Schriftgröße"
+                    },
+                    "ekastuTypoButton": {
+                        "ekastu-fs-button-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-button-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-button-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Button Schriftgröße"
+                    },
+                    "ekastuTypoPdpH1": {
+                        "ekastu-fs-pdp-h1-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-fs-pdp-h1-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-fs-pdp-h1-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Produktseite H1 Schriftgröße"
+                    },
+                    "ekastuTypoPlpH1": {
+                        "ekastu-fs-plp-h1-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Kategorieseite (PLP) H1 Schriftgröße"
+                    },
+                    "ekastuTypoAboutH2": {
+                        "ekastu-fs-about-h2-desktop": {
+                            "label": "Desktop (> 1024px)",
+                            "helpText": "Gilt für H2-Überschriften in CMS-Sektionen mit der CSS-Klasse \"ekastu-page-about\"."
+                        },
+                        "label": "Über-uns-Seite H2 Schriftgröße"
+                    }
+                }
+            }
+        }
     }
 }
