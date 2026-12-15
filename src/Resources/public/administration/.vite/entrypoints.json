@@ -1,0 +1,34 @@
+{
+  "base": "/bundles/ekastusafetytheme/administration/",
+  "entryPoints": {
+    "ekastu-safety-theme": {
+      "css": [],
+      "dynamic": [
+        "/bundles/ekastusafetytheme/administration/assets/index-Dcs9bvEK.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-HwR6A4tm.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-DH8uTBT2.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-CdQ2Gutk.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-DHfbrDn7.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-BM0D8YOD.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-BFqAtr1u.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-CUVze2Es.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-BDJVe3kV.js",
+        "/bundles/ekastusafetytheme/administration/assets/index-BPTN_yuE.js"
+      ],
+      "js": [
+        "/bundles/ekastusafetytheme/administration/assets/ekastu-safety-theme-B_teVHXT.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

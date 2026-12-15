@@ -1,0 +1,22 @@
+{% block sw_cms_el_ekastu_features %}
+<div class="sw-cms-el-ekastu-features">
+    <div class="sw-cms-el-ekastu-features__header">
+        <h2>{{ element.config.heading.value }}</h2>
+        <p>{{ element.config.bodyText.value }}</p>
+    </div>
+    <div
+        class="sw-cms-el-ekastu-features__grid"
+        :style="gridStyle"
+    >
+        <div
+            v-for="(card, index) in element.config.cards.value"
+            :key="index"
+            class="sw-cms-el-ekastu-features__card"
+        >
+            <div class="sw-cms-el-ekastu-features__icon">●</div>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.text }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

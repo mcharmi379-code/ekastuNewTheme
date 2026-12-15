@@ -1,0 +1,89 @@
+.sw-cms-el-ekastu-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px;
+    background: linear-gradient(90deg, #27945c 0%, #63c18c 70%, #f7f8f5 100%);
+    color: #fff;
+    border-radius: 8px;
+
+    &__subheading,
+    &__expertise {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    &__heading {
+        font-size: 26px;
+        line-height: 1.1;
+        font-weight: 700;
+        margin: 0 0 16px;
+        color: #fff;
+    }
+
+    &__btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    &__pointers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        font-size: 12px;
+
+        strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+    }
+
+    &__right {
+        display: grid;
+        grid-template-columns: 1fr;
+        background: #fff;
+        padding: 8px;
+        border-radius: 10px;
+    }
+
+    &__main-img,
+    &__sub-img {
+        background: #f3f4f6;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        overflow: hidden;
+        font-size: 11px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    &__main-img {
+        min-height: 180px;
+
+        &.has-image {
+            min-height: 0;
+            background: transparent;
+        }
+    }
+
+    &__sub-imgs {
+        display: grid;
+        grid-template-rows: repeat(3, 1fr);
+        gap: 8px;
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "ekastu/safety-theme",
+    "description": "EKASTU Safety Storefront Theme for Shopware 6.7",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "version": "1.0.0",
+    "autoload": {
+        "psr-4": {
+            "EkastuSafetyTheme\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "EkastuSafetyTheme\\EkastuSafetyTheme",
+        "label": {
+            "de-DE": "EKASTU Safety Theme",
+            "en-GB": "EKASTU Safety Theme"
+        }
+    }
+}

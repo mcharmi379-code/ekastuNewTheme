@@ -1,0 +1,348 @@
+body {
+    background-color: $sw-background-color;
+    font-family: $sw-font-family-base;
+    font-size: 15px;
+    line-height: 1.5;
+
+    @media (max-width: 480px) {
+        font-size: 14px;
+    }
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: $sw-font-family-headline;
+}
+
+.ekastu-hero {
+    background: linear-gradient(90deg, $sw-color-brand-primary 0%, rgba($sw-color-brand-primary, 0.8) 65%, $sw-background-color 100%);
+    color: #ffffff;
+    padding: 72px 0;
+
+    @media (max-width: 1024px) {
+        padding: 64px 0;
+    }
+
+    @media (max-width: 480px) {
+        padding: 48px 0;
+    }
+
+    &__container {
+        width: min(1240px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-left: 0;
+        padding-right: 0;
+
+        @media (max-width: 768px) {
+            width: min(1240px, calc(100% - 32px));
+        }
+
+        @media (max-width: 480px) {
+            width: min(1240px, calc(100% - 24px));
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 40px;
+        align-items: center;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+    }
+
+    &__subheading,
+    &__expertise {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        margin: 0 0 18px;
+    }
+
+    &__line {
+        display: inline-block;
+        width: 24px;
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.75);
+    }
+
+    &__heading {
+        font-family: $sw-font-family-headline;
+        font-size: clamp(44px, 6vw, 80px);
+        font-weight: 700;
+        line-height: 1.05;
+        color: #ffffff;
+        margin: 0 0 28px;
+
+        @media (max-width: 1024px) {
+            font-size: clamp(40px, 10vw, 56px);
+        }
+
+        @media (max-width: 480px) {
+            font-size: 40px;
+            margin-bottom: 22px;
+        }
+    }
+
+    &__actions {
+        margin-bottom: 28px;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: 0;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+
+        &:hover,
+        &:focus {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+    }
+
+    &__pointers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+        @media (max-width: 480px) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+    }
+
+    &__pointer-title {
+        font-family: $sw-font-family-headline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+    }
+
+    &__pointer-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    &__gallery {
+        min-width: 0;
+    }
+
+    // The card wraps the uploaded image: it takes the full column width and its
+    // height follows the image's own aspect ratio, so any image fits without gaps.
+    &__gallery-card {
+        display: block;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 10px;
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    &__main-image,
+    &__sub-image {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    &__main-image {
+        line-height: 0;
+
+        // Placeholder only while no image is selected
+        &:empty {
+            min-height: 360px;
+            background-color: #f3f4f6;
+
+            @media (max-width: 1024px) {
+                min-height: 280px;
+            }
+
+            @media (max-width: 480px) {
+                min-height: 220px;
+            }
+        }
+    }
+
+    &__sub-images {
+        display: grid;
+        grid-template-rows: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+}
+
+.ekastu-features {
+    padding: 72px 0;
+    background-color: #ffffff;
+
+    @media (max-width: 1024px) {
+        padding: 64px 0;
+    }
+
+    @media (max-width: 480px) {
+        padding: 48px 0;
+    }
+
+    &__container {
+        width: min(1240px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-left: 0;
+        padding-right: 0;
+
+        @media (max-width: 768px) {
+            width: min(1240px, calc(100% - 32px));
+        }
+
+        @media (max-width: 480px) {
+            width: min(1240px, calc(100% - 24px));
+        }
+    }
+
+    &__header {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 48px;
+    }
+
+    &__heading {
+        font-family: $sw-font-family-headline;
+        font-size: 34px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 14px;
+
+        @media (max-width: 1024px) {
+            font-size: 30px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 24px;
+        }
+    }
+
+    &__body {
+        font-family: $sw-font-family-base;
+        font-size: 16px;
+        color: #4b5563;
+        margin: 0;
+
+        @media (max-width: 480px) {
+            font-size: 14px;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(var(--ekastu-cards-per-row, 5), 1fr);
+        gap: 20px;
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+
+    &__card {
+        position: relative;
+        background-color: #ffffff;
+        border: 1px solid $sw-border-color;
+        border-radius: 16px;
+        padding: 28px 22px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 3px;
+            background-color: $sw-color-brand-primary;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px #0000000a;
+
+            &::before {
+                opacity: 1;
+            }
+
+            .ekastu-features__icon {
+                transform: scale(1.05) rotate(-5deg);
+                background: $sw-color-brand-primary;
+                color: #ffffff;
+            }
+        }
+    }
+
+    &__icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background-color: rgba($sw-color-brand-primary, 0.1);
+        color: $sw-color-brand-primary;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    &__card-title {
+        font-family: $sw-font-family-headline;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #111827;
+        margin: 0 0 10px;
+
+        @media (max-width: 1024px) {
+            font-size: 18px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 17px;
+        }
+    }
+
+    &__card-text {
+        font-family: $sw-font-family-base;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #4b5563;
+        margin: 0;
+
+        @media (max-width: 480px) {
+            font-size: 14px;
+        }
+    }
+}

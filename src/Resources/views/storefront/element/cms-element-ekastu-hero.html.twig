@@ -1,0 +1,90 @@
+{% block element_ekastu_hero %}
+    {% set config = element.fieldConfig.elements %}
+    {% set backgroundColor = config.backgroundColor.value|default('#32A068') %}
+    {% set subheading = config.subheading.value|default('') %}
+    {% set heading = config.heading.value|default('') %}
+    {% set buttonBgColor = config.buttonBgColor.value|default('#000000') %}
+    {% set buttonTextColor = config.buttonTextColor.value|default('#ffffff') %}
+    {% set buttonLabel = config.buttonLabel.value|default('') %}
+    {% set buttonUrl = config.buttonUrl.value|default('#') %}
+    {% set buttonNewTab = config.buttonNewTab.value|default(false) %}
+    {% set expertiseSubheading = config.expertiseSubheading.value|default('') %}
+
+    {% set mainImage = element.data.mainImage ?? null %}
+
+    <section
+        class="ekastu-hero"
+        style="background: linear-gradient(90deg, {{ backgroundColor }} 0%, {{ backgroundColor }}cc 65%, #f7f8f5 100%);"
+    >
+        <div class="ekastu-hero__container">
+            <div class="ekastu-hero__grid">
+                <div class="ekastu-hero__content">
+                    {% if subheading %}
+                        <p class="ekastu-hero__subheading">
+                            <span class="ekastu-hero__line" aria-hidden="true"></span>
+                            {{ subheading }}
+                        </p>
+                    {% endif %}
+
+                    {% if heading %}
+                        <h1 class="ekastu-hero__heading">{{ heading }}</h1>
+                    {% endif %}
+
+                    {% if buttonLabel %}
+                        <div class="ekastu-hero__actions">
+                            <a
+                                href="{{ buttonUrl }}"
+                                class="ekastu-hero__btn"
+                                style="background-color: {{ buttonBgColor }}; color: {{ buttonTextColor }};"
+                                {% if buttonNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                            >
+                                <span>{{ buttonLabel }}</span>
+                                <span class="ekastu-hero__btn-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if expertiseSubheading %}
+                        <p class="ekastu-hero__expertise">
+                            <span class="ekastu-hero__line" aria-hidden="true"></span>
+                            {{ expertiseSubheading }}
+                        </p>
+                    {% endif %}
+
+                    <div class="ekastu-hero__pointers">
+                        {% for i in 1..3 %}
+                            {% set pTitle = attribute(config, 'pointer' ~ i ~ 'Title').value|default('') %}
+                            {% set pText = attribute(config, 'pointer' ~ i ~ 'Text').value|default('') %}
+                            {% if pTitle or pText %}
+                                <div class="ekastu-hero__pointer">
+                                    {% if pTitle %}
+                                        <div class="ekastu-hero__pointer-title">{{ pTitle }}</div>
+                                    {% endif %}
+                                    {% if pText %}
+                                        <div class="ekastu-hero__pointer-text">{{ pText }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="ekastu-hero__gallery">
+                    <div class="ekastu-hero__gallery-card">
+                        <div class="ekastu-hero__main-image">
+                            {%- if mainImage %}
+                                {% sw_thumbnails 'ekastu-hero-main' with {
+                                    media: mainImage,
+                                    attributes: {
+                                        class: 'ekastu-hero__img',
+                                        alt: mainImage.translated.alt|default(heading)
+                                    }
+                                } %}
+                            {% endif -%}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

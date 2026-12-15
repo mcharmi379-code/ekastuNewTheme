@@ -1,0 +1,44 @@
+{% block sw_cms_el_ekastu_hero %}
+<div class="sw-cms-el-ekastu-hero" :style="heroStyle">
+    <div class="sw-cms-el-ekastu-hero__left">
+        <div class="sw-cms-el-ekastu-hero__subheading">
+            — {{ element.config.subheading.value }}
+        </div>
+        <h1 class="sw-cms-el-ekastu-hero__heading">
+            {{ element.config.heading.value }}
+        </h1>
+        <div
+            class="sw-cms-el-ekastu-hero__btn"
+            :style="buttonStyle"
+        >
+            {{ element.config.buttonLabel.value }} →
+        </div>
+        <div class="sw-cms-el-ekastu-hero__expertise">
+            — {{ element.config.expertiseSubheading.value }}
+        </div>
+        <div class="sw-cms-el-ekastu-hero__pointers">
+            <div class="sw-cms-el-ekastu-hero__pointer">
+                <strong>{{ element.config.pointer1Title.value }}</strong>
+                <span>{{ element.config.pointer1Text.value }}</span>
+            </div>
+            <div class="sw-cms-el-ekastu-hero__pointer">
+                <strong>{{ element.config.pointer2Title.value }}</strong>
+                <span>{{ element.config.pointer2Text.value }}</span>
+            </div>
+            <div class="sw-cms-el-ekastu-hero__pointer">
+                <strong>{{ element.config.pointer3Title.value }}</strong>
+                <span>{{ element.config.pointer3Text.value }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="sw-cms-el-ekastu-hero__right">
+        <div
+            class="sw-cms-el-ekastu-hero__main-img"
+            :class="{ 'has-image': mainImageUrl }"
+        >
+            <img v-if="mainImageUrl" :src="mainImageUrl" alt="Hero Image">
+            <span v-else>Image</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

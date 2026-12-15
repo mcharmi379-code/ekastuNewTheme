@@ -1,0 +1,102 @@
+{
+    "name": "EKASTU Safety Theme",
+    "author": "EKASTU Safety",
+    "views": [
+        "@Storefront",
+        "@Plugins",
+        "@EkastuSafetyTheme"
+    ],
+    "style": [
+        "app/storefront/src/scss/overrides.scss",
+        "@Storefront",
+        "app/storefront/src/scss/base.scss"
+    ],
+    "script": [
+        "@Storefront"
+    ],
+    "asset": [
+        "@Storefront",
+        "app/storefront/src/assets"
+    ],
+    "config": {
+        "fields": {
+            "sw-color-brand-primary": {
+                "value": "#32A068"
+            },
+            "sw-color-brand-secondary": {
+                "value": "#000000"
+            },
+            "sw-background-color": {
+                "value": "#f7f8f5"
+            },
+            "sw-border-color": {
+                "value": "#e5e7eb"
+            },
+            "sw-font-family-base": {
+                "value": "'DM Sans', sans-serif"
+            },
+            "sw-font-family-headline": {
+                "value": "'Space Grotesk', sans-serif"
+            },
+            "sw-text-color": {
+                "value": "#111827"
+            },
+            "ekastu-btn-primary-bg": {
+                "label": {
+                    "en-GB": "Primary Button Background",
+                    "de-DE": "Primärer Button Hintergrund"
+                },
+                "type": "color",
+                "value": "#32A068"
+            },
+            "ekastu-btn-primary-color": {
+                "label": {
+                    "en-GB": "Primary Button Text Color",
+                    "de-DE": "Primärer Button Textfarbe"
+                },
+                "type": "color",
+                "value": "#ffffff"
+            },
+            "ekastu-btn-primary-hover-bg": {
+                "label": {
+                    "en-GB": "Primary Button Hover Background",
+                    "de-DE": "Primärer Button Hover Hintergrund"
+                },
+                "type": "color",
+                "value": "#333333"
+            },
+            "ekastu-btn-secondary-bg": {
+                "label": {
+                    "en-GB": "Secondary Button Background",
+                    "de-DE": "Sekundärer Button Hintergrund"
+                },
+                "type": "color",
+                "value": "#000000"
+            },
+            "ekastu-btn-secondary-color": {
+                "label": {
+                    "en-GB": "Secondary Button Text Color",
+                    "de-DE": "Sekundärer Button Textfarbe"
+                },
+                "type": "color",
+                "value": "#ffffff"
+            },
+            "ekastu-btn-secondary-hover-bg": {
+                "label": {
+                    "en-GB": "Secondary Button Hover Background",
+                    "de-DE": "Sekundärer Button Hover Hintergrund"
+                },
+                "type": "color",
+                "value": "#222222"
+            },
+            "ekastu-container-max-width": {
+                "label": {
+                    "en-GB": "Container Max Width",
+                    "de-DE": "Container Maximale Breite"
+                },
+                "type": "text",
+                "value": "1240px"
+            }
+        }
+    }
+}
