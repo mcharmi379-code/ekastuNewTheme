@@ -1,0 +1,27 @@
+{
+    "ekastu": {
+        "plp": {
+            "productsCount": "prodotti",
+            "countIndicator": "%shown% di %total% prodotti",
+            "gridView": "Vista griglia",
+            "listView": "Vista elenco",
+            "skuLabel": "Cod. art.",
+            "emptyTitle": "Nessun prodotto trovato",
+            "emptyText": "Nessun articolo corrisponde ai criteri di filtro attuali. Modifica i filtri.",
+            "resetFilters": "Reimposta filtri",
+            "quantityLabel": "Quantità",
+            "decreaseQuantity": "Riduci quantità",
+            "increaseQuantity": "Aumenta quantità",
+            "filtersButton": "Filtri",
+            "categoriesFilterTitle": "Categorie",
+            "shopBreadcrumb": "Negozio",
+            "resetAllFilters": "Reimposta tutti i filtri",
+            "specialOffersTitle": "Offerte speciali",
+            "discountedOnlyLabel": "Solo articoli scontati",
+            "activeFiltersLabel": "Filtri attivi:",
+            "allPricesLabel": "Tutti i prezzi",
+            "underPriceLabel": "< %price%",
+            "overPriceLabel": "> %price%"
+        }
+    }
+}

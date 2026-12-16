@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_name %}
+    {% if sku %}
+        <div class="product-meta-sku meta-art-no">
+            {{ 'ekastu.plp.skuLabel'|trans|sw_sanitize }} {{ sku }}
+        </div>
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
