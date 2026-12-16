@@ -1,0 +1,41 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter/filter-range.html.twig' %}
+
+{% block component_filter_range_toggle %}{% endblock %}
+
+{% block component_filter_range_dropdown %}
+    {% set currencySymbol = context.currency.symbol %}
+    {% set minVal = minInputValue|default(0)|round(0, 'floor') %}
+    {% set maxVal = maxInputValue|default(0)|round(0, 'ceil') %}
+    {% set span = maxVal - minVal %}
+    {% set step1 = (minVal + (span * 0.25))|round(0, 'ceil') %}
+    {% set step2 = (minVal + (span * 0.5))|round(0, 'ceil') %}
+    {% set step3 = (minVal + (span * 0.75))|round(0, 'ceil') %}
+
+    <div class="filter-range-dropdown filter-panel-item-dropdown show" id="{{ filterItemId }}" data-plp-price-preset="true">
+        {% if span > 0 %}
+            <div class="price-presets">
+                <button type="button" class="price-chip is-active" data-min="" data-max="">
+                    {{ 'ekastu.plp.allPricesLabel'|trans|sw_sanitize }}
+                </button>
+                <button type="button" class="price-chip" data-min="" data-max="{{ step1 }}">
+                    {{ 'ekastu.plp.underPriceLabel'|trans({'%price%': currencySymbol ~ step1})|sw_sanitize }}
+                </button>
+                {% if step2 > step1 %}
+                    <button type="button" class="price-chip" data-min="{{ step1 }}" data-max="{{ step2 }}">
+                        {{ currencySymbol }}{{ step1 }} – {{ currencySymbol }}{{ step2 }}
+                    </button>
+                {% endif %}
+                {% if step3 > step2 %}
+                    <button type="button" class="price-chip" data-min="{{ step2 }}" data-max="{{ step3 }}">
+                        {{ currencySymbol }}{{ step2 }} – {{ currencySymbol }}{{ step3 }}
+                    </button>
+                {% endif %}
+                <button type="button" class="price-chip" data-min="{{ step3 }}" data-max="">
+                    {{ 'ekastu.plp.overPriceLabel'|trans({'%price%': currencySymbol ~ step3})|sw_sanitize }}
+                </button>
+            </div>
+        {% endif %}
+
+        {{ block('component_filter_range_container') }}
+    </div>
+{% endblock %}
