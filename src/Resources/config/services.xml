@@ -25,5 +25,14 @@
             <argument>ekastu-statement</argument>
             <tag name="shopware.cms.data_resolver"/>
         </service>
+
+        <service id="EkastuSafetyTheme\Subscriber\PlpNavigationSubscriber">
+            <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="EkastuSafetyTheme\Core\Content\Product\SalesChannel\Listing\Filter\DiscountedListingFilterHandler">
+            <tag name="shopware.listing.filter.handler"/>
+        </service>
     </services>
 </container>

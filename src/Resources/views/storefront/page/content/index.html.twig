@@ -1,0 +1,101 @@
+{% sw_extends '@Storefront/storefront/page/content/index.html.twig' %}
+
+{% block page_content %}
+    {% set cmsPage = page.landingPage ? page.landingPage.cmsPage : page.cmsPage %}
+    {% set listingSlot = cmsPage ? cmsPage.getFirstElementOfType('product-listing') : null %}
+    {% set isPlpPage = cmsPage and (cmsPage.type == 'product_list' or listingSlot is not null) %}
+
+    {% if isPlpPage %}
+        {% set activeCategory = page.category|default(page.header.navigation.active|default(null)) %}
+        {% set categoryTitle = activeCategory ? activeCategory.translated.name : cmsPage.translated.name %}
+        {% set categoryDescription = activeCategory and activeCategory.translated.description ? activeCategory.translated.description|striptags|trim : '' %}
+        {% set listingData = listingSlot and listingSlot.data is defined ? listingSlot.data.listing|default(null) : null %}
+
+        <div class="plp-main">
+            {% block ekastu_plp_header_banner %}
+                <div class="plp-header-banner">
+                    <div class="container">
+                        {% block cms_breadcrumb %}
+                            <div class="plp-breadcrumbs">
+                                <nav aria-label="breadcrumb" class="plp-breadcrumb-prefix">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item">
+                                            <a href="{{ path('frontend.home.page') }}" class="breadcrumb-link">
+                                                {{ 'general.homeLink'|trans|sw_sanitize }}
+                                            </a>
+                                        </li>
+                                        {% if context.salesChannel.navigationCategoryId %}
+                                            <li class="breadcrumb-item">
+                                                <a href="{{ seoUrl('frontend.navigation.page', { navigationId: context.salesChannel.navigationCategoryId }) }}" class="breadcrumb-link">
+                                                    {{ 'ekastu.plp.shopBreadcrumb'|trans|sw_sanitize }}
+                                                </a>
+                                            </li>
+                                        {% endif %}
+                                    </ol>
+                                </nav>
+                                {% if feature('v6.8.0.0') or feature('BREADCRUMB_REWORK') %}
+                                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                                        context: context,
+                                        themeIconConfig: themeIconConfig,
+                                        breadcrumb: page.breadcrumb
+                                    } only %}
+                                {% else %}
+                                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                                        context: context,
+                                        themeIconConfig: themeIconConfig,
+                                        categoryId: shopware.navigation.id,
+                                    } only %}
+                                {% endif %}
+                            </div>
+                        {% endblock %}
+
+                        <div class="plp-header-row">
+                            <div class="plp-header-info">
+                                {% if categoryTitle %}
+                                    <h1 class="plp-page-title">{{ categoryTitle }}</h1>
+                                {% endif %}
+
+                                {% if categoryDescription is not empty %}
+                                    <p class="plp-page-subtitle">{{ categoryDescription }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="plp-header-aside">
+                                {% if activeCategory and activeCategory.media %}
+                                    <div class="plp-banner-media">
+                                        {% sw_thumbnails 'plp-category-media' with {
+                                            media: activeCategory.media,
+                                            attributes: {
+                                                class: 'plp-banner-media-img',
+                                                alt: activeCategory.media.translated.alt ?: categoryTitle
+                                            }
+                                        } %}
+                                    </div>
+                                {% endif %}
+
+                                {% if listingData is not null %}
+                                    <div class="plp-banner-badge">
+                                        {% sw_icon 'package-closed' style { size: 'sm' } %}
+                                        <span>{{ listingData.total }} {{ 'ekastu.plp.productsCount'|trans|sw_sanitize }}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+
+            {% block cms_content %}
+                {% set cmsPageClasses = ('cms-page ' ~ cmsPage.cssClass|striptags)|trim %}
+                {% set landingPage = page.landingPage ? page.landingPage : {} %}
+                <div class="{{ cmsPageClasses }}">
+                    {% block page_content_blocks %}
+                        {% sw_include '@Storefront/storefront/page/content/detail.html.twig' with {cmsPage: cmsPage, landingPage: landingPage} %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
