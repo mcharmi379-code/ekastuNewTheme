@@ -156,8 +156,22 @@ h6, .h6 {
 // CMS elements
 // =====================================================================
 
+// Colours default to the theme config. The element's own colour fields
+// (Background / Button colours) only override them when they are filled in:
+// the Twig template then sets the matching CSS custom property inline.
 .ekastu-hero {
-    background: linear-gradient(90deg, $sw-color-brand-primary 0%, rgba($sw-color-brand-primary, 0.8) 65%, $sw-background-color 100%);
+    --ekastu-hero-bg: #{$sw-color-brand-primary};
+    --ekastu-hero-btn-bg: #{$ekastu-btn-secondary-bg};
+    --ekastu-hero-btn-color: #{$ekastu-btn-secondary-color};
+    --ekastu-hero-btn-hover-bg: #{$ekastu-btn-secondary-hover-bg};
+    --ekastu-hero-btn-hover-color: #{$ekastu-btn-secondary-hover-color};
+
+    background: linear-gradient(
+        90deg,
+        var(--ekastu-hero-bg) 0%,
+        color-mix(in srgb, var(--ekastu-hero-bg) 80%, transparent) 65%,
+        #{$sw-background-color} 100%
+    );
     color: #ffffff;
     @include ekastu-section-spacing;
 
@@ -171,7 +185,7 @@ h6, .h6 {
         gap: 40px;
         align-items: center;
 
-        @media (max-width: 768px) {
+        @include ekastu-tablet-small {
             grid-template-columns: 1fr;
             gap: 28px;
         }
@@ -182,7 +196,7 @@ h6, .h6 {
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 12px;
+        @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
         font-weight: 600;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -225,11 +239,14 @@ h6, .h6 {
         text-decoration: none;
         text-transform: $ekastu-btn-text-transform;
         letter-spacing: $ekastu-btn-letter-spacing;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        background-color: var(--ekastu-hero-btn-bg);
+        color: var(--ekastu-hero-btn-color);
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
         &:hover,
         &:focus {
-            opacity: 0.9;
+            background-color: var(--ekastu-hero-btn-hover-bg);
+            color: var(--ekastu-hero-btn-hover-color);
             transform: translateY(-1px);
             text-decoration: none;
         }
@@ -242,7 +259,7 @@ h6, .h6 {
         padding-top: 20px;
         border-top: 1px solid rgba(255, 255, 255, 0.25);
 
-        @media (max-width: 480px) {
+        @include ekastu-mobile {
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
         }
@@ -250,14 +267,15 @@ h6, .h6 {
 
     &__pointer-title {
         font-family: $sw-font-family-headline;
-        font-size: 16px;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
         font-weight: 700;
         color: #ffffff;
         margin-bottom: 4px;
     }
 
     &__pointer-text {
-        font-size: 13px;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
         color: rgba(255, 255, 255, 0.85);
     }
 
@@ -290,11 +308,11 @@ h6, .h6 {
             min-height: 360px;
             background-color: #f3f4f6;
 
-            @media (max-width: 1024px) {
+            @include ekastu-tablet {
                 min-height: 280px;
             }
 
-            @media (max-width: 480px) {
+            @include ekastu-mobile {
                 min-height: 220px;
             }
         }
@@ -316,7 +334,6 @@ h6, .h6 {
 
 .ekastu-features {
     @include ekastu-section-spacing;
-    background-color: #ffffff;
 
     &__container {
         @include ekastu-container;
@@ -345,10 +362,15 @@ h6, .h6 {
 
     &__grid {
         display: grid;
-        grid-template-columns: repeat(var(--ekastu-cards-per-row, 5), 1fr);
+        grid-template-columns: repeat(var(--ekastu-cards-per-row, 5), minmax(0, 1fr));
         gap: 20px;
 
-        @media (max-width: 480px) {
+        // Tablet: as many cards per row as fit (min. 200px each)
+        @include ekastu-tablet {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        @include ekastu-mobile {
             grid-template-columns: 1fr;
             gap: 16px;
         }
@@ -388,6 +410,11 @@ h6, .h6 {
                 background: $sw-color-brand-primary;
                 color: #ffffff;
             }
+
+            // Uploaded (single-colour) icons turn white on the primary background
+            .ekastu-features__icon.has-image .ekastu-features__icon-img {
+                filter: brightness(0) invert(1);
+            }
         }
     }
 
@@ -401,7 +428,16 @@ h6, .h6 {
         align-items: center;
         justify-content: center;
         margin-bottom: 20px;
+        overflow: hidden;
         transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    &__icon-img {
+        display: block;
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        transition: filter 0.25s ease;
     }
 
     &__card-title {
@@ -419,5 +455,412 @@ h6, .h6 {
         line-height: 1.55;
         color: rgba($sw-text-color, 0.75);
         margin: 0;
+    }
+}
+
+// ---------------------------------------------------------------------
+// EKASTU Categories – every value comes from the theme config
+// (Layout > Cards & grids, Typography, colours). The number of cards per
+// row comes from the element settings via CSS custom properties.
+// ---------------------------------------------------------------------
+.ekastu-categories {
+    @include ekastu-section-spacing;
+
+    &__container {
+        @include ekastu-container;
+    }
+
+    &__heading {
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h2-desktop, $ekastu-fs-h2-tablet, $ekastu-fs-h2-mobile);
+        color: $sw-headline-color;
+        margin: 0 0 $ekastu-grid-gap-desktop;
+
+        @include ekastu-tablet {
+            margin-bottom: $ekastu-grid-gap-tablet;
+        }
+
+        @include ekastu-mobile {
+            margin-bottom: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(var(--ekastu-categories-cols-desktop), minmax(0, 1fr));
+        gap: $ekastu-grid-gap-desktop;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        @include ekastu-tablet {
+            grid-template-columns: repeat(var(--ekastu-categories-cols-tablet), minmax(0, 1fr));
+            gap: $ekastu-grid-gap-tablet;
+        }
+
+        @include ekastu-mobile {
+            grid-template-columns: repeat(var(--ekastu-categories-cols-mobile), minmax(0, 1fr));
+            gap: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    &__item {
+        min-width: 0;
+    }
+
+    &__card {
+        display: block;
+        color: $sw-text-color;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: $sw-text-color;
+            text-decoration: none;
+
+            .ekastu-categories__img {
+                transform: scale($ekastu-image-hover-zoom);
+            }
+
+            .ekastu-categories__name {
+                color: $sw-color-brand-primary;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $sw-color-brand-primary;
+            outline-offset: 2px;
+            border-radius: $ekastu-card-radius;
+        }
+    }
+
+    &__image {
+        display: block;
+        aspect-ratio: 1 / 1;
+        border-radius: $ekastu-card-radius;
+        overflow: hidden;
+        background-color: $sw-border-color;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $ekastu-transition-duration ease;
+    }
+
+    &__name {
+        display: block;
+        margin-top: $ekastu-grid-gap-mobile;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+        font-weight: 600;
+        line-height: 1.3;
+        text-align: center;
+        color: $sw-text-color;
+        overflow-wrap: anywhere;
+        transition: color $ekastu-transition-duration ease;
+    }
+}
+
+// ---------------------------------------------------------------------
+// EKASTU Advice Banner – every value comes from the theme config.
+// Banner = primary colour, text = primary button text colour,
+// button = inverted secondary button (hover: regular secondary button).
+// ---------------------------------------------------------------------
+.ekastu-advice {
+    @include ekastu-section-spacing;
+
+    &__container {
+        @include ekastu-container;
+    }
+
+    &__banner {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: $ekastu-grid-gap-desktop;
+        padding: $ekastu-grid-gap-desktop $ekastu-container-gutter-desktop;
+        border-radius: $ekastu-card-radius;
+        background-color: $sw-color-brand-primary;
+        color: $ekastu-btn-primary-color;
+
+        @include ekastu-tablet {
+            gap: $ekastu-grid-gap-tablet;
+            padding: $ekastu-grid-gap-tablet $ekastu-container-gutter-desktop;
+        }
+
+        // Mobile: icon + text in one row, button below (left aligned)
+        @include ekastu-tablet-small {
+            grid-template-columns: auto minmax(0, 1fr);
+            padding: $ekastu-grid-gap-tablet;
+        }
+
+        @include ekastu-mobile {
+            gap: $ekastu-grid-gap-mobile;
+            padding: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75em;
+        height: 2.75em;
+        border-radius: calc(#{$ekastu-card-radius} * 0.75);
+        background-color: color-mix(in srgb, #{$ekastu-btn-primary-color} 15%, transparent);
+        color: $ekastu-btn-primary-color;
+        font-size: $ekastu-fs-content-desktop;
+
+        @include ekastu-tablet {
+            font-size: $ekastu-fs-content-tablet;
+        }
+
+        @include ekastu-mobile {
+            font-size: $ekastu-fs-content-mobile;
+        }
+
+        svg,
+        .ekastu-advice__icon-img {
+            display: block;
+            width: 1.25em;
+            height: 1.25em;
+            object-fit: contain;
+        }
+    }
+
+    &__body {
+        margin: 0;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
+        color: color-mix(in srgb, #{$ekastu-btn-primary-color} 85%, transparent);
+    }
+
+    &__heading {
+        margin: 0;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h3-desktop, $ekastu-fs-h3-tablet, $ekastu-fs-h3-mobile);
+        font-weight: 700;
+        color: $ekastu-btn-primary-color;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        justify-self: end;
+        padding: $ekastu-grid-gap-mobile $ekastu-grid-gap-desktop;
+        border-radius: calc(#{$ekastu-card-radius} / 2);
+        background-color: $ekastu-btn-secondary-color;
+        color: $ekastu-btn-secondary-bg;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-button-desktop, $ekastu-fs-button-tablet, $ekastu-fs-button-mobile);
+        font-weight: 600;
+        text-transform: $ekastu-btn-text-transform;
+        letter-spacing: $ekastu-btn-letter-spacing;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color $ekastu-transition-duration ease, color $ekastu-transition-duration ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $ekastu-btn-secondary-hover-bg;
+            color: $ekastu-btn-secondary-hover-color;
+            text-decoration: none;
+        }
+
+        @include ekastu-tablet-small {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// EKASTU Statement – every value comes from the theme config.
+// Background = primary colour unless the element sets its own colour,
+// text = primary button text colour (text on primary).
+// ---------------------------------------------------------------------
+.ekastu-statement {
+    --ekastu-statement-bg: #{$sw-color-brand-primary};
+
+    @include ekastu-section-spacing;
+    background-color: var(--ekastu-statement-bg);
+    color: $ekastu-btn-primary-color;
+    text-align: center;
+
+    &__container {
+        @include ekastu-container;
+    }
+
+    &__icon {
+        display: flex;
+        justify-content: center;
+        margin-bottom: $ekastu-grid-gap-desktop;
+        color: $ekastu-btn-primary-color;
+        font-size: $ekastu-fs-h2-desktop;
+
+        @include ekastu-tablet {
+            margin-bottom: $ekastu-grid-gap-tablet;
+            font-size: $ekastu-fs-h2-tablet;
+        }
+
+        @include ekastu-mobile {
+            margin-bottom: $ekastu-grid-gap-mobile;
+            font-size: $ekastu-fs-h2-mobile;
+        }
+
+        // icon size follows the H2 size
+        svg,
+        .ekastu-statement__icon-img {
+            display: block;
+            width: 1.4em;
+            height: 1.4em;
+            object-fit: contain;
+        }
+    }
+
+    &__heading {
+        margin: 0 auto $ekastu-grid-gap-mobile;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h2-desktop, $ekastu-fs-h2-tablet, $ekastu-fs-h2-mobile);
+        font-weight: 700;
+        color: $ekastu-btn-primary-color;
+    }
+
+    &__body {
+        max-width: 36em;
+        margin: 0 auto;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
+        color: color-mix(in srgb, #{$ekastu-btn-primary-color} 90%, transparent);
+    }
+}
+
+// ---------------------------------------------------------------------
+// EKASTU Newsletter – every value comes from the theme config.
+// The submit button is the global primary button (.btn.btn-primary).
+// ---------------------------------------------------------------------
+.ekastu-newsletter {
+    @include ekastu-section-spacing;
+    background-color: $sw-background-color;
+
+    &__container {
+        @include ekastu-container;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: $ekastu-grid-gap-desktop;
+
+        @include ekastu-tablet {
+            gap: $ekastu-grid-gap-tablet;
+        }
+
+        // Mobile: text above the form
+        @include ekastu-tablet-small {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        @include ekastu-mobile {
+            gap: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    &__heading {
+        margin: 0 0 calc(#{$ekastu-grid-gap-mobile} / 2);
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h2-desktop, $ekastu-fs-h2-tablet, $ekastu-fs-h2-mobile);
+        font-weight: 700;
+        color: $sw-headline-color;
+    }
+
+    &__body {
+        margin: 0;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
+        color: $sw-text-color;
+    }
+
+    &__form-wrapper {
+        min-width: 0;
+    }
+
+    &__fields {
+        display: flex;
+        align-items: stretch;
+        gap: $ekastu-grid-gap-mobile;
+    }
+
+    &__input {
+        flex: 1 1 auto;
+        min-width: 0;
+        border-color: $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} / 2);
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
+        color: $sw-text-color;
+
+        &:focus {
+            border-color: $sw-color-brand-primary;
+            box-shadow: 0 0 0 0.2rem color-mix(in srgb, #{$sw-color-brand-primary} 25%, transparent);
+        }
+    }
+
+    &__btn {
+        flex: 0 0 auto;
+        border-radius: calc(#{$ekastu-card-radius} / 2);
+        white-space: nowrap;
+    }
+
+    &__captcha {
+        margin-top: $ekastu-grid-gap-mobile;
+    }
+
+    &__privacy {
+        margin-top: $ekastu-grid-gap-mobile;
+
+        .privacy-notice,
+        .privacy-notice-title,
+        .data-protection-information,
+        .form-check-label {
+            font-family: $sw-font-family-base;
+            @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+            color: color-mix(in srgb, #{$sw-text-color} 75%, transparent);
+        }
+
+        // compact: hide the "Privacy" legend and its line break
+        .privacy-notice-title,
+        .privacy-notice-title + br {
+            display: none;
+        }
+
+        .btn-link-inline {
+            color: $sw-color-brand-primary;
+            font-size: inherit;
+        }
+    }
+}
+
+// Success / error message rendered by the core FormCmsHandler
+.cms-block-ekastu-newsletter-block {
+    .confirm-message,
+    .confirm-alert {
+        @include ekastu-container;
+        font-family: $sw-font-family-base;
+        @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
+    }
+
+    .confirm-message {
+        @include ekastu-section-spacing;
+        text-align: center;
+    }
+
+    .confirm-alert {
+        padding-bottom: $ekastu-grid-gap-desktop;
     }
 }

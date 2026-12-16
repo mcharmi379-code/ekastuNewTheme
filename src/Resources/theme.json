@@ -19,73 +19,195 @@
         "app/storefront/src/assets"
     ],
     "config": {
-        "blocks": {
-            "ekastuButtons": {
+        "tabs": {
+            "layout": {
+                "label": {
+                    "en-GB": "Layout",
+                    "de-DE": "Layout"
+                }
+            },
+            "typography": {
+                "label": {
+                    "en-GB": "Typography",
+                    "de-DE": "Typografie"
+                }
+            },
+            "buttons": {
                 "label": {
                     "en-GB": "Buttons",
                     "de-DE": "Buttons"
                 }
             },
+            "pdp": {
+                "label": {
+                    "en-GB": "PDP (Product page)",
+                    "de-DE": "PDP (Produktseite)"
+                }
+            },
+            "plp": {
+                "label": {
+                    "en-GB": "PLP (Category page)",
+                    "de-DE": "PLP (Kategorieseite)"
+                }
+            }
+        },
+        "blocks": {
             "ekastuLayout": {
                 "label": {
                     "en-GB": "Layout",
                     "de-DE": "Layout"
                 }
+            },
+            "ekastuCards": {
+                "label": {
+                    "en-GB": "Cards & grids",
+                    "de-DE": "Karten & Raster"
+                }
+            },
+            "ekastuFonts": {
+                "label": {
+                    "en-GB": "Fonts & text colours",
+                    "de-DE": "Schriften & Textfarben"
+                }
+            },
+            "ekastuHeadings": {
+                "label": {
+                    "en-GB": "Headings – font size",
+                    "de-DE": "Überschriften – Schriftgröße"
+                }
+            },
+            "ekastuBodyText": {
+                "label": {
+                    "en-GB": "Content text – font size",
+                    "de-DE": "Fließtext – Schriftgröße"
+                }
+            },
+            "ekastuAboutPage": {
+                "label": {
+                    "en-GB": "About page",
+                    "de-DE": "Über-uns-Seite"
+                }
+            },
+            "ekastuBtnPrimary": {
+                "label": {
+                    "en-GB": "Primary button (.btn-primary / .btn-green / .btn-revoke)",
+                    "de-DE": "Primärer Button (.btn-primary / .btn-green / .btn-revoke)"
+                }
+            },
+            "ekastuBtnSecondary": {
+                "label": {
+                    "en-GB": "Secondary button (.btn-secondary / .btn-black / .btn-dark)",
+                    "de-DE": "Sekundärer Button (.btn-secondary / .btn-black / .btn-dark)"
+                }
+            },
+            "ekastuBtnText": {
+                "label": {
+                    "en-GB": "Button text (all buttons)",
+                    "de-DE": "Button-Text (alle Buttons)"
+                }
+            },
+            "ekastuPdpTypography": {
+                "label": {
+                    "en-GB": "Typography",
+                    "de-DE": "Typografie"
+                }
+            },
+            "ekastuPdpButtons": {
+                "label": {
+                    "en-GB": "Add to cart button (.btn-buy / .btn-add-cart-full)",
+                    "de-DE": "In-den-Warenkorb-Button (.btn-buy / .btn-add-cart-full)"
+                }
+            },
+            "ekastuPlpTypography": {
+                "label": {
+                    "en-GB": "Typography",
+                    "de-DE": "Typografie"
+                }
             }
         },
         "sections": {
+            "ekastuContainer": {
+                "label": {
+                    "en-GB": "Container (whole site)",
+                    "de-DE": "Container (gesamte Seite)"
+                }
+            },
+            "ekastuSectionSpacing": {
+                "label": {
+                    "en-GB": "Spacing between sections (vertical padding)",
+                    "de-DE": "Abstand zwischen Sektionen (vertikales Padding)"
+                }
+            },
+            "ekastuCardStyle": {
+                "label": {
+                    "en-GB": "Cards",
+                    "de-DE": "Karten"
+                }
+            },
+            "ekastuGridGap": {
+                "label": {
+                    "en-GB": "Gap between cards",
+                    "de-DE": "Abstand zwischen Karten"
+                }
+            },
             "ekastuTypoH1": {
                 "label": {
-                    "en-GB": "H1 font size",
-                    "de-DE": "H1 Schriftgröße"
+                    "en-GB": "H1",
+                    "de-DE": "H1"
                 }
             },
             "ekastuTypoH2": {
+                "label": {
+                    "en-GB": "H2",
+                    "de-DE": "H2"
+                }
+            },
+            "ekastuTypoH3": {
+                "label": {
+                    "en-GB": "H3",
+                    "de-DE": "H3"
+                }
+            },
+            "ekastuTypoH4": {
+                "label": {
+                    "en-GB": "H4 (H5 / H6 inherit)",
+                    "de-DE": "H4 (H5 / H6 erben)"
+                }
+            },
+            "ekastuTypoContent": {
+                "label": {
+                    "en-GB": "Content",
+                    "de-DE": "Fließtext"
+                }
+            },
+            "ekastuTypoAboutH2": {
                 "label": {
                     "en-GB": "H2 font size",
                     "de-DE": "H2 Schriftgröße"
                 }
             },
-            "ekastuTypoH3": {
-                "label": {
-                    "en-GB": "H3 font size",
-                    "de-DE": "H3 Schriftgröße"
-                }
-            },
-            "ekastuTypoH4": {
-                "label": {
-                    "en-GB": "H4 font size",
-                    "de-DE": "H4 Schriftgröße"
-                }
-            },
-            "ekastuTypoContent": {
-                "label": {
-                    "en-GB": "Content font size",
-                    "de-DE": "Fließtext Schriftgröße"
-                }
-            },
             "ekastuTypoButton": {
                 "label": {
-                    "en-GB": "Button font size",
-                    "de-DE": "Button Schriftgröße"
+                    "en-GB": "Font size",
+                    "de-DE": "Schriftgröße"
+                }
+            },
+            "ekastuBtnTextStyle": {
+                "label": {
+                    "en-GB": "Text style",
+                    "de-DE": "Textstil"
                 }
             },
             "ekastuTypoPdpH1": {
                 "label": {
-                    "en-GB": "Product page H1 font size",
-                    "de-DE": "Produktseite H1 Schriftgröße"
+                    "en-GB": "Product name H1 – font size",
+                    "de-DE": "Produktname H1 – Schriftgröße"
                 }
             },
             "ekastuTypoPlpH1": {
                 "label": {
-                    "en-GB": "Category page (PLP) H1 font size",
-                    "de-DE": "Kategorieseite (PLP) H1 Schriftgröße"
-                }
-            },
-            "ekastuTypoAboutH2": {
-                "label": {
-                    "en-GB": "About page H2 font size",
-                    "de-DE": "Über-uns-Seite H2 Schriftgröße"
+                    "en-GB": "Category H1 – font size",
+                    "de-DE": "Kategorie H1 – Schriftgröße"
                 }
             }
         },
@@ -96,20 +218,227 @@
             "sw-color-brand-secondary": {
                 "value": "#000000"
             },
-            "sw-background-color": {
-                "value": "#f7f8f5"
-            },
             "sw-border-color": {
                 "value": "#e5e7eb"
             },
-            "sw-font-family-base": {
-                "value": "'DM Sans', sans-serif"
+            "sw-background-color": {
+                "value": "#f7f8f5"
+            },
+            "ekastu-container-max-width": {
+                "label": {
+                    "en-GB": "Max width",
+                    "de-DE": "Maximale Breite"
+                },
+                "type": "text",
+                "value": "1240px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuContainer",
+                "order": 10,
+                "helpText": {
+                    "en-GB": "Width = min(max width, 100% - 2 × side gutter); padding 0; margin 0 auto.",
+                    "de-DE": "Breite = min(max. Breite, 100% - 2 × Seitenabstand); Padding 0; Margin 0 auto."
+                }
+            },
+            "ekastu-container-gutter-desktop": {
+                "label": {
+                    "en-GB": "Side gutter – desktop",
+                    "de-DE": "Seitenabstand – Desktop"
+                },
+                "type": "text",
+                "value": "24px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuContainer",
+                "order": 20
+            },
+            "ekastu-container-gutter-tablet": {
+                "label": {
+                    "en-GB": "Side gutter – tablet (≤ 768px)",
+                    "de-DE": "Seitenabstand – Tablet (≤ 768px)"
+                },
+                "type": "text",
+                "value": "16px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuContainer",
+                "order": 30
+            },
+            "ekastu-container-gutter-mobile": {
+                "label": {
+                    "en-GB": "Side gutter – mobile (≤ 480px)",
+                    "de-DE": "Seitenabstand – Mobil (≤ 480px)"
+                },
+                "type": "text",
+                "value": "12px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuContainer",
+                "order": 40
+            },
+            "ekastu-section-spacing-mobile": {
+                "label": {
+                    "en-GB": "Mobile (≤ 480px)",
+                    "de-DE": "Mobil (≤ 480px)"
+                },
+                "type": "text",
+                "value": "clamp(48px, 13vw, 64px)",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuSectionSpacing",
+                "order": 50
+            },
+            "ekastu-section-spacing-tablet": {
+                "label": {
+                    "en-GB": "Tablet (≤ 1024px)",
+                    "de-DE": "Tablet (≤ 1024px)"
+                },
+                "type": "text",
+                "value": "clamp(56px, 7.5vw, 80px)",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuSectionSpacing",
+                "order": 60
+            },
+            "ekastu-section-spacing-desktop": {
+                "label": {
+                    "en-GB": "Desktop (> 1024px)",
+                    "de-DE": "Desktop (> 1024px)"
+                },
+                "type": "text",
+                "value": "clamp(56px, 5.5vw, 88px)",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuLayout",
+                "section": "ekastuSectionSpacing",
+                "order": 70
+            },
+            "ekastu-card-radius": {
+                "label": {
+                    "en-GB": "Card / image border radius",
+                    "de-DE": "Eckenradius Karten / Bilder"
+                },
+                "type": "text",
+                "value": "12px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 80
+            },
+            "ekastu-image-hover-zoom": {
+                "label": {
+                    "en-GB": "Image hover zoom (scale factor)",
+                    "de-DE": "Bild-Zoom bei Hover (Faktor)"
+                },
+                "type": "text",
+                "value": "1.06",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 90,
+                "helpText": {
+                    "en-GB": "1 = no zoom, 1.06 = 6% zoom",
+                    "de-DE": "1 = kein Zoom, 1.06 = 6% Zoom"
+                }
+            },
+            "ekastu-transition-duration": {
+                "label": {
+                    "en-GB": "Hover animation duration",
+                    "de-DE": "Dauer der Hover-Animation"
+                },
+                "type": "text",
+                "value": "0.3s",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 100
+            },
+            "ekastu-grid-gap-mobile": {
+                "label": {
+                    "en-GB": "Mobile (≤ 480px)",
+                    "de-DE": "Mobil (≤ 480px)"
+                },
+                "type": "text",
+                "value": "12px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuGridGap",
+                "order": 110
+            },
+            "ekastu-grid-gap-tablet": {
+                "label": {
+                    "en-GB": "Tablet (≤ 1024px)",
+                    "de-DE": "Tablet (≤ 1024px)"
+                },
+                "type": "text",
+                "value": "16px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuGridGap",
+                "order": 120
+            },
+            "ekastu-grid-gap-desktop": {
+                "label": {
+                    "en-GB": "Desktop (> 1024px)",
+                    "de-DE": "Desktop (> 1024px)"
+                },
+                "type": "text",
+                "value": "20px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuGridGap",
+                "order": 130
             },
             "sw-font-family-headline": {
-                "value": "'Space Grotesk', sans-serif"
+                "label": {
+                    "en-GB": "Headline font",
+                    "de-DE": "Überschriften-Schrift"
+                },
+                "value": "'Space Grotesk', sans-serif",
+                "tab": "typography",
+                "block": "ekastuFonts",
+                "order": 140
+            },
+            "sw-font-family-base": {
+                "label": {
+                    "en-GB": "Body text font",
+                    "de-DE": "Fließtext-Schrift"
+                },
+                "value": "'DM Sans', sans-serif",
+                "tab": "typography",
+                "block": "ekastuFonts",
+                "order": 150
+            },
+            "sw-headline-color": {
+                "label": {
+                    "en-GB": "Headline colour",
+                    "de-DE": "Überschriftenfarbe"
+                },
+                "tab": "typography",
+                "block": "ekastuFonts",
+                "order": 160
             },
             "sw-text-color": {
-                "value": "#111827"
+                "label": {
+                    "en-GB": "Text colour",
+                    "de-DE": "Textfarbe"
+                },
+                "value": "#111827",
+                "tab": "typography",
+                "block": "ekastuFonts",
+                "order": 170
             },
             "ekastu-fs-h1-mobile": {
                 "label": {
@@ -119,9 +448,10 @@
                 "type": "text",
                 "value": "40px",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH1",
-                "order": 2010
+                "order": 180
             },
             "ekastu-fs-h1-tablet": {
                 "label": {
@@ -131,9 +461,10 @@
                 "type": "text",
                 "value": "clamp(40px, 10vw, 56px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH1",
-                "order": 2020
+                "order": 190
             },
             "ekastu-fs-h1-desktop": {
                 "label": {
@@ -143,9 +474,10 @@
                 "type": "text",
                 "value": "clamp(44px, 6vw, 80px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH1",
-                "order": 2030
+                "order": 200
             },
             "ekastu-fs-h2-mobile": {
                 "label": {
@@ -155,9 +487,10 @@
                 "type": "text",
                 "value": "clamp(22px, 6vw, 26px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH2",
-                "order": 2040
+                "order": 210
             },
             "ekastu-fs-h2-tablet": {
                 "label": {
@@ -167,9 +500,10 @@
                 "type": "text",
                 "value": "clamp(28px, 3.5vw, 36px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH2",
-                "order": 2050
+                "order": 220
             },
             "ekastu-fs-h2-desktop": {
                 "label": {
@@ -179,9 +513,10 @@
                 "type": "text",
                 "value": "clamp(28px, 2.5vw, 36px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH2",
-                "order": 2060
+                "order": 230
             },
             "ekastu-fs-h3-mobile": {
                 "label": {
@@ -191,9 +526,10 @@
                 "type": "text",
                 "value": "clamp(16px, 4.5vw, 20px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH3",
-                "order": 2070
+                "order": 240
             },
             "ekastu-fs-h3-tablet": {
                 "label": {
@@ -203,9 +539,10 @@
                 "type": "text",
                 "value": "clamp(17px, 2.2vw, 22px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH3",
-                "order": 2080
+                "order": 250
             },
             "ekastu-fs-h3-desktop": {
                 "label": {
@@ -215,9 +552,10 @@
                 "type": "text",
                 "value": "clamp(17px, 1.7vw, 24px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH3",
-                "order": 2090
+                "order": 260
             },
             "ekastu-fs-h4-mobile": {
                 "label": {
@@ -227,9 +565,10 @@
                 "type": "text",
                 "value": "clamp(13px, 3.5vw, 14px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH4",
-                "order": 2100
+                "order": 270
             },
             "ekastu-fs-h4-tablet": {
                 "label": {
@@ -239,9 +578,10 @@
                 "type": "text",
                 "value": "clamp(13px, 1.4vw, 14px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH4",
-                "order": 2110
+                "order": 280
             },
             "ekastu-fs-h4-desktop": {
                 "label": {
@@ -251,9 +591,10 @@
                 "type": "text",
                 "value": "clamp(13px, 1vw, 14px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuHeadings",
                 "section": "ekastuTypoH4",
-                "order": 2120
+                "order": 290
             },
             "ekastu-fs-content-mobile": {
                 "label": {
@@ -263,9 +604,10 @@
                 "type": "text",
                 "value": "clamp(14px, 3.8vw, 15px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuBodyText",
                 "section": "ekastuTypoContent",
-                "order": 2130
+                "order": 300
             },
             "ekastu-fs-content-tablet": {
                 "label": {
@@ -275,9 +617,10 @@
                 "type": "text",
                 "value": "clamp(15px, 1.6vw, 16px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuBodyText",
                 "section": "ekastuTypoContent",
-                "order": 2140
+                "order": 310
             },
             "ekastu-fs-content-desktop": {
                 "label": {
@@ -287,93 +630,10 @@
                 "type": "text",
                 "value": "clamp(15px, 1.1vw, 16px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuBodyText",
                 "section": "ekastuTypoContent",
-                "order": 2150
-            },
-            "ekastu-fs-button-mobile": {
-                "label": {
-                    "en-GB": "Mobile (≤ 480px)",
-                    "de-DE": "Mobil (≤ 480px)"
-                },
-                "type": "text",
-                "value": "clamp(13px, 3.5vw, 15px)",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoButton",
-                "order": 2160
-            },
-            "ekastu-fs-button-tablet": {
-                "label": {
-                    "en-GB": "Tablet (≤ 1024px)",
-                    "de-DE": "Tablet (≤ 1024px)"
-                },
-                "type": "text",
-                "value": "clamp(13px, 1.5vw, 15px)",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoButton",
-                "order": 2170
-            },
-            "ekastu-fs-button-desktop": {
-                "label": {
-                    "en-GB": "Desktop (> 1024px)",
-                    "de-DE": "Desktop (> 1024px)"
-                },
-                "type": "text",
-                "value": "clamp(13px, 1.1vw, 15px)",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoButton",
-                "order": 2180
-            },
-            "ekastu-fs-pdp-h1-mobile": {
-                "label": {
-                    "en-GB": "Mobile (≤ 480px)",
-                    "de-DE": "Mobil (≤ 480px)"
-                },
-                "type": "text",
-                "value": "20px",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoPdpH1",
-                "order": 2190
-            },
-            "ekastu-fs-pdp-h1-tablet": {
-                "label": {
-                    "en-GB": "Tablet (≤ 1024px)",
-                    "de-DE": "Tablet (≤ 1024px)"
-                },
-                "type": "text",
-                "value": "22px",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoPdpH1",
-                "order": 2200
-            },
-            "ekastu-fs-pdp-h1-desktop": {
-                "label": {
-                    "en-GB": "Desktop (> 1024px)",
-                    "de-DE": "Desktop (> 1024px)"
-                },
-                "type": "text",
-                "value": "28px",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoPdpH1",
-                "order": 2210
-            },
-            "ekastu-fs-plp-h1-desktop": {
-                "label": {
-                    "en-GB": "Desktop (> 1024px)",
-                    "de-DE": "Desktop (> 1024px)"
-                },
-                "type": "text",
-                "value": "32px",
-                "editable": true,
-                "block": "typography",
-                "section": "ekastuTypoPlpH1",
-                "order": 2300
+                "order": 320
             },
             "ekastu-fs-about-h2-desktop": {
                 "label": {
@@ -383,270 +643,294 @@
                 "type": "text",
                 "value": "clamp(42px, 5vw, 68px)",
                 "editable": true,
-                "block": "typography",
+                "tab": "typography",
+                "block": "ekastuAboutPage",
                 "section": "ekastuTypoAboutH2",
-                "order": 2310,
+                "order": 330,
                 "helpText": {
-                    "en-GB": "Applies to H2 headings inside CMS sections with the CSS class \"ekastu-page-about\".",
-                    "de-DE": "Gilt für H2-Überschriften in CMS-Sektionen mit der CSS-Klasse \"ekastu-page-about\"."
+                    "en-GB": "Applies to H2 headings inside CMS sections with the CSS class \"ekastu-page-about\". Tablet/mobile use the global H2.",
+                    "de-DE": "Gilt für H2-Überschriften in CMS-Sektionen mit der CSS-Klasse \"ekastu-page-about\". Tablet/Mobil nutzen die globale H2."
                 }
             },
             "ekastu-btn-primary-bg": {
                 "label": {
-                    "en-GB": "Primary background (.btn-primary / .btn-green / .btn-revoke)",
-                    "de-DE": "Primär Hintergrund (.btn-primary / .btn-green / .btn-revoke)"
+                    "en-GB": "Background",
+                    "de-DE": "Hintergrund"
                 },
                 "type": "color",
                 "value": "#32A068",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3010
+                "tab": "buttons",
+                "block": "ekastuBtnPrimary",
+                "order": 340
             },
             "ekastu-btn-primary-color": {
                 "label": {
-                    "en-GB": "Primary text color",
-                    "de-DE": "Primär Textfarbe"
+                    "en-GB": "Text colour",
+                    "de-DE": "Textfarbe"
                 },
                 "type": "color",
                 "value": "#ffffff",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3020
+                "tab": "buttons",
+                "block": "ekastuBtnPrimary",
+                "order": 350
             },
             "ekastu-btn-primary-hover-bg": {
                 "label": {
-                    "en-GB": "Primary hover background (.btn-primary / .btn-green)",
-                    "de-DE": "Primär Hover Hintergrund (.btn-primary / .btn-green)"
+                    "en-GB": "Hover background (.btn-primary / .btn-green)",
+                    "de-DE": "Hover Hintergrund (.btn-primary / .btn-green)"
                 },
                 "type": "color",
                 "value": "#333333",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3030
+                "tab": "buttons",
+                "block": "ekastuBtnPrimary",
+                "order": 360
             },
             "ekastu-btn-primary-hover-color": {
                 "label": {
-                    "en-GB": "Primary hover text color",
-                    "de-DE": "Primär Hover Textfarbe"
+                    "en-GB": "Hover text colour",
+                    "de-DE": "Hover Textfarbe"
                 },
                 "type": "color",
                 "value": "#ffffff",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3040
+                "tab": "buttons",
+                "block": "ekastuBtnPrimary",
+                "order": 370
             },
             "ekastu-btn-revoke-hover-bg": {
                 "label": {
-                    "en-GB": "Revoke button hover background (.btn-revoke)",
-                    "de-DE": "Revoke-Button Hover Hintergrund (.btn-revoke)"
+                    "en-GB": "Hover background (.btn-revoke)",
+                    "de-DE": "Hover Hintergrund (.btn-revoke)"
                 },
                 "type": "color",
                 "value": "#288053",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3050
-            },
-            "ekastu-btn-cart-bg": {
-                "label": {
-                    "en-GB": "Add to cart background (.btn-buy / .btn-add-cart-full)",
-                    "de-DE": "In den Warenkorb Hintergrund (.btn-buy / .btn-add-cart-full)"
-                },
-                "type": "color",
-                "value": "#28a745",
-                "editable": true,
-                "block": "ekastuButtons",
-                "order": 3060
-            },
-            "ekastu-btn-cart-hover-bg": {
-                "label": {
-                    "en-GB": "Add to cart hover background",
-                    "de-DE": "In den Warenkorb Hover Hintergrund"
-                },
-                "type": "color",
-                "value": "#218838",
-                "editable": true,
-                "block": "ekastuButtons",
-                "order": 3070
+                "tab": "buttons",
+                "block": "ekastuBtnPrimary",
+                "order": 380
             },
             "ekastu-btn-secondary-bg": {
                 "label": {
-                    "en-GB": "Secondary background (.btn-secondary / .btn-black)",
-                    "de-DE": "Sekundär Hintergrund (.btn-secondary / .btn-black)"
+                    "en-GB": "Background (.btn-secondary / .btn-black)",
+                    "de-DE": "Hintergrund (.btn-secondary / .btn-black)"
                 },
                 "type": "color",
                 "value": "#000000",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3080
-            },
-            "ekastu-btn-secondary-color": {
-                "label": {
-                    "en-GB": "Secondary text color",
-                    "de-DE": "Sekundär Textfarbe"
-                },
-                "type": "color",
-                "value": "#ffffff",
-                "editable": true,
-                "block": "ekastuButtons",
-                "order": 3090
-            },
-            "ekastu-btn-secondary-hover-bg": {
-                "label": {
-                    "en-GB": "Secondary hover background (.btn-secondary / .btn-black)",
-                    "de-DE": "Sekundär Hover Hintergrund (.btn-secondary / .btn-black)"
-                },
-                "type": "color",
-                "value": "#222222",
-                "editable": true,
-                "block": "ekastuButtons",
-                "order": 3100
-            },
-            "ekastu-btn-secondary-hover-color": {
-                "label": {
-                    "en-GB": "Secondary hover text color",
-                    "de-DE": "Sekundär Hover Textfarbe"
-                },
-                "type": "color",
-                "value": "#ffffff",
-                "editable": true,
-                "block": "ekastuButtons",
-                "order": 3110
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 390
             },
             "ekastu-btn-dark-bg": {
                 "label": {
-                    "en-GB": "Dark button background (.btn-dark)",
-                    "de-DE": "Dunkler Button Hintergrund (.btn-dark)"
+                    "en-GB": "Background (.btn-dark)",
+                    "de-DE": "Hintergrund (.btn-dark)"
                 },
                 "type": "color",
                 "value": "#1a2920",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3120
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 400
+            },
+            "ekastu-btn-secondary-color": {
+                "label": {
+                    "en-GB": "Text colour",
+                    "de-DE": "Textfarbe"
+                },
+                "type": "color",
+                "value": "#ffffff",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 410
+            },
+            "ekastu-btn-secondary-hover-bg": {
+                "label": {
+                    "en-GB": "Hover background (.btn-secondary / .btn-black)",
+                    "de-DE": "Hover Hintergrund (.btn-secondary / .btn-black)"
+                },
+                "type": "color",
+                "value": "#222222",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 420
             },
             "ekastu-btn-dark-hover-bg": {
                 "label": {
-                    "en-GB": "Dark button hover background (.btn-dark)",
-                    "de-DE": "Dunkler Button Hover Hintergrund (.btn-dark)"
+                    "en-GB": "Hover background (.btn-dark)",
+                    "de-DE": "Hover Hintergrund (.btn-dark)"
                 },
                 "type": "color",
                 "value": "#243530",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3130
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 430
+            },
+            "ekastu-btn-secondary-hover-color": {
+                "label": {
+                    "en-GB": "Hover text colour",
+                    "de-DE": "Hover Textfarbe"
+                },
+                "type": "color",
+                "value": "#ffffff",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnSecondary",
+                "order": 440
+            },
+            "ekastu-fs-button-mobile": {
+                "label": {
+                    "en-GB": "Mobile (≤ 480px)",
+                    "de-DE": "Mobil (≤ 480px)"
+                },
+                "type": "text",
+                "value": "clamp(13px, 3.5vw, 15px)",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnText",
+                "section": "ekastuTypoButton",
+                "order": 450
+            },
+            "ekastu-fs-button-tablet": {
+                "label": {
+                    "en-GB": "Tablet (≤ 1024px)",
+                    "de-DE": "Tablet (≤ 1024px)"
+                },
+                "type": "text",
+                "value": "clamp(13px, 1.5vw, 15px)",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnText",
+                "section": "ekastuTypoButton",
+                "order": 460
+            },
+            "ekastu-fs-button-desktop": {
+                "label": {
+                    "en-GB": "Desktop (> 1024px)",
+                    "de-DE": "Desktop (> 1024px)"
+                },
+                "type": "text",
+                "value": "clamp(13px, 1.1vw, 15px)",
+                "editable": true,
+                "tab": "buttons",
+                "block": "ekastuBtnText",
+                "section": "ekastuTypoButton",
+                "order": 470
             },
             "ekastu-btn-text-transform": {
                 "label": {
-                    "en-GB": "Text transform (all buttons)",
-                    "de-DE": "Text-Transformation (alle Buttons)"
+                    "en-GB": "Text transform",
+                    "de-DE": "Text-Transformation"
                 },
                 "type": "text",
                 "value": "none",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3140
+                "tab": "buttons",
+                "block": "ekastuBtnText",
+                "section": "ekastuBtnTextStyle",
+                "order": 480
             },
             "ekastu-btn-letter-spacing": {
                 "label": {
-                    "en-GB": "Letter spacing (all buttons)",
-                    "de-DE": "Zeichenabstand (alle Buttons)"
+                    "en-GB": "Letter spacing",
+                    "de-DE": "Zeichenabstand"
                 },
                 "type": "text",
                 "value": "normal",
                 "editable": true,
-                "block": "ekastuButtons",
-                "order": 3150
+                "tab": "buttons",
+                "block": "ekastuBtnText",
+                "section": "ekastuBtnTextStyle",
+                "order": 490
             },
-            "ekastu-container-max-width": {
+            "ekastu-fs-pdp-h1-mobile": {
                 "label": {
-                    "en-GB": "Container max width",
-                    "de-DE": "Container maximale Breite"
+                    "en-GB": "Mobile (≤ 480px)",
+                    "de-DE": "Mobil (≤ 480px)"
                 },
                 "type": "text",
-                "value": "1240px",
+                "value": "20px",
                 "editable": true,
-                "block": "ekastuLayout",
-                "order": 4010,
+                "tab": "pdp",
+                "block": "ekastuPdpTypography",
+                "section": "ekastuTypoPdpH1",
+                "order": 500
+            },
+            "ekastu-fs-pdp-h1-tablet": {
+                "label": {
+                    "en-GB": "Tablet (≤ 1024px)",
+                    "de-DE": "Tablet (≤ 1024px)"
+                },
+                "type": "text",
+                "value": "22px",
+                "editable": true,
+                "tab": "pdp",
+                "block": "ekastuPdpTypography",
+                "section": "ekastuTypoPdpH1",
+                "order": 510
+            },
+            "ekastu-fs-pdp-h1-desktop": {
+                "label": {
+                    "en-GB": "Desktop (> 1024px)",
+                    "de-DE": "Desktop (> 1024px)"
+                },
+                "type": "text",
+                "value": "28px",
+                "editable": true,
+                "tab": "pdp",
+                "block": "ekastuPdpTypography",
+                "section": "ekastuTypoPdpH1",
+                "order": 520
+            },
+            "ekastu-btn-cart-bg": {
+                "label": {
+                    "en-GB": "Background",
+                    "de-DE": "Hintergrund"
+                },
+                "type": "color",
+                "value": "#28a745",
+                "editable": true,
+                "tab": "pdp",
+                "block": "ekastuPdpButtons",
+                "order": 530
+            },
+            "ekastu-btn-cart-hover-bg": {
+                "label": {
+                    "en-GB": "Hover background",
+                    "de-DE": "Hover Hintergrund"
+                },
+                "type": "color",
+                "value": "#218838",
+                "editable": true,
+                "tab": "pdp",
+                "block": "ekastuPdpButtons",
+                "order": 540,
                 "helpText": {
-                    "en-GB": "Site-wide container. Width = min(max width, 100% - 2 × side gutter); padding 0; margin 0 auto.",
-                    "de-DE": "Seitenweiter Container. Breite = min(max. Breite, 100% - 2 × Seitenabstand); Padding 0; Margin 0 auto."
+                    "en-GB": "Text colours follow the primary button (Buttons tab).",
+                    "de-DE": "Textfarben folgen dem primären Button (Tab Buttons)."
                 }
             },
-            "ekastu-container-gutter-desktop": {
+            "ekastu-fs-plp-h1-desktop": {
                 "label": {
-                    "en-GB": "Container side gutter – desktop",
-                    "de-DE": "Container Seitenabstand – Desktop"
+                    "en-GB": "Desktop (> 1024px)",
+                    "de-DE": "Desktop (> 1024px)"
                 },
                 "type": "text",
-                "value": "24px",
+                "value": "32px",
                 "editable": true,
-                "block": "ekastuLayout",
-                "order": 4020
-            },
-            "ekastu-container-gutter-tablet": {
-                "label": {
-                    "en-GB": "Container side gutter – tablet (≤ 768px)",
-                    "de-DE": "Container Seitenabstand – Tablet (≤ 768px)"
-                },
-                "type": "text",
-                "value": "16px",
-                "editable": true,
-                "block": "ekastuLayout",
-                "order": 4030
-            },
-            "ekastu-container-gutter-mobile": {
-                "label": {
-                    "en-GB": "Container side gutter – mobile (≤ 480px)",
-                    "de-DE": "Container Seitenabstand – Mobil (≤ 480px)"
-                },
-                "type": "text",
-                "value": "12px",
-                "editable": true,
-                "block": "ekastuLayout",
-                "order": 4040
-            },
-            "ekastu-section-spacing-mobile": {
-                "label": {
-                    "en-GB": "Section vertical padding – mobile (≤ 480px)",
-                    "de-DE": "Sektion vertikales Padding – Mobil (≤ 480px)"
-                },
-                "type": "text",
-                "value": "clamp(48px, 13vw, 64px)",
-                "editable": true,
-                "block": "ekastuLayout",
-                "order": 4050,
+                "tab": "plp",
+                "block": "ekastuPlpTypography",
+                "section": "ekastuTypoPlpH1",
+                "order": 550,
                 "helpText": {
-                    "en-GB": "Spec: 48px–64px",
-                    "de-DE": "Vorgabe: 48px–64px"
-                }
-            },
-            "ekastu-section-spacing-tablet": {
-                "label": {
-                    "en-GB": "Section vertical padding – tablet (≤ 1024px)",
-                    "de-DE": "Sektion vertikales Padding – Tablet (≤ 1024px)"
-                },
-                "type": "text",
-                "value": "clamp(56px, 7.5vw, 80px)",
-                "editable": true,
-                "block": "ekastuLayout",
-                "order": 4060,
-                "helpText": {
-                    "en-GB": "Spec: 56px–80px",
-                    "de-DE": "Vorgabe: 56px–80px"
-                }
-            },
-            "ekastu-section-spacing-desktop": {
-                "label": {
-                    "en-GB": "Section vertical padding – desktop (> 1024px)",
-                    "de-DE": "Sektion vertikales Padding – Desktop (> 1024px)"
-                },
-                "type": "text",
-                "value": "clamp(56px, 5.5vw, 88px)",
-                "editable": true,
-                "block": "ekastuLayout",
-                "order": 4070,
-                "helpText": {
-                    "en-GB": "Spec: 56px–88px",
-                    "de-DE": "Vorgabe: 56px–88px"
+                    "en-GB": "Tablet/mobile use the global H1 (Typography tab).",
+                    "de-DE": "Tablet/Mobil nutzen die globale H1 (Tab Typografie)."
                 }
             }
         }

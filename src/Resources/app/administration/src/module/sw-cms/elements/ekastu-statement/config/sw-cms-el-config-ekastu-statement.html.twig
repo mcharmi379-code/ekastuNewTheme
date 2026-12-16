@@ -1,0 +1,46 @@
+{% block sw_cms_el_config_ekastu_statement %}
+<div class="sw-cms-el-config-ekastu-statement">
+    <sw-upload-listener
+        :upload-tag="uploadTag"
+        auto-upload
+        @media-upload-finish="onIconUpload"
+    />
+
+    <sw-media-upload-v2
+        :upload-tag="uploadTag"
+        :source="element.config.iconMedia.value"
+        label="Icon (image / SVG)"
+        file-accept="image/*"
+        :default-folder="defaultFolderName"
+        :allow-multi-select="false"
+        @media-upload-sidebar-open="onOpenMediaModal"
+        @media-upload-remove-image="onIconRemove"
+    />
+
+    <sw-text-field
+        v-model:value="element.config.heading.value"
+        label="Heading (H2)"
+        placeholder="Wir verkaufen alle Arten von Sicherheitsausrüstung"
+    />
+
+    {# sw-textarea-field only emits update:modelValue, so plain v-model is required #}
+    <sw-textarea-field
+        v-model="element.config.bodyText.value"
+        label="Body Text"
+        placeholder="Von Atemschutz bis Erste Hilfe – ..."
+    />
+
+    <sw-colorpicker
+        v-model:value="element.config.backgroundColor.value"
+        label="Background Color"
+        help-text="Leave empty to use the theme primary colour."
+    />
+
+    <sw-media-modal-v2
+        v-if="mediaModalIsOpen"
+        :allow-multi-select="false"
+        @media-modal-selection-change="onSelectionChanges"
+        @modal-close="onCloseMediaModal"
+    />
+</div>
+{% endblock %}

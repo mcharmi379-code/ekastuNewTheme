@@ -63,7 +63,8 @@ Shopware.Service('cmsService').registerCmsElement({
     defaultConfig: {
         backgroundColor: {
             source: 'static',
-            value: '#32A068',
+            // empty = use the theme config colour
+            value: '',
         },
         subheading: {
             source: 'static',
@@ -75,11 +76,13 @@ Shopware.Service('cmsService').registerCmsElement({
         },
         buttonBgColor: {
             source: 'static',
-            value: '#000000',
+            // empty = use the theme config colour
+            value: '',
         },
         buttonTextColor: {
             source: 'static',
-            value: '#ffffff',
+            // empty = use the theme config colour
+            value: '',
         },
         buttonLabel: {
             source: 'static',

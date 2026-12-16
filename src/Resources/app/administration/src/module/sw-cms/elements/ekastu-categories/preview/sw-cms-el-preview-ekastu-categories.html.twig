@@ -1,0 +1,15 @@
+{% block sw_cms_el_preview_ekastu_categories %}
+<div class="sw-cms-el-preview-ekastu-categories">
+    <div class="sw-cms-el-preview-ekastu-categories__title">Nach Kategorie einkaufen</div>
+    <div class="sw-cms-el-preview-ekastu-categories__cards">
+        <div
+            v-for="n in 6"
+            :key="n"
+            class="sw-cms-el-preview-ekastu-categories__card"
+        >
+            <div class="sw-cms-el-preview-ekastu-categories__img"></div>
+            <div class="sw-cms-el-preview-ekastu-categories__label"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

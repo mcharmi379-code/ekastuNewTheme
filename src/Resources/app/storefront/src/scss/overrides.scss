@@ -13,6 +13,7 @@ $sw-color-brand-secondary: #000000 !default;
 $sw-background-color: #f7f8f5 !default;
 $sw-border-color: #e5e7eb !default;
 $sw-text-color: #111827 !default;
+$sw-headline-color: #2b3136 !default;
 
 // Font families
 $sw-font-family-base: 'DM Sans', sans-serif !default;
@@ -68,6 +69,14 @@ $ekastu-container-gutter-mobile: 12px !default;
 $ekastu-section-spacing-mobile: clamp(48px, 13vw, 64px) !default;
 $ekastu-section-spacing-tablet: clamp(56px, 7.5vw, 80px) !default;
 $ekastu-section-spacing-desktop: clamp(56px, 5.5vw, 88px) !default;
+
+// Cards & grids
+$ekastu-card-radius: 12px !default;
+$ekastu-image-hover-zoom: 1.06 !default;
+$ekastu-transition-duration: 0.3s !default;
+$ekastu-grid-gap-mobile: 12px !default;
+$ekastu-grid-gap-tablet: 16px !default;
+$ekastu-grid-gap-desktop: 20px !default;
 
 // Breakpoints from the styling specification
 $ekastu-bp-tablet: 1024px;

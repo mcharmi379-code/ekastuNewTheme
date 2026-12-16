@@ -1,0 +1,32 @@
+// Admin canvas preview only (the storefront uses the theme config variables)
+.sw-cms-el-ekastu-statement {
+    padding: 40px 24px;
+    color: #fff;
+    text-align: center;
+
+    &__icon {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 14px;
+
+        img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+    }
+
+    h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    p {
+        max-width: 480px;
+        margin: 0 auto;
+        font-size: 12px;
+        opacity: 0.9;
+    }
+}

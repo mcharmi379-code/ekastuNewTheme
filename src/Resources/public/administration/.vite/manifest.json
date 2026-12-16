@@ -1,6 +1,6 @@
 {
   "main.js": {
-    "file": "assets/ekastu-safety-theme-DldbMtU2.js",
+    "file": "assets/ekastu-safety-theme-DGfLAnQy.js",
     "name": "ekastu-safety-theme",
     "src": "main.js",
     "isEntry": true,
@@ -42,19 +42,22 @@
     "isDynamicEntry": true
   },
   "module/sw-cms/elements/ekastu-features/component/index.js": {
-    "file": "assets/index-BM0D8YOD.js",
+    "file": "assets/index-BqVKKIA2.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-features/component/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-BoKGzeLV.css"
+      "assets/index-DLxNlAf1.css"
     ]
   },
   "module/sw-cms/elements/ekastu-features/config/index.js": {
-    "file": "assets/index-BFqAtr1u.js",
+    "file": "assets/index-DAoXdWHA.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-features/config/index.js",
-    "isDynamicEntry": true
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-tAbzUR0D.css"
+    ]
   },
   "module/sw-cms/elements/ekastu-features/preview/index.js": {
     "file": "assets/index-CUVze2Es.js",
@@ -75,7 +78,7 @@
     ]
   },
   "module/sw-cms/elements/ekastu-hero/config/index.js": {
-    "file": "assets/index-HwR6A4tm.js",
+    "file": "assets/index-DyPX65mA.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-hero/config/index.js",
     "isDynamicEntry": true

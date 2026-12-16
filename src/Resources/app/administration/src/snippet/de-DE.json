@@ -12,88 +12,88 @@
     },
     "sw-theme": {
         "EkastuSafetyTheme": {
-            "default": {
-                "ekastuButtons": {
-                    "label": "Buttons",
-                    "default": {
-                        "ekastu-btn-primary-bg": {
-                            "label": "Primär Hintergrund (.btn-primary / .btn-green / .btn-revoke)"
-                        },
-                        "ekastu-btn-primary-color": {
-                            "label": "Primär Textfarbe"
-                        },
-                        "ekastu-btn-primary-hover-bg": {
-                            "label": "Primär Hover Hintergrund (.btn-primary / .btn-green)"
-                        },
-                        "ekastu-btn-primary-hover-color": {
-                            "label": "Primär Hover Textfarbe"
-                        },
-                        "ekastu-btn-revoke-hover-bg": {
-                            "label": "Revoke-Button Hover Hintergrund (.btn-revoke)"
-                        },
-                        "ekastu-btn-cart-bg": {
-                            "label": "In den Warenkorb Hintergrund (.btn-buy / .btn-add-cart-full)"
-                        },
-                        "ekastu-btn-cart-hover-bg": {
-                            "label": "In den Warenkorb Hover Hintergrund"
-                        },
-                        "ekastu-btn-secondary-bg": {
-                            "label": "Sekundär Hintergrund (.btn-secondary / .btn-black)"
-                        },
-                        "ekastu-btn-secondary-color": {
-                            "label": "Sekundär Textfarbe"
-                        },
-                        "ekastu-btn-secondary-hover-bg": {
-                            "label": "Sekundär Hover Hintergrund (.btn-secondary / .btn-black)"
-                        },
-                        "ekastu-btn-secondary-hover-color": {
-                            "label": "Sekundär Hover Textfarbe"
-                        },
-                        "ekastu-btn-dark-bg": {
-                            "label": "Dunkler Button Hintergrund (.btn-dark)"
-                        },
-                        "ekastu-btn-dark-hover-bg": {
-                            "label": "Dunkler Button Hover Hintergrund (.btn-dark)"
-                        },
-                        "ekastu-btn-text-transform": {
-                            "label": "Text-Transformation (alle Buttons)"
-                        },
-                        "ekastu-btn-letter-spacing": {
-                            "label": "Zeichenabstand (alle Buttons)"
-                        }
-                    }
-                },
+            "layout": {
+                "label": "Layout",
                 "ekastuLayout": {
-                    "label": "Layout",
-                    "default": {
+                    "ekastuContainer": {
                         "ekastu-container-max-width": {
-                            "label": "Container maximale Breite",
-                            "helpText": "Seitenweiter Container. Breite = min(max. Breite, 100% - 2 × Seitenabstand); Padding 0; Margin 0 auto."
+                            "label": "Maximale Breite",
+                            "helpText": "Breite = min(max. Breite, 100% - 2 × Seitenabstand); Padding 0; Margin 0 auto."
                         },
                         "ekastu-container-gutter-desktop": {
-                            "label": "Container Seitenabstand – Desktop"
+                            "label": "Seitenabstand – Desktop"
                         },
                         "ekastu-container-gutter-tablet": {
-                            "label": "Container Seitenabstand – Tablet (≤ 768px)"
+                            "label": "Seitenabstand – Tablet (≤ 768px)"
                         },
                         "ekastu-container-gutter-mobile": {
-                            "label": "Container Seitenabstand – Mobil (≤ 480px)"
+                            "label": "Seitenabstand – Mobil (≤ 480px)"
                         },
+                        "label": "Container (gesamte Seite)"
+                    },
+                    "ekastuSectionSpacing": {
                         "ekastu-section-spacing-mobile": {
-                            "label": "Sektion vertikales Padding – Mobil (≤ 480px)",
-                            "helpText": "Vorgabe: 48px–64px"
+                            "label": "Mobil (≤ 480px)"
                         },
                         "ekastu-section-spacing-tablet": {
-                            "label": "Sektion vertikales Padding – Tablet (≤ 1024px)",
-                            "helpText": "Vorgabe: 56px–80px"
+                            "label": "Tablet (≤ 1024px)"
                         },
                         "ekastu-section-spacing-desktop": {
-                            "label": "Sektion vertikales Padding – Desktop (> 1024px)",
-                            "helpText": "Vorgabe: 56px–88px"
-                        }
-                    }
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Abstand zwischen Sektionen (vertikales Padding)"
+                    },
+                    "label": "Layout"
                 },
-                "typography": {
+                "ekastuCards": {
+                    "ekastuCardStyle": {
+                        "ekastu-card-radius": {
+                            "label": "Eckenradius Karten / Bilder"
+                        },
+                        "ekastu-image-hover-zoom": {
+                            "label": "Bild-Zoom bei Hover (Faktor)",
+                            "helpText": "1 = kein Zoom, 1.06 = 6% Zoom"
+                        },
+                        "ekastu-transition-duration": {
+                            "label": "Dauer der Hover-Animation"
+                        },
+                        "label": "Karten"
+                    },
+                    "ekastuGridGap": {
+                        "ekastu-grid-gap-mobile": {
+                            "label": "Mobil (≤ 480px)"
+                        },
+                        "ekastu-grid-gap-tablet": {
+                            "label": "Tablet (≤ 1024px)"
+                        },
+                        "ekastu-grid-gap-desktop": {
+                            "label": "Desktop (> 1024px)"
+                        },
+                        "label": "Abstand zwischen Karten"
+                    },
+                    "label": "Karten & Raster"
+                }
+            },
+            "typography": {
+                "label": "Typografie",
+                "ekastuFonts": {
+                    "default": {
+                        "sw-font-family-headline": {
+                            "label": "Überschriften-Schrift"
+                        },
+                        "sw-font-family-base": {
+                            "label": "Fließtext-Schrift"
+                        },
+                        "sw-headline-color": {
+                            "label": "Überschriftenfarbe"
+                        },
+                        "sw-text-color": {
+                            "label": "Textfarbe"
+                        }
+                    },
+                    "label": "Schriften & Textfarben"
+                },
+                "ekastuHeadings": {
                     "ekastuTypoH1": {
                         "ekastu-fs-h1-mobile": {
                             "label": "Mobil (≤ 480px)"
@@ -104,7 +104,7 @@
                         "ekastu-fs-h1-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "H1 Schriftgröße"
+                        "label": "H1"
                     },
                     "ekastuTypoH2": {
                         "ekastu-fs-h2-mobile": {
@@ -116,7 +116,7 @@
                         "ekastu-fs-h2-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "H2 Schriftgröße"
+                        "label": "H2"
                     },
                     "ekastuTypoH3": {
                         "ekastu-fs-h3-mobile": {
@@ -128,7 +128,7 @@
                         "ekastu-fs-h3-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "H3 Schriftgröße"
+                        "label": "H3"
                     },
                     "ekastuTypoH4": {
                         "ekastu-fs-h4-mobile": {
@@ -140,8 +140,11 @@
                         "ekastu-fs-h4-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "H4 Schriftgröße"
+                        "label": "H4 (H5 / H6 erben)"
                     },
+                    "label": "Überschriften – Schriftgröße"
+                },
+                "ekastuBodyText": {
                     "ekastuTypoContent": {
                         "ekastu-fs-content-mobile": {
                             "label": "Mobil (≤ 480px)"
@@ -152,8 +155,67 @@
                         "ekastu-fs-content-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "Fließtext Schriftgröße"
+                        "label": "Fließtext"
                     },
+                    "label": "Fließtext – Schriftgröße"
+                },
+                "ekastuAboutPage": {
+                    "ekastuTypoAboutH2": {
+                        "ekastu-fs-about-h2-desktop": {
+                            "label": "Desktop (> 1024px)",
+                            "helpText": "Gilt für H2-Überschriften in CMS-Sektionen mit der CSS-Klasse \"ekastu-page-about\". Tablet/Mobil nutzen die globale H2."
+                        },
+                        "label": "H2 Schriftgröße"
+                    },
+                    "label": "Über-uns-Seite"
+                }
+            },
+            "buttons": {
+                "label": "Buttons",
+                "ekastuBtnPrimary": {
+                    "default": {
+                        "ekastu-btn-primary-bg": {
+                            "label": "Hintergrund"
+                        },
+                        "ekastu-btn-primary-color": {
+                            "label": "Textfarbe"
+                        },
+                        "ekastu-btn-primary-hover-bg": {
+                            "label": "Hover Hintergrund (.btn-primary / .btn-green)"
+                        },
+                        "ekastu-btn-primary-hover-color": {
+                            "label": "Hover Textfarbe"
+                        },
+                        "ekastu-btn-revoke-hover-bg": {
+                            "label": "Hover Hintergrund (.btn-revoke)"
+                        }
+                    },
+                    "label": "Primärer Button (.btn-primary / .btn-green / .btn-revoke)"
+                },
+                "ekastuBtnSecondary": {
+                    "default": {
+                        "ekastu-btn-secondary-bg": {
+                            "label": "Hintergrund (.btn-secondary / .btn-black)"
+                        },
+                        "ekastu-btn-dark-bg": {
+                            "label": "Hintergrund (.btn-dark)"
+                        },
+                        "ekastu-btn-secondary-color": {
+                            "label": "Textfarbe"
+                        },
+                        "ekastu-btn-secondary-hover-bg": {
+                            "label": "Hover Hintergrund (.btn-secondary / .btn-black)"
+                        },
+                        "ekastu-btn-dark-hover-bg": {
+                            "label": "Hover Hintergrund (.btn-dark)"
+                        },
+                        "ekastu-btn-secondary-hover-color": {
+                            "label": "Hover Textfarbe"
+                        }
+                    },
+                    "label": "Sekundärer Button (.btn-secondary / .btn-black / .btn-dark)"
+                },
+                "ekastuBtnText": {
                     "ekastuTypoButton": {
                         "ekastu-fs-button-mobile": {
                             "label": "Mobil (≤ 480px)"
@@ -164,8 +226,23 @@
                         "ekastu-fs-button-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "Button Schriftgröße"
+                        "label": "Schriftgröße"
                     },
+                    "ekastuBtnTextStyle": {
+                        "ekastu-btn-text-transform": {
+                            "label": "Text-Transformation"
+                        },
+                        "ekastu-btn-letter-spacing": {
+                            "label": "Zeichenabstand"
+                        },
+                        "label": "Textstil"
+                    },
+                    "label": "Button-Text (alle Buttons)"
+                }
+            },
+            "pdp": {
+                "label": "PDP (Produktseite)",
+                "ekastuPdpTypography": {
                     "ekastuTypoPdpH1": {
                         "ekastu-fs-pdp-h1-mobile": {
                             "label": "Mobil (≤ 480px)"
@@ -176,21 +253,34 @@
                         "ekastu-fs-pdp-h1-desktop": {
                             "label": "Desktop (> 1024px)"
                         },
-                        "label": "Produktseite H1 Schriftgröße"
+                        "label": "Produktname H1 – Schriftgröße"
                     },
+                    "label": "Typografie"
+                },
+                "ekastuPdpButtons": {
+                    "default": {
+                        "ekastu-btn-cart-bg": {
+                            "label": "Hintergrund"
+                        },
+                        "ekastu-btn-cart-hover-bg": {
+                            "label": "Hover Hintergrund",
+                            "helpText": "Textfarben folgen dem primären Button (Tab Buttons)."
+                        }
+                    },
+                    "label": "In-den-Warenkorb-Button (.btn-buy / .btn-add-cart-full)"
+                }
+            },
+            "plp": {
+                "label": "PLP (Kategorieseite)",
+                "ekastuPlpTypography": {
                     "ekastuTypoPlpH1": {
                         "ekastu-fs-plp-h1-desktop": {
-                            "label": "Desktop (> 1024px)"
-                        },
-                        "label": "Kategorieseite (PLP) H1 Schriftgröße"
-                    },
-                    "ekastuTypoAboutH2": {
-                        "ekastu-fs-about-h2-desktop": {
                             "label": "Desktop (> 1024px)",
-                            "helpText": "Gilt für H2-Überschriften in CMS-Sektionen mit der CSS-Klasse \"ekastu-page-about\"."
+                            "helpText": "Tablet/Mobil nutzen die globale H1 (Tab Typografie)."
                         },
-                        "label": "Über-uns-Seite H2 Schriftgröße"
-                    }
+                        "label": "Kategorie H1 – Schriftgröße"
+                    },
+                    "label": "Typografie"
                 }
             }
         }

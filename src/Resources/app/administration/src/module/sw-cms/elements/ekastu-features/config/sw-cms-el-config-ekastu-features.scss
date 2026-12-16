@@ -1,0 +1,57 @@
+.sw-cms-el-config-ekastu-features {
+    &__cards {
+        margin-bottom: 16px;
+    }
+
+    &__card {
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        background: #fff;
+
+        &.is--open {
+            border-color: #189eff;
+        }
+    }
+
+    &__card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    &__card-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+        padding: 4px 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+        font-size: 14px;
+        color: #1c1c1c;
+    }
+
+    &__card-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #758ca3;
+    }
+
+    &__card-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+
+    &__card-body {
+        padding: 12px;
+        border-top: 1px solid #d1d9e0;
+    }
+}

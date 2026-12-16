@@ -21,6 +21,7 @@
                 <sw-colorpicker
                     v-model:value="element.config.backgroundColor.value"
                     label="Background Color"
+                    help-text="Leave empty to use the theme primary colour."
                 />
 
                 <sw-text-field
@@ -38,11 +39,13 @@
                 <sw-colorpicker
                     v-model:value="element.config.buttonBgColor.value"
                     label="Button Background Color"
+                    help-text="Leave empty to use the theme secondary button colour."
                 />
 
                 <sw-colorpicker
                     v-model:value="element.config.buttonTextColor.value"
                     label="Button Text Color"
+                    help-text="Leave empty to use the theme secondary button text colour."
                 />
 
                 <sw-text-field

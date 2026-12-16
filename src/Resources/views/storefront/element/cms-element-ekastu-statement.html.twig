@@ -1,0 +1,33 @@
+{% block element_ekastu_statement %}
+    {% set config = element.fieldConfig.elements %}
+    {% set heading = config.heading.value|default('') %}
+    {% set bodyText = config.bodyText.value|default('') %}
+    {% set backgroundColor = config.backgroundColor.value|default('') %}
+    {% set iconMedia = element.data.iconMedia ?? null %}
+
+    {# Background defaults to the theme primary colour (base.scss); the
+       element colour only overrides it when set. #}
+    <section
+        class="ekastu-statement"
+        {% if backgroundColor %}style="--ekastu-statement-bg: {{ backgroundColor }};"{% endif %}
+    >
+        <div class="ekastu-statement__container">
+            <div class="ekastu-statement__icon" aria-hidden="true">
+                {% if iconMedia %}
+                    <img src="{{ iconMedia.url }}" class="ekastu-statement__icon-img" alt="" loading="lazy">
+                {% else %}
+                    {# Default shield icon when no image is uploaded #}
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                {% endif %}
+            </div>
+
+            {% if heading %}
+                <h2 class="ekastu-statement__heading">{{ heading }}</h2>
+            {% endif %}
+
+            {% if bodyText %}
+                <p class="ekastu-statement__body">{{ bodyText }}</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

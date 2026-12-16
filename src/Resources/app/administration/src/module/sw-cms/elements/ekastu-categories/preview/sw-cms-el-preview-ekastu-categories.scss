@@ -1,0 +1,32 @@
+.sw-cms-el-preview-ekastu-categories {
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+
+    &__title {
+        font-size: 10px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+    }
+
+    &__img {
+        aspect-ratio: 1 / 1;
+        border-radius: 4px;
+        background: #d1d5db;
+    }
+
+    &__label {
+        height: 3px;
+        width: 70%;
+        margin: 4px auto 0;
+        background: #9ca3af;
+        border-radius: 2px;
+    }
+}

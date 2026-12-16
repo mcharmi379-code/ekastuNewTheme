@@ -1,0 +1,44 @@
+{% block sw_cms_el_ekastu_categories %}
+<div class="sw-cms-el-ekastu-categories">
+    <h2 class="sw-cms-el-ekastu-categories__heading">
+        {{ element.config.heading.value }}
+    </h2>
+
+    <div
+        class="sw-cms-el-ekastu-categories__grid"
+        :style="gridStyle"
+    >
+        <template v-if="categories.length">
+            <div
+                v-for="category in categories"
+                :key="category.id"
+                class="sw-cms-el-ekastu-categories__card"
+            >
+                <div class="sw-cms-el-ekastu-categories__image">
+                    <img
+                        v-if="category.media && category.media.url"
+                        :src="category.media.url"
+                        :alt="categoryName(category)"
+                    >
+                </div>
+                <div class="sw-cms-el-ekastu-categories__name">
+                    {{ categoryName(category) }}
+                </div>
+            </div>
+        </template>
+
+        <template v-else>
+            <div
+                v-for="n in placeholderCount"
+                :key="n"
+                class="sw-cms-el-ekastu-categories__card"
+            >
+                <div class="sw-cms-el-ekastu-categories__image"></div>
+                <div class="sw-cms-el-ekastu-categories__name">
+                    Category
+                </div>
+            </div>
+        </template>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% block block_ekastu_advice_block %}
+    {% set element = block.slots.getSlot('content') %}
+    <div class="cms-block-ekastu-advice-block" data-cms-element-id="{{ element.id }}">
+        {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+    </div>
+{% endblock %}

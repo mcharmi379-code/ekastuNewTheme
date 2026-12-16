@@ -1,0 +1,60 @@
+// Admin canvas preview only (the storefront uses the theme config variables)
+.sw-cms-el-ekastu-advice {
+    padding: 24px;
+    background: #f7f8f5;
+
+    &__banner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: #32a068;
+        color: #fff;
+    }
+
+    &__icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+    }
+
+    &__text {
+        min-width: 0;
+
+        p {
+            margin: 0 0 2px;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+    }
+
+    &__btn {
+        margin-left: auto;
+        flex-shrink: 0;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: #fff;
+        color: #111827;
+        font-size: 12px;
+        font-weight: 600;
+    }
+}

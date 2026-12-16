@@ -1,10 +1,10 @@
 {% block element_ekastu_hero %}
     {% set config = element.fieldConfig.elements %}
-    {% set backgroundColor = config.backgroundColor.value|default('#32A068') %}
+    {% set backgroundColor = config.backgroundColor.value|default('') %}
     {% set subheading = config.subheading.value|default('') %}
     {% set heading = config.heading.value|default('') %}
-    {% set buttonBgColor = config.buttonBgColor.value|default('#000000') %}
-    {% set buttonTextColor = config.buttonTextColor.value|default('#ffffff') %}
+    {% set buttonBgColor = config.buttonBgColor.value|default('') %}
+    {% set buttonTextColor = config.buttonTextColor.value|default('') %}
     {% set buttonLabel = config.buttonLabel.value|default('') %}
     {% set buttonUrl = config.buttonUrl.value|default('#') %}
     {% set buttonNewTab = config.buttonNewTab.value|default(false) %}
@@ -12,9 +12,22 @@
 
     {% set mainImage = element.data.mainImage ?? null %}
 
+    {# Colours come from the theme config (see base.scss). Element colours only
+       override them when set, via CSS custom properties. #}
+    {% set heroStyle = '' %}
+    {% if backgroundColor %}
+        {% set heroStyle = heroStyle ~ '--ekastu-hero-bg: ' ~ backgroundColor ~ ';' %}
+    {% endif %}
+    {% if buttonBgColor %}
+        {% set heroStyle = heroStyle ~ '--ekastu-hero-btn-bg: ' ~ buttonBgColor ~ '; --ekastu-hero-btn-hover-bg: ' ~ buttonBgColor ~ ';' %}
+    {% endif %}
+    {% if buttonTextColor %}
+        {% set heroStyle = heroStyle ~ '--ekastu-hero-btn-color: ' ~ buttonTextColor ~ '; --ekastu-hero-btn-hover-color: ' ~ buttonTextColor ~ ';' %}
+    {% endif %}
+
     <section
         class="ekastu-hero"
-        style="background: linear-gradient(90deg, {{ backgroundColor }} 0%, {{ backgroundColor }}cc 65%, #f7f8f5 100%);"
+        {% if heroStyle %}style="{{ heroStyle }}"{% endif %}
     >
         <div class="ekastu-hero__container">
             <div class="ekastu-hero__grid">
@@ -35,7 +48,6 @@
                             <a
                                 href="{{ buttonUrl }}"
                                 class="ekastu-hero__btn"
-                                style="background-color: {{ buttonBgColor }}; color: {{ buttonTextColor }};"
                                 {% if buttonNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
                             >
                                 <span>{{ buttonLabel }}</span>

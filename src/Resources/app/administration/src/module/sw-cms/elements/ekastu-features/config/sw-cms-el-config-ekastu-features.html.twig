@@ -6,50 +6,105 @@
         placeholder="Schutz gemacht für Profis"
     />
 
+    {# sw-textarea-field only emits update:modelValue, so plain v-model is required #}
     <sw-textarea-field
-        v-model:value="element.config.bodyText.value"
+        v-model="element.config.bodyText.value"
         label="Body Text"
         placeholder="Wir kombinieren 90 Jahre Erfahrung..."
     />
 
     <sw-number-field
         v-model:value="element.config.cardsPerRow.value"
-        label="Cards per row"
+        label="Cards per row (desktop)"
+        number-type="int"
+        :step="1"
         :min="1"
         :max="6"
     />
 
-    <div
-        v-for="(card, index) in element.config.cards.value"
-        :key="index"
-        style="border: 1px solid #d1d9e0; border-radius: 4px; padding: 12px; margin-bottom: 12px;"
-    >
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <strong>Card {{ index + 1 }}</strong>
-            <sw-button
-                size="x-small"
-                variant="danger"
-                @click="onRemoveCard(index)"
+    <div class="sw-cms-el-config-ekastu-features__cards">
+        <div
+            v-for="(card, index) in cards"
+            :key="card.id"
+            class="sw-cms-el-config-ekastu-features__card"
+            :class="{ 'is--open': isCardOpen(card) }"
+        >
+            <div class="sw-cms-el-config-ekastu-features__card-header">
+                <button
+                    type="button"
+                    class="sw-cms-el-config-ekastu-features__card-toggle"
+                    :aria-expanded="isCardOpen(card) ? 'true' : 'false'"
+                    @click="toggleCard(card)"
+                >
+                    <sw-icon
+                        :name="isCardOpen(card) ? 'regular-chevron-down-xs' : 'regular-chevron-right-xs'"
+                        size="12px"
+                    />
+                    <strong>Card {{ index + 1 }}</strong>
+                    <span class="sw-cms-el-config-ekastu-features__card-title">
+                        {{ card.title }}
+                    </span>
+                </button>
+
+                <div class="sw-cms-el-config-ekastu-features__card-actions">
+                    <sw-button
+                        size="x-small"
+                        :disabled="index === 0"
+                        @click="onMoveCard(index, -1)"
+                    >
+                        ↑
+                    </sw-button>
+                    <sw-button
+                        size="x-small"
+                        :disabled="index === cards.length - 1"
+                        @click="onMoveCard(index, 1)"
+                    >
+                        ↓
+                    </sw-button>
+                    <sw-button
+                        size="x-small"
+                        variant="danger"
+                        @click="onRemoveCard(index)"
+                    >
+                        Remove
+                    </sw-button>
+                </div>
+            </div>
+
+            <div
+                v-if="isCardOpen(card)"
+                class="sw-cms-el-config-ekastu-features__card-body"
             >
-                Remove
-            </sw-button>
+                <sw-upload-listener
+                    :upload-tag="uploadTag(card)"
+                    auto-upload
+                    @media-upload-finish="(e) => onIconUpload(index, e)"
+                />
+
+                <sw-media-upload-v2
+                    :upload-tag="uploadTag(card)"
+                    :source="card.iconMediaId"
+                    label="Icon (image / SVG)"
+                    file-accept="image/*"
+                    :default-folder="defaultFolderName"
+                    :allow-multi-select="false"
+                    @media-upload-sidebar-open="onOpenMediaModal(index)"
+                    @media-upload-remove-image="onIconRemove(index)"
+                />
+
+                <sw-text-field
+                    :value="card.title"
+                    label="Card Heading (H3)"
+                    @update:value="(value) => updateCard(index, { title: value })"
+                />
+
+                <sw-textarea-field
+                    :model-value="card.text"
+                    label="Card Body Text"
+                    @update:model-value="(value) => updateCard(index, { text: value })"
+                />
+            </div>
         </div>
-
-        <sw-select-field
-            v-model:value="card.icon"
-            label="Icon"
-            :options="iconOptions"
-        />
-
-        <sw-text-field
-            v-model:value="card.title"
-            label="Card Heading (H3)"
-        />
-
-        <sw-textarea-field
-            v-model:value="card.text"
-            label="Card Body Text"
-        />
     </div>
 
     <sw-button
@@ -59,5 +114,12 @@
     >
         Add Card
     </sw-button>
+
+    <sw-media-modal-v2
+        v-if="mediaModalCardIndex !== null"
+        :allow-multi-select="false"
+        @media-modal-selection-change="onMediaSelectionChange"
+        @modal-close="onCloseMediaModal"
+    />
 </div>
 {% endblock %}

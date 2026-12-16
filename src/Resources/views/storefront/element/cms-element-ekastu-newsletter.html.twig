@@ -1,0 +1,79 @@
+{% block element_ekastu_newsletter %}
+    {% set config = element.fieldConfig.elements %}
+    {% set heading = config.heading.value|default('newsletter.headline'|trans) %}
+    {% set bodyText = config.bodyText.value|default('') %}
+    {% set emailPlaceholder = config.emailPlaceholder.value|default('newsletter.placeholderMail'|trans|striptags) %}
+    {% set buttonLabel = config.buttonLabel.value|default('newsletter.formSubmit'|trans|striptags) %}
+    {% set requireDataProtection = config('core.loginRegistration.requireDataProtectionCheckbox') == 1 %}
+    {% set showPrivacyNotice = config.showPrivacyNotice.value is not defined or config.showPrivacyNotice.value or requireDataProtection %}
+    {% set formId = 'ekastu-newsletter-' ~ element.id %}
+
+    <section class="ekastu-newsletter">
+        <div class="ekastu-newsletter__container">
+            <div class="ekastu-newsletter__inner">
+                <div class="ekastu-newsletter__text">
+                    {% if heading %}
+                        <h2 class="ekastu-newsletter__heading" id="{{ formId }}-title">{{ heading }}</h2>
+                    {% endif %}
+                    {% if bodyText %}
+                        <p class="ekastu-newsletter__body">{{ bodyText }}</p>
+                    {% endif %}
+                </div>
+
+                {#
+                    Shopware newsletter subscription:
+                    - ".cms-element-form form" activates the core FormCmsHandler JS plugin
+                      (AJAX submit, success / error messages)
+                    - posts to the core newsletter route (double opt-in, captcha, validation)
+                #}
+                <div class="ekastu-newsletter__form-wrapper cms-element-form">
+                    <form
+                        action="{{ path('frontend.form.newsletter.register.handle') }}"
+                        method="post"
+                        class="ekastu-newsletter__form"
+                        id="{{ formId }}"
+                        {% if heading %}aria-labelledby="{{ formId }}-title"{% endif %}
+                    >
+                        <div class="form-content">
+                            <input type="hidden" name="option" value="{{ constant('Shopware\\Storefront\\Controller\\FormController::SUBSCRIBE') }}">
+
+                            <div class="ekastu-newsletter__fields">
+                                <label class="visually-hidden" for="{{ formId }}-email">
+                                    {{ 'newsletter.labelMail'|trans|striptags }}
+                                </label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    id="{{ formId }}-email"
+                                    class="form-control ekastu-newsletter__input"
+                                    placeholder="{{ emailPlaceholder }}"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                                <button type="submit" class="btn btn-primary ekastu-newsletter__btn">
+                                    {{ buttonLabel }}
+                                </button>
+                            </div>
+
+                            {% sw_include '@Storefront/storefront/component/captcha/base.html.twig' with {
+                                additionalClass: 'ekastu-newsletter__captcha',
+                                formId: formId
+                            } %}
+
+                            {% if showPrivacyNotice %}
+                                <div class="ekastu-newsletter__privacy">
+                                    {% sw_include '@Storefront/storefront/component/privacy-notice.html.twig' %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-hidden-fields">
+                            <input type="submit" class="submit--hidden d-none">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

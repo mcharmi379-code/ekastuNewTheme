@@ -1,0 +1,44 @@
+{% block element_ekastu_advice %}
+    {% set config = element.fieldConfig.elements %}
+    {% set bodyText = config.bodyText.value|default('') %}
+    {% set heading = config.heading.value|default('') %}
+    {% set buttonLabel = config.buttonLabel.value|default('') %}
+    {% set buttonUrl = config.buttonUrl.value|default('') %}
+    {% set buttonNewTab = config.buttonNewTab.value|default(false) %}
+    {% set iconMedia = element.data.iconMedia ?? null %}
+
+    <section class="ekastu-advice">
+        <div class="ekastu-advice__container">
+            <div class="ekastu-advice__banner">
+                <div class="ekastu-advice__icon" aria-hidden="true">
+                    {% if iconMedia %}
+                        <img src="{{ iconMedia.url }}" class="ekastu-advice__icon-img" alt="" loading="lazy">
+                    {% else %}
+                        {# Default headset icon when no image is uploaded #}
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    {% endif %}
+                </div>
+
+                <div class="ekastu-advice__text">
+                    {% if bodyText %}
+                        <p class="ekastu-advice__body">{{ bodyText }}</p>
+                    {% endif %}
+                    {% if heading %}
+                        <h3 class="ekastu-advice__heading">{{ heading }}</h3>
+                    {% endif %}
+                </div>
+
+                {% if buttonLabel and buttonUrl %}
+                    <a
+                        href="{{ buttonUrl }}"
+                        class="ekastu-advice__btn"
+                        {% if buttonNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                    >
+                        <span>{{ buttonLabel }}</span>
+                        <span class="ekastu-advice__btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

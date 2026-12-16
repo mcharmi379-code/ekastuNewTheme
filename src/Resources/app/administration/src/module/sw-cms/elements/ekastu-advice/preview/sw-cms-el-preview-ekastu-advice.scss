@@ -1,0 +1,35 @@
+.sw-cms-el-preview-ekastu-advice {
+    padding: 10px;
+    background: #f7f8f5;
+    border-radius: 4px;
+
+    &__banner {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px;
+        border-radius: 6px;
+        background: #32a068;
+    }
+
+    &__icon {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    &__text {
+        font-size: 9px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    &__btn {
+        margin-left: auto;
+        width: 34px;
+        height: 12px;
+        border-radius: 3px;
+        background: #fff;
+    }
+}

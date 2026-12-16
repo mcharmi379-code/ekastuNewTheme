@@ -4,6 +4,7 @@
     {% set bodyText = config.bodyText.value|default('') %}
     {% set cardsPerRow = config.cardsPerRow.value|default(5) %}
     {% set cards = config.cards.value|default([]) %}
+    {% set cardMedia = element.data.cardMedia ?? [] %}
 
     <section class="ekastu-features">
         <div class="ekastu-features__container">
@@ -25,16 +26,28 @@
                 >
                     {% for card in cards %}
                         <div class="ekastu-features__card">
-                            <div class="ekastu-features__icon" aria-hidden="true">
-                                {% if card.icon == 'sparkles' %}
+                            {% set iconMedia = card.iconMediaId is defined and card.iconMediaId
+                                ? attribute(cardMedia, card.iconMediaId)|default(null)
+                                : null %}
+                            <div class="ekastu-features__icon{% if iconMedia %} has-image{% endif %}" aria-hidden="true">
+                                {% if iconMedia %}
+                                    <img
+                                        src="{{ iconMedia.url }}"
+                                        class="ekastu-features__icon-img"
+                                        alt=""
+                                        loading="lazy"
+                                        {% if iconMedia.metaData.width is defined and iconMedia.metaData.width %}width="{{ iconMedia.metaData.width }}" height="{{ iconMedia.metaData.height }}"{% endif %}
+                                    >
+                                {% elseif card.icon is defined and card.icon == 'sparkles' %}
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"/></svg>
-                                {% elseif card.icon == 'star' %}
+                                {% elseif card.icon is defined and card.icon == 'star' %}
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                {% elseif card.icon == 'headset' %}
+                                {% elseif card.icon is defined and card.icon == 'headset' %}
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-                                {% elseif card.icon == 'truck' %}
+                                {% elseif card.icon is defined and card.icon == 'truck' %}
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                                 {% else %}
+                                    {# Default icon when no image is uploaded #}
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                                 {% endif %}
                             </div>

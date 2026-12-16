@@ -1,0 +1,81 @@
+{% block sw_cms_el_config_ekastu_categories %}
+<div class="sw-cms-el-config-ekastu-categories">
+    <sw-text-field
+        v-model:value="element.config.heading.value"
+        label="Heading (H2)"
+        placeholder="Nach Kategorie einkaufen"
+    />
+
+    <sw-entity-multi-id-select
+        :value="categoryIds"
+        :repository="categoryRepository"
+        :criteria="categoryCriteria"
+        label="Categories"
+        placeholder="Select categories…"
+        help-text="The category image (Catalogues > Categories > General > Image) is shown on the card."
+        @update:value="onCategoriesChange"
+    />
+
+    <div
+        v-if="categoryIds.length > 1"
+        style="margin-bottom: 22px;"
+    >
+        <p style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">
+            Order
+        </p>
+        <div
+            v-for="(id, index) in categoryIds"
+            :key="id"
+            style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid #d1d9e0; border-radius: 4px; margin-bottom: 4px;"
+        >
+            <span>{{ index + 1 }}. {{ categoryName(id) }}</span>
+            <span style="display: flex; gap: 4px;">
+                <sw-button
+                    size="x-small"
+                    :disabled="index === 0"
+                    @click="onMoveCategory(index, -1)"
+                >
+                    ↑
+                </sw-button>
+                <sw-button
+                    size="x-small"
+                    :disabled="index === categoryIds.length - 1"
+                    @click="onMoveCategory(index, 1)"
+                >
+                    ↓
+                </sw-button>
+            </span>
+        </div>
+    </div>
+
+    <sw-container
+        columns="1fr 1fr 1fr"
+        gap="0 16px"
+    >
+        <sw-number-field
+            v-model:value="element.config.cardsPerRowDesktop.value"
+            label="Cards per row – desktop"
+            number-type="int"
+            :step="1"
+            :min="1"
+            :max="8"
+        />
+        <sw-number-field
+            v-model:value="element.config.cardsPerRowTablet.value"
+            label="Cards per row – tablet"
+            number-type="int"
+            :step="1"
+            :min="1"
+            :max="6"
+        />
+        <sw-number-field
+            v-model:value="element.config.cardsPerRowMobile.value"
+            label="Cards per row – mobile"
+            number-type="int"
+            :step="1"
+            :min="1"
+            :max="4"
+        />
+    </sw-container>
+</div>
+{% endblock %}

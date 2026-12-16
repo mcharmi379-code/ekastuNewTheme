@@ -1,0 +1,56 @@
+{% block element_ekastu_categories %}
+    {% set config = element.fieldConfig.elements %}
+    {% set heading = config.heading.value|default('') %}
+    {% set colsDesktop = config.cardsPerRowDesktop.value|default(6) %}
+    {% set colsTablet = config.cardsPerRowTablet.value|default(3) %}
+    {% set colsMobile = config.cardsPerRowMobile.value|default(2) %}
+    {% set categories = element.data.categories ?? [] %}
+
+    {% if categories is not empty %}
+        <section
+            class="ekastu-categories"
+            style="--ekastu-categories-cols-desktop: {{ colsDesktop }}; --ekastu-categories-cols-tablet: {{ colsTablet }}; --ekastu-categories-cols-mobile: {{ colsMobile }};"
+        >
+            <div class="ekastu-categories__container">
+                {% if heading %}
+                    <h2 class="ekastu-categories__heading">{{ heading }}</h2>
+                {% endif %}
+
+                <ul class="ekastu-categories__grid">
+                    {% for category in categories %}
+                        {% set name = category.translated.name|default(category.name) %}
+                        <li class="ekastu-categories__item">
+                            <a
+                                href="{{ category_url(category) }}"
+                                class="ekastu-categories__card"
+                                title="{{ name }}"
+                                {% if category_linknewtab(category) %}target="_blank" rel="noopener noreferrer"{% endif %}
+                            >
+                                <span class="ekastu-categories__image">
+                                    {% if category.media %}
+                                        {% sw_thumbnails 'ekastu-categories-image' with {
+                                            media: category.media,
+                                            sizes: {
+                                                xs: '50vw',
+                                                sm: '33vw',
+                                                md: '33vw',
+                                                lg: '20vw',
+                                                xl: '240px'
+                                            },
+                                            attributes: {
+                                                class: 'ekastu-categories__img',
+                                                alt: category.media.translated.alt|default(name),
+                                                loading: 'lazy'
+                                            }
+                                        } %}
+                                    {% endif %}
+                                </span>
+                                <span class="ekastu-categories__name">{{ name }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

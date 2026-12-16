@@ -6,5 +6,24 @@
         <service id="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuHeroCmsElementResolver">
             <tag name="shopware.cms.data_resolver"/>
         </service>
+
+        <service id="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuFeaturesCmsElementResolver">
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuCategoriesCmsElementResolver">
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <!-- Single icon image ("iconMedia") resolvers -->
+        <service id="ekastu.cms.resolver.advice" class="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuIconMediaCmsElementResolver">
+            <argument>ekastu-advice</argument>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="ekastu.cms.resolver.statement" class="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuIconMediaCmsElementResolver">
+            <argument>ekastu-statement</argument>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
     </services>
 </container>
