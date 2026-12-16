@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/layout/header/logo.html.twig' %}
+
+{% block layout_header_logo_inner %}
+    {% set configuredLogo = theme_config('sw-logo-desktop') %}
+    {% set hasCustomLogo = configuredLogo and ('demostore-logo' not in configuredLogo) %}
+    {% set logoSrc = hasCustomLogo ? configuredLogo|sw_encode_url : asset('assets/logo/ekastu-logo.jpg', 'theme') %}
+
+    {% block layout_header_logo_link %}
+        <a class="ekastu-header__brand"
+           href="{{ path('frontend.home.page') }}"
+           aria-label="EKASTU Safety"
+           title="EKASTU Safety">
+            {% block layout_header_logo_image %}
+                <img src="{{ logoSrc }}"
+                     alt="EKASTU Safety"
+                     class="ekastu-header__logo">
+            {% endblock %}
+        </a>
+    {% endblock %}
+{% endblock %}
