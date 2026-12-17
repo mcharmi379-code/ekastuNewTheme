@@ -1,0 +1,369 @@
+// =====================================================================
+// Compare Products Page (FroshProductCompare)
+// Uses theme.json variables from overrides.scss.
+// =====================================================================
+
+.is-ctl-compareproduct {
+    .compare-breadcrumb {
+        padding-top: $ekastu-grid-gap-desktop;
+        margin-bottom: calc(#{$ekastu-grid-gap-mobile} / 2);
+
+        .breadcrumb {
+            margin-bottom: 0;
+            padding: 0;
+            background: transparent;
+            align-items: center;
+            @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+            font-weight: 600;
+        }
+
+        .breadcrumb-item {
+            color: $sw-text-color;
+        }
+
+        // Chevron separator (same as the PDP breadcrumb) instead of "/"
+        .breadcrumb-placeholder {
+            display: inline-flex;
+            align-items: center;
+            width: 12px;
+            margin: 0 calc(#{$ekastu-grid-gap-mobile} / 2);
+            color: rgba($sw-text-color, 0.5);
+            list-style: none;
+
+            .icon {
+                width: 100%;
+                height: auto;
+                color: currentColor;
+            }
+        }
+
+        a {
+            color: $sw-text-color;
+            font-size: inherit;
+            text-decoration: none;
+
+            &:hover {
+                color: $sw-color-brand-primary;
+            }
+        }
+    }
+
+    // Same size as the PDP title (the global H1 size is meant for heroes)
+    .product-compare-main-header {
+        @include ekastu-container;
+        @include ekastu-font-size($ekastu-fs-pdp-h1-desktop, $ekastu-fs-pdp-h1-tablet, $ekastu-fs-pdp-h1-mobile);
+        padding-top: calc(#{$ekastu-grid-gap-mobile} / 2);
+        margin-bottom: $ekastu-grid-gap-tablet;
+        color: $sw-color-brand-primary;
+        font-weight: 700;
+    }
+
+    .compare-product-container {
+        @include ekastu-container;
+        padding-bottom: $ekastu-section-spacing-desktop;
+
+        @include ekastu-tablet {
+            padding-bottom: $ekastu-section-spacing-tablet;
+        }
+
+        @include ekastu-mobile {
+            padding-bottom: $ekastu-section-spacing-mobile;
+        }
+
+        .action-row {
+            margin-top: 0 !important;
+            padding-bottom: $ekastu-grid-gap-desktop !important;
+
+            .col-12 {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: $ekastu-grid-gap-mobile;
+            }
+
+            .btn-printer,
+            .btn-clear {
+                background-color: $ekastu-surface-color;
+                border: 1px solid $sw-border-color;
+                color: $sw-text-color;
+                border-radius: calc(#{$ekastu-card-radius} / 3);
+                font-weight: 600;
+                display: inline-flex;
+                align-items: center;
+                gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+                margin: 0;
+                padding: calc(#{$ekastu-grid-gap-mobile} / 2) $ekastu-grid-gap-mobile;
+                line-height: 1.2;
+                @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+                transition: border-color $ekastu-transition-duration ease, background-color $ekastu-transition-duration ease;
+
+                &:hover {
+                    border-color: $sw-text-color;
+                    background-color: $sw-background-color;
+                    color: $sw-text-color;
+                }
+
+                .icon {
+                    color: $sw-text-color;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex: 0 0 auto;
+                    line-height: 1;
+                    vertical-align: middle;
+                }
+
+                .icon svg {
+                    display: block;
+                    top: 0;
+                }
+            }
+
+            .form-switch {
+                flex-basis: 100%;
+                margin-top: calc(#{$ekastu-grid-gap-mobile} / 2) !important;
+                display: flex;
+                align-items: center;
+                gap: $ekastu-grid-gap-mobile;
+                padding-left: 0;
+
+                .form-check-input {
+                    float: none;
+                    margin-left: 0;
+                    margin-top: 0;
+                    cursor: pointer;
+
+                    &:checked {
+                        background-color: $sw-color-brand-primary;
+                        border-color: $sw-color-brand-primary;
+                    }
+                }
+
+                .form-check-label {
+                    font-weight: 500;
+                    color: $sw-text-color;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .comparison-table {
+        // Design: compact table that only grows with the number of products
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        vertical-align: top;
+        background-color: $ekastu-surface-color;
+        border: 1px solid $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} / 3);
+        overflow-x: auto;
+
+        // Empty state ("No products have been added to compare yet.")
+        > .alert {
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            background-color: rgba($sw-color-brand-primary, 0.12);
+            color: $sw-text-color;
+
+            .icon {
+                color: $sw-color-brand-primary;
+            }
+        }
+
+        // The plugin forces a full-width fixed table; size columns to content instead
+        .table-bordered {
+            width: auto !important;
+            min-width: 0;
+            table-layout: auto;
+            margin-bottom: 0;
+            border: none;
+            @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+
+            th,
+            td {
+                border-color: $sw-border-color;
+                padding: $ekastu-grid-gap-mobile;
+                vertical-align: middle;
+            }
+
+            // Label column and product columns
+            th:first-child {
+                width: 128px !important;
+                min-width: 128px;
+            }
+
+            td {
+                width: 196px;
+                min-width: 196px;
+                max-width: 260px;
+            }
+
+            thead {
+                background-color: $ekastu-surface-color;
+
+                td {
+                    background-color: $ekastu-surface-color;
+                    vertical-align: top;
+                    padding: $ekastu-grid-gap-mobile;
+                }
+            }
+
+            tbody {
+                td {
+                    background-color: $ekastu-surface-color;
+                    color: $sw-text-color;
+                }
+
+                th {
+                    background-color: $ekastu-surface-color !important;
+                    color: $sw-text-color;
+                    font-weight: 700;
+                }
+            }
+
+            // Section header rows ("Overview", "Specification") only – not the
+            // first row of the action tbody at the bottom of the table.
+            #overview > tr:first-child,
+            #specification > tr:first-child,
+            tbody.accordion-item > tr:first-child {
+                position: relative;
+
+                th,
+                td {
+                    position: static;
+                    background-color: rgba($sw-color-brand-primary, 0.12) !important;
+                    color: $sw-color-brand-primary !important;
+                    font-family: $sw-font-family-headline;
+                    font-weight: 700;
+                    letter-spacing: 0.04em;
+                    padding-top: calc(#{$ekastu-grid-gap-mobile} * 0.75);
+                    padding-bottom: calc(#{$ekastu-grid-gap-mobile} * 0.75);
+                }
+
+                .accordion-button {
+                    position: static;
+                    background: transparent !important;
+                    box-shadow: none !important;
+                    color: $sw-color-brand-primary !important;
+                    font-weight: 700;
+                    letter-spacing: 0.04em;
+
+                    // Chevron at the end of the row
+                    &::after {
+                        position: absolute;
+                        top: 50%;
+                        right: $ekastu-grid-gap-mobile;
+                        width: 14px;
+                        height: 14px;
+                        margin-top: -7px;
+                        background-size: 14px;
+                    }
+                }
+            }
+
+            // Price cell: drop the empty unit/cheapest-price placeholders
+            .product-price-unit,
+            .product-cheapest-price {
+                min-height: 0;
+                margin: 0;
+            }
+
+            .product-price-wrapper {
+                margin: 0;
+            }
+
+            .product-price {
+                font-family: $sw-font-family-headline;
+                font-weight: 700;
+                color: $sw-text-color;
+            }
+
+            .product-price-tax-link {
+                color: rgba($sw-text-color, 0.6);
+                text-decoration: none;
+            }
+        }
+
+        .comparison-item {
+            padding-top: calc(#{$ekastu-grid-gap-mobile} / 2);
+
+            .compare-item-remove-button {
+                background-color: $sw-color-brand-primary;
+                border-color: $sw-color-brand-primary;
+                color: $ekastu-btn-primary-color;
+                border-radius: calc(#{$ekastu-card-radius} / 3);
+                width: 26px;
+                height: 26px;
+                padding: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                &:hover {
+                    background-color: $ekastu-btn-primary-hover-bg;
+                    border-color: $ekastu-btn-primary-hover-bg;
+                }
+
+                .icon {
+                    color: currentColor;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    line-height: 1;
+                    vertical-align: middle;
+                }
+
+                .icon svg {
+                    display: block;
+                    top: 0;
+                }
+            }
+
+            .product-image-wrapper {
+                background-color: $sw-background-color;
+                border-radius: calc(#{$ekastu-card-radius} / 2);
+                margin-bottom: $ekastu-grid-gap-mobile;
+                padding: $ekastu-grid-gap-mobile;
+                height: 150px;
+            }
+
+            .comparison-item-title {
+                font-family: $sw-font-family-headline;
+                color: $sw-text-color;
+                font-weight: 700;
+                margin-bottom: 6px;
+
+                &:hover {
+                    color: $sw-color-brand-primary;
+                }
+            }
+        }
+
+        .btn-buy {
+            @include ekastu-btn-variant($ekastu-btn-primary-bg, $ekastu-btn-primary-color, $ekastu-btn-primary-hover-bg, $ekastu-btn-primary-hover-color);
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+
+            .icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                color: currentColor;
+                line-height: 1;
+                vertical-align: middle;
+            }
+
+            .icon svg {
+                display: block;
+                top: 0;
+            }
+        }
+    }
+}

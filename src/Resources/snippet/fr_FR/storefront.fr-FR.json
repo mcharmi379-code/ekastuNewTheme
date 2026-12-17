@@ -10,6 +10,13 @@
             "emptyText": "Aucun article ne correspond à vos critères de filtrage actuels. Veuillez ajuster vos filtres.",
             "resetFilters": "Réinitialiser les filtres",
             "quantityLabel": "Quantité",
+            "addToCart": "Ajouter au panier",
+            "compare": "Comparer",
+            "compareAdded": "Comparé",
+            "wishlist": "Favoris",
+            "wishlisted": "Dans les favoris",
+            "exclVat": "HT",
+            "inclVat": "TTC",
             "decreaseQuantity": "Diminuer la quantité",
             "increaseQuantity": "Augmenter la quantité",
             "filtersButton": "Filtres",
@@ -22,6 +29,14 @@
             "allPricesLabel": "Tous les prix",
             "underPriceLabel": "< %price%",
             "overPriceLabel": "> %price%"
+        },
+        "pdp": {
+            "callUs": "Appelez-nous",
+            "emailUs": "Écrivez-nous",
+            "compare": "Comparer",
+            "compared": "Comparé",
+            "addToWishlist": "Ajouter aux favoris",
+            "removeFromWishlist": "Dans les favoris"
         }
     }
 }

@@ -12,7 +12,8 @@
         "app/storefront/src/scss/base.scss"
     ],
     "script": [
-        "@Storefront"
+        "@Storefront",
+        "app/storefront/dist/storefront/js/ekastu-safety-theme/ekastu-safety-theme.js"
     ],
     "asset": [
         "@Storefront",
@@ -123,6 +124,18 @@
                     "en-GB": "Typography",
                     "de-DE": "Typografie"
                 }
+            },
+            "ekastuPlpLayout": {
+                "label": {
+                    "en-GB": "Listing layout",
+                    "de-DE": "Listing-Layout"
+                }
+            },
+            "ekastuPlpCards": {
+                "label": {
+                    "en-GB": "Listing cards",
+                    "de-DE": "Produktkarten"
+                }
             }
         },
         "sections": {
@@ -209,6 +222,18 @@
                     "en-GB": "Category H1 – font size",
                     "de-DE": "Kategorie H1 – Schriftgröße"
                 }
+            },
+            "ekastuPlpGeometry": {
+                "label": {
+                    "en-GB": "Sidebar and list view",
+                    "de-DE": "Sidebar und Listenansicht"
+                }
+            },
+            "ekastuPlpCardStyle": {
+                "label": {
+                    "en-GB": "Images and colours",
+                    "de-DE": "Bilder und Farben"
+                }
             }
         },
         "fields": {
@@ -223,6 +248,19 @@
             },
             "sw-background-color": {
                 "value": "#f7f8f5"
+            },
+            "ekastu-surface-color": {
+                "label": {
+                    "en-GB": "Card and panel background",
+                    "de-DE": "Hintergrund von Karten und Bedienfeldern"
+                },
+                "type": "color",
+                "value": "#ffffff",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 95
             },
             "ekastu-container-max-width": {
                 "label": {
@@ -932,6 +970,84 @@
                     "en-GB": "Tablet/mobile use the global H1 (Typography tab).",
                     "de-DE": "Tablet/Mobil nutzen die globale H1 (Tab Typografie)."
                 }
+            },
+            "ekastu-plp-sidebar-width": {
+                "label": {
+                    "en-GB": "Sidebar width",
+                    "de-DE": "Breite der Seitenleiste"
+                },
+                "type": "text",
+                "value": "280px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpLayout",
+                "section": "ekastuPlpGeometry",
+                "order": 10
+            },
+            "ekastu-plp-list-image-width": {
+                "label": {
+                    "en-GB": "List view image width",
+                    "de-DE": "Bildbreite in der Listenansicht"
+                },
+                "type": "text",
+                "value": "160px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpLayout",
+                "section": "ekastuPlpGeometry",
+                "order": 20
+            },
+            "ekastu-plp-list-action-width": {
+                "label": {
+                    "en-GB": "List view action column width",
+                    "de-DE": "Breite der Aktionsspalte in der Listenansicht"
+                },
+                "type": "text",
+                "value": "240px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpLayout",
+                "section": "ekastuPlpGeometry",
+                "order": 30
+            },
+            "ekastu-plp-card-image-ratio": {
+                "label": {
+                    "en-GB": "Card image aspect ratio",
+                    "de-DE": "Seitenverhältnis des Kartenbildes"
+                },
+                "type": "text",
+                "value": "1.5",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpCards",
+                "section": "ekastuPlpCardStyle",
+                "order": 40
+            },
+            "ekastu-plp-danger-color": {
+                "label": {
+                    "en-GB": "Sale and error colour",
+                    "de-DE": "Farbe für Rabatt und Fehler"
+                },
+                "type": "color",
+                "value": "#dc2626",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpCards",
+                "section": "ekastuPlpCardStyle",
+                "order": 50
+            },
+            "ekastu-plp-danger-surface-color": {
+                "label": {
+                    "en-GB": "Sale badge background",
+                    "de-DE": "Hintergrund des Rabattabzeichens"
+                },
+                "type": "color",
+                "value": "#fef2f2",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpCards",
+                "section": "ekastuPlpCardStyle",
+                "order": 60
             }
         }
     }

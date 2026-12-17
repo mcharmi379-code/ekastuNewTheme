@@ -1,0 +1,482 @@
+// =====================================================================
+// Product Detail Page (PDP)
+// Typography, container, colors and buttons come from theme.json
+// variables via overrides.scss and base.scss.
+// =====================================================================
+
+.is-ctl-product {
+    .product-detail-name {
+        color: $sw-color-brand-primary;
+        font-weight: 700;
+        margin-bottom: $ekastu-grid-gap-desktop;
+    }
+
+    .product-detail-media {
+        .gallery-slider-container {
+            background-color: $ekastu-surface-color;
+            border: 1px solid $sw-border-color;
+            border-radius: $ekastu-card-radius;
+            overflow: hidden;
+        }
+
+        .gallery-slider-thumbnails-item-inner {
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            border: 1px solid $sw-border-color;
+            background-color: $ekastu-surface-color;
+        }
+
+        .gallery-slider-thumbnails-item.tns-nav-active .gallery-slider-thumbnails-item-inner {
+            border-color: $sw-color-brand-primary;
+        }
+    }
+
+    .cms-element-buy-box {
+        // Panel around price / stock / cart / contact / product number.
+        // (.product-detail-buy is the outer column in 6.7, so the panel has its
+        // own wrapper from component/buy-widget/buy-widget.html.twig.)
+        .pdp-buy-panel {
+            background-color: $ekastu-surface-color;
+            border: 1px solid $sw-border-color;
+            border-radius: $ekastu-card-radius;
+            padding: $ekastu-grid-gap-desktop;
+
+            @include ekastu-mobile {
+                padding: $ekastu-grid-gap-tablet;
+            }
+        }
+
+        .product-detail-tax-link {
+            color: rgba($sw-text-color, 0.7);
+            text-decoration: none;
+
+            &:hover {
+                color: $sw-color-brand-primary;
+            }
+        }
+
+        .delivery-status-indicator {
+            background-color: $sw-color-brand-primary !important;
+        }
+
+        .product-detail-price {
+            font-family: $sw-font-family-headline;
+            font-weight: 700;
+            color: $sw-text-color;
+        }
+
+        .product-detail-tax {
+            color: rgba($sw-text-color, 0.7);
+            margin-bottom: $ekastu-grid-gap-mobile;
+        }
+
+        .product-detail-delivery-information {
+            margin-bottom: $ekastu-grid-gap-tablet;
+        }
+
+        .product-detail-configurator-option-label {
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            border-color: $sw-border-color;
+        }
+
+        .product-detail-configurator-option-input:checked + .product-detail-configurator-option-label {
+            border-color: $sw-color-brand-primary;
+            background-color: rgba($sw-color-brand-primary, 0.08);
+            color: $sw-color-brand-primary;
+            font-weight: 700;
+        }
+
+        .product-detail-quantity-group {
+            border: 1px solid $sw-border-color;
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            overflow: hidden;
+
+            .btn-minus,
+            .btn-plus {
+                border: none;
+                background-color: $ekastu-surface-color;
+                color: $sw-text-color;
+
+                &:hover {
+                    background-color: $sw-background-color;
+                }
+            }
+
+            .js-quantity-selector {
+                border: none;
+                text-align: center;
+                font-weight: 700;
+                color: $sw-text-color;
+            }
+        }
+
+        .btn-buy {
+            @include ekastu-btn-variant($ekastu-btn-primary-bg, $ekastu-btn-primary-color, $ekastu-btn-primary-hover-bg, $ekastu-btn-primary-hover-color);
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            font-weight: 600;
+        }
+
+        // Design: "Call" and "Email" side by side, label only (value in title).
+        .pdp-contact-actions {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: $ekastu-grid-gap-mobile;
+            margin-top: $ekastu-grid-gap-mobile;
+
+            &.has-both {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pdp-contact-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+                min-width: 0;
+                background-color: $ekastu-surface-color;
+                border: 1px solid $sw-border-color;
+                border-radius: calc(#{$ekastu-card-radius} / 2);
+                color: $sw-text-color;
+                font-weight: 600;
+                padding: calc(#{$ekastu-grid-gap-mobile} * 0.75) $ekastu-grid-gap-mobile;
+                white-space: nowrap;
+                text-decoration: none;
+                transition: border-color $ekastu-transition-duration ease, background-color $ekastu-transition-duration ease;
+
+                &:hover {
+                    border-color: $sw-text-color;
+                    background-color: $sw-background-color;
+                    text-decoration: none;
+                }
+
+                .icon {
+                    color: $sw-text-color;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex: 0 0 auto;
+
+                    svg {
+                        top: 0;
+                    }
+                }
+
+                .pdp-contact-label {
+                    min-width: 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+
+        .product-detail-ordernumber-container {
+            margin-top: $ekastu-grid-gap-desktop;
+            padding-top: $ekastu-grid-gap-tablet;
+            border-top: 1px solid $sw-border-color;
+            color: $sw-text-color;
+
+            .product-detail-ordernumber-label {
+                font-weight: 400;
+            }
+
+            .product-detail-ordernumber {
+                font-weight: 700;
+            }
+        }
+
+        // "Compare" (left) and "Wishlist" (right) below the panel
+        .pdp-secondary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: $ekastu-grid-gap-mobile;
+            margin-top: $ekastu-grid-gap-tablet;
+        }
+
+        .pdp-wishlist {
+            margin: 0;
+        }
+
+        .pdp-wishlist .product-wishlist-action,
+        .pdp-compare-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: rgba($sw-text-color, 0.75);
+            font-weight: 600;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color $ekastu-transition-duration ease;
+
+            &:hover,
+            &.is-added-to-compare {
+                color: $sw-color-brand-primary;
+            }
+
+            &.product-wishlist-added {
+                color: $ekastu-plp-danger-color;
+            }
+
+            .icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+                color: currentColor;
+                line-height: 1;
+                vertical-align: middle;
+            }
+
+            .icon svg {
+                display: block;
+                top: 0;
+            }
+
+            .product-wishlist-btn-content {
+                text-decoration: none;
+            }
+        }
+
+        // Keep core's added/not-added icon switch (the .icon rule above would
+        // otherwise show both hearts)
+        .pdp-wishlist .product-wishlist-not-added .icon-wishlist-added,
+        .pdp-wishlist .product-wishlist-added .icon-wishlist-not-added {
+            display: none;
+        }
+
+        .pdp-compare-button {
+            > .ekastu-compare-icon {
+                display: block;
+                flex: 0 0 auto;
+            }
+        }
+    }
+
+    .product-detail-tabs {
+        margin-top: $ekastu-section-spacing-mobile;
+
+        .card-tabs {
+            background-color: transparent;
+            border: none;
+        }
+
+        .cms-card-header.product-detail-tab-navigation {
+            background-color: transparent;
+            border-bottom: 1px solid $sw-border-color;
+            padding: 0;
+        }
+
+        .product-detail-tab-navigation-list {
+            border-bottom: none;
+            gap: $ekastu-grid-gap-desktop;
+
+            .nav-link {
+                border: none;
+                border-bottom: 2px solid transparent;
+                padding: $ekastu-grid-gap-mobile 0;
+                font-weight: 600;
+                color: rgba($sw-text-color, 0.7);
+                background: transparent;
+
+                &.active {
+                    color: $sw-text-color;
+                    border-bottom-color: $sw-color-brand-primary;
+                }
+            }
+        }
+
+        .product-detail-tabs-content {
+            background-color: transparent;
+            padding: $ekastu-grid-gap-desktop 0;
+        }
+
+        .product-detail-description-title {
+            color: $sw-color-brand-primary;
+            font-weight: 700;
+        }
+
+        .product-detail-properties-table {
+            border: 1px solid $sw-border-color;
+            border-radius: $ekastu-card-radius;
+            background-color: $ekastu-surface-color;
+            overflow: hidden;
+
+            th,
+            td {
+                border-color: $sw-border-color;
+                padding: $ekastu-grid-gap-mobile $ekastu-grid-gap-tablet;
+            }
+        }
+    }
+
+    // Cross-selling ("Accessories") – heading-style tabs, theme cards and buttons
+    .cms-block-cross-selling {
+        margin-top: $ekastu-section-spacing-mobile;
+
+        .product-detail-cross-selling-title,
+        .cms-element-title {
+            color: $sw-color-brand-primary;
+            font-weight: 700;
+        }
+
+        .card-tabs {
+            background-color: transparent;
+            border: 0;
+        }
+
+        .product-cross-selling-tab-navigation {
+            background-color: transparent;
+            border: 0;
+            padding: 0;
+        }
+
+        .product-detail-tab-navigation-list {
+            border: 0;
+            gap: $ekastu-grid-gap-desktop;
+
+            .nav-link {
+                padding: 0 0 calc(#{$ekastu-grid-gap-mobile} / 2);
+                border: 0;
+                border-bottom: 2px solid transparent;
+                background: transparent;
+                color: rgba($sw-text-color, 0.6);
+                font-family: $sw-font-family-headline;
+                font-weight: 500;
+                @include ekastu-font-size($ekastu-fs-h3-desktop, $ekastu-fs-h3-tablet, $ekastu-fs-h3-mobile);
+
+                &.active {
+                    color: $sw-color-brand-primary;
+                }
+            }
+
+            // A single cross-selling group reads as a plain section heading
+            .nav-item:only-child .nav-link.active {
+                border-bottom-color: transparent;
+            }
+        }
+
+        .product-detail-tabs-content {
+            background-color: transparent;
+            padding: $ekastu-grid-gap-desktop 0 0;
+        }
+
+        .product-box {
+            background-color: $ekastu-surface-color;
+            border: 1px solid $sw-border-color;
+            border-radius: $ekastu-card-radius;
+            overflow: hidden;
+            transition: box-shadow $ekastu-transition-duration ease;
+
+            &:hover {
+                box-shadow: 0 8px 24px rgba($sw-text-color, 0.08);
+            }
+        }
+
+        .product-badges {
+            top: $ekastu-grid-gap-mobile;
+            left: $ekastu-grid-gap-mobile;
+
+            .badge {
+                border-radius: calc(#{$ekastu-card-radius} / 3);
+                background-color: $sw-color-brand-primary;
+                color: $ekastu-btn-primary-color;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                padding: 4px 8px;
+                margin: 0;
+            }
+
+            .badge-discount {
+                background-color: $ekastu-plp-danger-color;
+            }
+        }
+
+        .product-name {
+            color: $sw-text-color;
+            font-family: $sw-font-family-headline;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                color: $sw-color-brand-primary;
+            }
+        }
+
+        .product-price {
+            color: $sw-text-color;
+            font-weight: 700;
+        }
+
+        .product-price-tax-link {
+            color: rgba($sw-text-color, 0.6);
+            text-decoration: none;
+        }
+
+        .btn-buy {
+            @include ekastu-btn-variant($ekastu-btn-primary-bg, $ekastu-btn-primary-color, $ekastu-btn-primary-hover-bg, $ekastu-btn-primary-hover-color);
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            font-weight: 600;
+        }
+
+        .btn-light.btn-detail,
+        .product-action .btn-light {
+            background-color: $ekastu-surface-color;
+            border: 1px solid $sw-border-color;
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            color: $sw-text-color;
+            font-weight: 600;
+        }
+
+        .btn-compare {
+            background-color: $ekastu-surface-color;
+            border: 1px solid $sw-border-color;
+            border-radius: calc(#{$ekastu-card-radius} / 2);
+            color: $sw-text-color;
+            transition: border-color $ekastu-transition-duration ease, color $ekastu-transition-duration ease;
+
+            .icon {
+                color: currentColor;
+            }
+
+            &:hover,
+            &.is-added-to-compare {
+                border-color: $sw-color-brand-primary;
+                color: $sw-color-brand-primary;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Breadcrumb (PDP): small, muted links, chevron separators
+// ---------------------------------------------------------------------
+.is-ctl-product .breadcrumb {
+    margin-bottom: 0;
+    @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+    align-items: center;
+
+    .breadcrumb-link {
+        color: rgba($sw-text-color, 0.6);
+        text-decoration: none;
+
+        &:hover {
+            color: $sw-color-brand-primary;
+        }
+
+        &.is-active {
+            color: $sw-text-color;
+            font-weight: 400;
+        }
+    }
+
+    .breadcrumb-placeholder {
+        color: rgba($sw-text-color, 0.4);
+    }
+}

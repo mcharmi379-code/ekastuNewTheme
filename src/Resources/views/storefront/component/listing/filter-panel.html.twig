@@ -3,10 +3,8 @@
 {% block component_filter_panel_items %}
     {# Reset All Filters Button #}
     {% block ekastu_plp_filter_reset %}
-        {% set rootCategoryId = context.salesChannel.navigationCategoryId|default('') %}
-        {% set shopRootUrl = rootCategoryId ? seoUrl('frontend.navigation.page', { navigationId: rootCategoryId }) : path('frontend.home.page') %}
-        <div class="plp-filter-reset-box">
-            <button type="button" class="btn-reset-filters" data-plp-reset-filters="true" data-reset-url="{{ shopRootUrl }}">
+        <div class="plp-filter-reset-box is-empty" data-plp-reset-box="true">
+            <button type="button" class="btn-reset-filters" data-plp-reset-filters="true">
                 {% sw_icon 'arrow-360-left' style { size: 'xs' } %}
                 <span>{{ 'ekastu.plp.resetAllFilters'|trans|sw_sanitize }}</span>
             </button>
