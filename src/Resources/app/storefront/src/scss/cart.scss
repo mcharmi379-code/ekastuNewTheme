@@ -1,0 +1,534 @@
+// =====================================================================
+// EKASTU cart page – every value comes from the theme config
+// (colours, fonts, font sizes, radius, gaps, buttons, surface colour).
+// Table layout from md up (as core), stacked rows below.
+// =====================================================================
+.is-active-route-frontend-checkout-cart-page {
+    .checkout {
+        font-family: $sw-font-family-base;
+        color: $sw-text-color;
+    }
+
+    .checkout-container {
+        padding-top: $ekastu-grid-gap-desktop;
+
+        @include ekastu-mobile {
+            padding-top: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    // ---- breadcrumb + heading ------------------------------------------
+    .ekastu-cart-breadcrumb__list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0 0 $ekastu-grid-gap-desktop;
+        padding: 0;
+        list-style: none;
+        @include ekastu-content-size(0.8125);
+        font-weight: 600;
+        color: $sw-headline-color;
+
+        @include ekastu-mobile {
+            margin-bottom: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    .ekastu-cart-breadcrumb__item + .ekastu-cart-breadcrumb__item::before {
+        content: '›';
+        margin-right: 0.5em;
+        color: $sw-text-color;
+    }
+
+    .ekastu-cart-breadcrumb__link {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: $sw-color-brand-primary;
+        }
+    }
+
+    .ekastu-cart-header {
+        display: block;
+        margin: 0 0 $ekastu-grid-gap-desktop;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h2-desktop, $ekastu-fs-h2-tablet, $ekastu-fs-h2-mobile);
+        color: $sw-color-brand-primary;
+
+        @include ekastu-mobile {
+            margin-bottom: $ekastu-grid-gap-mobile;
+        }
+    }
+
+    .ekastu-cart-header__count {
+        font-weight: 400;
+        color: inherit;
+    }
+
+    // ---- product table ---------------------------------------------------
+    .checkout-product-table {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        margin-bottom: $ekastu-grid-gap-desktop;
+
+        > .card-body {
+            padding: 0;
+        }
+    }
+
+    .cart-table-header {
+        margin: 0;
+        padding-bottom: $ekastu-grid-gap-mobile;
+        border-bottom: 1px solid $sw-border-color;
+        @include ekastu-content-size(0.8125);
+        font-weight: 600;
+        color: $sw-text-color;
+    }
+
+    .line-item {
+        padding: $ekastu-grid-gap-desktop 0;
+        border-bottom: 1px solid $sw-border-color;
+
+        &:last-child {
+            border-bottom: 1px solid $sw-border-color;
+        }
+
+        @include ekastu-mobile {
+            padding: $ekastu-grid-gap-tablet 0;
+        }
+    }
+
+    .line-item-img-container {
+        width: 3.25em;
+        margin-bottom: 0;
+    }
+
+    .line-item-img {
+        height: 3.25em;
+        padding: 2px;
+        border: 1px solid $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} / 3);
+        background-color: $sw-background-color;
+    }
+
+    .line-item-label {
+        color: $sw-headline-color;
+        font-family: $sw-font-family-headline;
+        @include ekastu-content-size(0.875);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover,
+        &:focus-visible {
+            color: $sw-color-brand-primary;
+        }
+    }
+
+    .line-item-details-characteristics,
+    .line-item-product-number,
+    .line-item-delivery-date {
+        margin: 0.25em 0 0;
+        @include ekastu-content-size(0.75);
+        color: $sw-text-color;
+    }
+
+    // quantity stepper
+    .line-item-quantity-container {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .line-item-quantity-group {
+        display: inline-flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        width: auto;
+        border: 1px solid $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} / 3);
+        overflow: hidden;
+        background-color: $sw-background-color;
+
+        .btn,
+        .form-control {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: $sw-headline-color;
+            box-shadow: none;
+            @include ekastu-content-size(0.875);
+        }
+
+        // core .btn clips with an ellipsis – that produced the "—…" artefact
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 2.4em;
+            width: 2.4em;
+            padding: 0;
+            overflow: visible;
+            text-overflow: clip;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            color: $sw-color-brand-primary;
+        }
+
+        .form-control {
+            flex: 0 0 2.4em;
+            width: 2.4em;
+            min-width: 0;
+            padding-left: 0;
+            padding-right: 0;
+            text-align: center;
+        }
+
+        .icon {
+            display: inline-flex;
+            color: inherit;
+
+            > svg {
+                top: 0;
+            }
+        }
+    }
+
+    .line-item-unit-price {
+        align-items: center;
+        @include ekastu-content-size(0.875);
+        color: $sw-text-color;
+    }
+
+    .line-item-unit-price-value-descriptor {
+        display: none;
+    }
+
+    .line-item-total-price {
+        align-items: center;
+        color: $sw-headline-color;
+        @include ekastu-content-size(0.9375);
+        font-weight: 700;
+    }
+
+    .line-item-quantity,
+    .line-item-unit-price,
+    .line-item-total-price,
+    .line-item-remove {
+        align-self: center;
+    }
+
+    .line-item-remove {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .line-item-remove-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 2.25em;
+        height: 2.25em;
+        padding: 0;
+        overflow: visible;
+        border: 1px solid $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} / 3);
+        background-color: $sw-background-color;
+        color: $sw-headline-color;
+        line-height: 1;
+        transition: border-color $ekastu-transition-duration ease, color $ekastu-transition-duration ease;
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 0.875em;
+            height: 0.875em;
+            margin: 0;
+            color: inherit;
+
+            > svg {
+                top: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        &:hover,
+        &:focus-visible {
+            border-color: $sw-color-danger;
+            color: $sw-color-danger;
+            background-color: $sw-background-color;
+        }
+    }
+
+    // labels only for the stacked (mobile) layout
+    @include media-breakpoint-up(md) {
+        .line-item-unit-price-label,
+        .line-item-total-price-label {
+            display: none;
+        }
+    }
+
+    // ---- stacked rows below md: [img name ×] / [qty  Subtotal] / [Unit price]
+    @include media-breakpoint-down(md) {
+        .line-item-row {
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .line-item-info {
+            order: 1;
+            flex: 0 0 calc(100% - 3em);
+            width: calc(100% - 3em);
+            max-width: calc(100% - 3em);
+            margin-bottom: $ekastu-grid-gap-mobile;
+        }
+
+        .line-item-remove {
+            order: 2;
+            flex: 0 0 3em;
+            width: 3em;
+            max-width: 3em;
+            align-self: flex-start;
+        }
+
+        .line-item-quantity {
+            order: 3;
+            display: flex;
+            flex-direction: row;
+            flex: 0 0 50%;
+            width: 50%;
+            max-width: 50%;
+            margin-bottom: 0;
+        }
+
+        .line-item-quantity-row {
+            flex: 1 1 auto;
+            margin: 0;
+            align-items: center;
+        }
+
+        .line-item-quantity-label {
+            display: none;
+        }
+
+        .line-item-quantity-select-wrapper {
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .line-item-quantity-container {
+            margin-left: 0;
+        }
+
+        .line-item-total-price {
+            order: 4;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            flex: 0 0 50%;
+            width: 50%;
+            max-width: 50%;
+            align-items: baseline;
+            justify-content: flex-end;
+            gap: 0.35em;
+            text-align: right;
+        }
+
+        .line-item-unit-price,
+        .line-item-unit-price.is-shown {
+            order: 5;
+            display: flex;
+            flex-direction: row;
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 100%;
+            align-items: baseline;
+            justify-content: flex-start;
+            gap: 0.35em;
+            margin-top: $ekastu-grid-gap-mobile;
+            font-style: normal;
+            text-align: left;
+            @include ekastu-content-size(0.75);
+        }
+
+        // core hides these labels on xs with visually-hidden(!important)
+        .line-item-unit-price-label,
+        .line-item-total-price-label {
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            overflow: visible !important;
+            clip: auto !important;
+            white-space: nowrap !important;
+            font-weight: 400;
+            color: $sw-text-color;
+            @include ekastu-content-size(0.75);
+        }
+    }
+
+    // ---- product number + shipping details --------------------------------
+    .cart-add-product-container,
+    .checkout-aside-action {
+        label {
+            @include ekastu-content-size(0.8125);
+            font-weight: 600;
+            color: $sw-headline-color;
+        }
+
+        .input-group {
+            flex-wrap: nowrap;
+        }
+
+        .form-control {
+            border-color: $sw-border-color;
+            border-radius: calc(#{$ekastu-card-radius} / 3) 0 0 calc(#{$ekastu-card-radius} / 3);
+            @include ekastu-content-size(0.8125);
+            box-shadow: none;
+
+            &:focus {
+                border-color: $sw-color-brand-primary;
+            }
+        }
+
+        .add-product-button,
+        .checkout-aside-add-promotion-button {
+            border-color: $sw-border-color;
+            border-radius: 0 calc(#{$ekastu-card-radius} / 3) calc(#{$ekastu-card-radius} / 3) 0;
+            background-color: $sw-background-color;
+            color: $sw-headline-color;
+
+            .icon {
+                color: inherit;
+            }
+
+            &:hover,
+            &:focus-visible {
+                border-color: $sw-color-brand-primary;
+                color: $sw-color-brand-primary;
+            }
+        }
+    }
+
+    .cart-shipping-costs-container {
+        text-align: right;
+
+        @include media-breakpoint-down(md) {
+            text-align: left;
+        }
+    }
+
+    .cart-shipping-costs-btn {
+        padding: 0;
+        color: $sw-color-brand-primary;
+        @include ekastu-content-size(0.8125);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    // ---- aside: promo code, checkout button, (PayPal), summary box --------
+    .checkout-aside-container {
+        display: flex;
+        flex-direction: column;
+        gap: $ekastu-grid-gap-mobile;
+        top: $ekastu-grid-gap-desktop;
+    }
+
+    .checkout-aside-summary {
+        order: 10;
+        margin-top: $ekastu-grid-gap-mobile;
+        padding: $ekastu-grid-gap-desktop;
+        background-color: $ekastu-surface-color;
+        border: 1px solid $sw-border-color;
+        border-radius: calc(#{$ekastu-card-radius} * 0.75);
+
+        @include ekastu-mobile {
+            padding: $ekastu-grid-gap-tablet;
+        }
+    }
+
+    .checkout-aside-action {
+        margin: 0;
+    }
+
+    // primary button colours + hover from "Hover background (.btn-revoke)"
+    .begin-checkout-btn {
+        @include ekastu-btn-variant($ekastu-btn-primary-bg, $ekastu-btn-primary-color, $ekastu-btn-revoke-hover-bg, $ekastu-btn-primary-hover-color);
+        @include ekastu-button-size(1);
+        border-radius: calc(#{$ekastu-card-radius} / 2);
+        transition: background-color $ekastu-transition-duration ease, border-color $ekastu-transition-duration ease;
+    }
+
+    // below lg the aside sits under the products: use the full width
+    @include media-breakpoint-down(lg) {
+        .checkout .checkout-aside {
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0;
+        }
+
+        .checkout .checkout-aside-container {
+            position: static;
+        }
+    }
+
+    .checkout-aside-summary-header {
+        margin: 0 0 $ekastu-grid-gap-mobile;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h3-desktop, $ekastu-fs-h3-tablet, $ekastu-fs-h3-mobile);
+        font-weight: 700;
+        color: $sw-color-brand-primary;
+    }
+
+    .checkout-aside-summary-list {
+        row-gap: 0.6em;
+        @include ekastu-content-size(0.8125);
+        color: $sw-headline-color;
+    }
+
+    .checkout-aside-summary-label,
+    .checkout-aside-summary-value {
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .checkout-aside-summary-value {
+        text-align: right;
+    }
+
+    .checkout-aside-summary-note {
+        margin: 0;
+        @include ekastu-content-size(0.6875);
+        line-height: 1.5;
+        color: $sw-text-color;
+    }
+
+    .checkout-aside-summary-total {
+        margin-top: 0.4em;
+        padding-top: $ekastu-grid-gap-mobile;
+        border-top: 1px solid $sw-border-color;
+        font-family: $sw-font-family-headline;
+        @include ekastu-content-size(1);
+        font-weight: 700;
+        color: $sw-headline-color;
+    }
+
+    .summary-net,
+    .summary-tax {
+        @include ekastu-content-size(0.75);
+        color: $sw-text-color;
+    }
+}

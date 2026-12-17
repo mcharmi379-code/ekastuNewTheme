@@ -1,0 +1,131 @@
+{#
+    EKASTU Top-Seller – core product slider (same config + data, core
+    ProductSlider JS plugin) with the EKASTU header (label, H2, arrows on top)
+    and footer ("Zeige x von y", view-all link).
+#}
+{% block element_ekastu_topseller %}
+    {% set sliderConfig = element.fieldConfig.elements %}
+    {% set products = element.data.products.elements ?? [] %}
+    {% set blockId = block.id ?? element.id %}
+
+    {% set label = sliderConfig.label.value|default('') %}
+    {% set title = sliderConfig.title.value|default('') %}
+    {% set viewAllLabel = sliderConfig.viewAllLabel.value|default('') %}
+    {% set viewAllUrl = sliderConfig.viewAllUrl.value|default('') %}
+    {% set viewAllNewTab = sliderConfig.viewAllNewTab.value|default(false) %}
+    {% set showCount = sliderConfig.showCount.value ?? true %}
+    {% set sectionBackgroundColor = sliderConfig.sectionBackgroundColor.value|default('') %}
+    {% set hasNavigationArrows = sliderConfig.navigationArrows.value in ['inside', 'outside'] %}
+
+    {# slider gap = theme config grid gap (desktop) #}
+    {% set gutter = theme_config('ekastu-grid-gap-desktop')|default('20')|replace({ 'px': '' })|trim %}
+    {% set gutter = gutter matches '/^\\d+$/' ? gutter + 0 : 20 %}
+
+    {% if products|length > 0 %}
+        {% set productSliderOptions = {
+            productboxMinWidth: sliderConfig.elMinWidth.value ?: '260px',
+            slider: {
+                controls: hasNavigationArrows,
+                nav: false,
+                mouseDrag: true,
+                autoplay: sliderConfig.rotate.value,
+                autoplayButtonOutput: false,
+                autoplayTimeout: sliderConfig.autoplayTimeout.value,
+                speed: sliderConfig.speed.value,
+                ariaLive: sliderConfig.rotate.value ? false : true,
+                gutter: gutter,
+                loop: false,
+                rewind: true
+            }
+        } %}
+
+        <section
+            class="ekastu-topseller cms-element-{{ element.type }}{% if sliderConfig.displayMode.value == 'standard' and sliderConfig.verticalAlign.value %} has-vertical-alignment{% endif %}"
+            {% if sectionBackgroundColor %}style="--ekastu-topseller-bg: {{ sectionBackgroundColor }};"{% endif %}
+        >
+            <div class="ekastu-topseller__container">
+                <div
+                    class="base-slider product-slider ekastu-topseller__slider{% if sliderConfig.border.value %} has-border{% endif %}"
+                    data-product-slider="true"
+                    data-product-slider-options="{{ productSliderOptions|json_encode }}"
+                    role="region"
+                    aria-label="{{ 'component.cms.productGallery.ariaLabel'|trans({ '%total%': products|length })|sw_sanitize }}"
+                >
+                    {% sw_include '@Storefront/storefront/component/skip-target.html.twig' with {
+                        targetId: blockId,
+                        snippet: 'component.cms.productGallery.skipProductGallery',
+                    } %}
+
+                    {% block element_ekastu_topseller_header %}
+                        <div class="ekastu-topseller__header">
+                            <div class="ekastu-topseller__titles">
+                                {% if label %}
+                                    <p class="ekastu-topseller__label">{{ label }}</p>
+                                {% endif %}
+                                {% if title %}
+                                    <h2 class="ekastu-topseller__title">{{ title }}</h2>
+                                {% endif %}
+                            </div>
+
+                            {% if hasNavigationArrows %}
+                                <div
+                                    class="base-slider-controls ekastu-topseller__controls"
+                                    data-product-slider-controls="true"
+                                    role="navigation"
+                                >
+                                    <button type="button" class="base-slider-controls-prev ekastu-topseller__arrow" aria-label="{{ 'general.previous'|trans|striptags }}">
+                                        {% sw_icon 'arrow-head-left' style { size: 'xs' } %}
+                                    </button>
+                                    <button type="button" class="base-slider-controls-next ekastu-topseller__arrow" aria-label="{{ 'general.next'|trans|striptags }}">
+                                        {% sw_icon 'arrow-head-right' style { size: 'xs' } %}
+                                    </button>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+
+                    {% block element_ekastu_topseller_items %}
+                        <div class="product-slider-container ekastu-topseller__track" data-product-slider-container="true">
+                            {% for product in products %}
+                                <div class="product-slider-item ekastu-topseller__item">
+                                    {% sw_include '@Storefront/storefront/component/ekastu/product-card.html.twig' with {
+                                        product: product,
+                                        cardId: element.id ~ '-' ~ product.id,
+                                        displayMode: sliderConfig.displayMode.value,
+                                        boxLayout: sliderConfig.boxLayout.value,
+                                        topSellerLabel: 'ekastu.productCard.bestseller'|trans|striptags
+                                    } %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                </div>
+
+                {% block element_ekastu_topseller_footer %}
+                    {% if showCount or (viewAllLabel and viewAllUrl) %}
+                        <div class="ekastu-topseller__footer">
+                            {% if showCount %}
+                                <p class="ekastu-topseller__count">
+                                    {{ 'ekastu.topSeller.showing'|trans({ '%shown%': products|length, '%total%': products|length })|sw_sanitize }}
+                                </p>
+                            {% endif %}
+
+                            {% if viewAllLabel and viewAllUrl %}
+                                <a
+                                    href="{{ viewAllUrl }}"
+                                    class="ekastu-topseller__link"
+                                    {% if viewAllNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                                >
+                                    <span>{{ viewAllLabel }}</span>
+                                    <span class="ekastu-topseller__link-arrow" aria-hidden="true">→</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        </section>
+    {% endif %}
+
+    <div id="content-after-target-{{ blockId }}"></div>
+{% endblock %}

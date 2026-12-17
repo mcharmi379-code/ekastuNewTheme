@@ -1,0 +1,18 @@
+{
+    "ekastu": {
+        "productCard": {
+            "topSeller": "TOP SELLER",
+            "wishlist": "Wishlist",
+            "compare": "Compare",
+            "compareAdded": "Comparing",
+            "bestseller": "BESTSELLER"
+        },
+        "topSeller": {
+            "showing": "Showing %shown% of %total%"
+        },
+        "cart": {
+            "shippingNote": "(Note: The displayed shipping costs apply to deliveries within Germany. Final shipping costs are calculated after entering the delivery address.)",
+            "breadcrumbLabel": "Breadcrumb"
+        }
+    }
+}

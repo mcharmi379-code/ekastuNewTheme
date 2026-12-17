@@ -9,7 +9,8 @@
     "style": [
         "app/storefront/src/scss/overrides.scss",
         "@Storefront",
-        "app/storefront/src/scss/base.scss"
+        "app/storefront/src/scss/base.scss",
+        "app/storefront/src/scss/cart.scss"
     ],
     "script": [
         "@Storefront"
@@ -222,7 +223,18 @@
                 "value": "#e5e7eb"
             },
             "sw-background-color": {
-                "value": "#f7f8f5"
+                "value": "#fff"
+            },
+            "ekastu-surface-color": {
+                "label": {
+                    "en-GB": "Surface colour (boxes / panels)",
+                    "de-DE": "Flächenfarbe (Boxen / Panels)"
+                },
+                "type": "color",
+                "value": "#f7f8f5",
+                "editable": true,
+                "block": "themeColors",
+                "order": 401
             },
             "ekastu-container-max-width": {
                 "label": {
@@ -361,6 +373,32 @@
                 "block": "ekastuCards",
                 "section": "ekastuCardStyle",
                 "order": 100
+            },
+            "ekastu-product-card-max-width": {
+                "label": {
+                    "en-GB": "Product card max width",
+                    "de-DE": "Produktkarte max. Breite"
+                },
+                "type": "text",
+                "value": "300px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 101
+            },
+            "ekastu-rating-color": {
+                "label": {
+                    "en-GB": "Rating stars colour",
+                    "de-DE": "Bewertungssterne – Farbe"
+                },
+                "type": "color",
+                "value": "#f5a623",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 102
             },
             "ekastu-grid-gap-mobile": {
                 "label": {

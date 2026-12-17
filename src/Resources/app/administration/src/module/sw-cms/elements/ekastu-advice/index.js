@@ -83,5 +83,13 @@ Shopware.Service('cmsService').registerCmsElement({
             source: 'static',
             value: false,
         },
+        sectionBackgroundColor: {
+            source: 'static',
+            value: '',
+        },
+        bannerBackgroundColor: {
+            source: 'static',
+            value: '',
+        },
     },
 });

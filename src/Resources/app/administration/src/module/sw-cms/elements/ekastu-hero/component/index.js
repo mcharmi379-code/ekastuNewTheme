@@ -16,7 +16,7 @@ export default {
         heroStyle() {
             const bg = this.element.config.backgroundColor?.value || '#32A068';
             return {
-                background: `linear-gradient(90deg, ${bg} 0%, ${bg}cc 70%, #f7f8f5 100%)`,
+                background: `linear-gradient(90deg, ${bg} 0%, ${bg}cc 70%, #ffffff 100%)`,
             };
         },
         buttonStyle() {

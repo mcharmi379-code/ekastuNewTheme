@@ -1,0 +1,2 @@
+const e='{% block sw_cms_el_preview_ekastu_statement %} <div class="sw-cms-el-preview-ekastu-statement"> <span class="sw-cms-el-preview-ekastu-statement__icon"></span> <span class="sw-cms-el-preview-ekastu-statement__title">Wir verkaufen alle Arten von Sicherheitsausrüstung</span> <span class="sw-cms-el-preview-ekastu-statement__line"></span> </div> {% endblock %}',s={template:e,compatConfig:Shopware.compatConfig};export{s as default};
+//# sourceMappingURL=index-BhYwmxZy.js.map

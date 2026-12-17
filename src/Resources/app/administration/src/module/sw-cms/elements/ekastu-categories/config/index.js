@@ -40,6 +40,19 @@ export default {
     methods: {
         createdComponent() {
             this.initElementConfig('ekastu-categories');
+            this.normalizeCardsPerRow();
+        },
+
+        // force whole numbers within the field limits
+        normalizeCardsPerRow() {
+            [
+                ['cardsPerRowDesktop', 6, 8],
+                ['cardsPerRowTablet', 3, 6],
+                ['cardsPerRowMobile', 2, 4],
+            ].forEach(([key, fallback, max]) => {
+                const value = Math.round(Number(this.element.config[key]?.value)) || fallback;
+                this.element.config[key].value = Math.min(max, Math.max(1, value));
+            });
         },
 
         async onCategoriesChange(ids) {

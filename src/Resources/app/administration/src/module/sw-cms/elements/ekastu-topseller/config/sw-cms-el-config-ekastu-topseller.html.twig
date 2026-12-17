@@ -1,0 +1,46 @@
+{% block sw_cms_element_product_slider_config_content_title %}
+<sw-text-field
+    v-model:value="element.config.label.value"
+    label="Label (above the title)"
+    placeholder="Vertraut von Profis"
+/>
+
+{% parent %}
+{% endblock %}
+
+{% block sw_cms_element_product_slider_config_content_products %}
+{% parent %}
+
+<div class="sw-cms-el-config-ekastu-topseller__view-all">
+    <sw-text-field
+        v-model:value="element.config.viewAllLabel.value"
+        label="“View all” label"
+        placeholder="Alle ansehen"
+    />
+
+    <sw-dynamic-url-field
+        v-model:value="element.config.viewAllUrl.value"
+        label="“View all” link to"
+    />
+
+    <sw-switch-field
+        v-model:value="element.config.viewAllNewTab.value"
+        label="Open link in new tab"
+    />
+
+    <sw-switch-field
+        v-model:value="element.config.showCount.value"
+        label="Show “Showing x of y”"
+    />
+</div>
+{% endblock %}
+
+{% block sw_cms_element_product_slider_config_settings_border %}
+{% parent %}
+
+<sw-colorpicker
+    v-model:value="element.config.sectionBackgroundColor.value"
+    label="Section background colour"
+    help-text="Background of the full-width section. Leave empty for transparent."
+/>
+{% endblock %}

@@ -3,13 +3,15 @@
     {% set heading = config.heading.value|default('') %}
     {% set bodyText = config.bodyText.value|default('') %}
     {% set backgroundColor = config.backgroundColor.value|default('') %}
+    {% set textColor = config.textColor.value|default('') %}
+    {% set statementStyle = (backgroundColor ? '--ekastu-statement-bg: ' ~ backgroundColor ~ ';' : '') ~ (textColor ? '--ekastu-statement-color: ' ~ textColor ~ ';' : '') %}
     {% set iconMedia = element.data.iconMedia ?? null %}
 
     {# Background defaults to the theme primary colour (base.scss); the
        element colour only overrides it when set. #}
     <section
         class="ekastu-statement"
-        {% if backgroundColor %}style="--ekastu-statement-bg: {{ backgroundColor }};"{% endif %}
+        {% if statementStyle %}style="{{ statementStyle }}"{% endif %}
     >
         <div class="ekastu-statement__container">
             <div class="ekastu-statement__icon" aria-hidden="true">

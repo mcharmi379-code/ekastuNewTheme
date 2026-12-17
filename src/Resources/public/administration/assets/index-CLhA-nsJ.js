@@ -1,0 +1,2 @@
+const e='{% block sw_cms_el_preview_ekastu_advice %} <div class="sw-cms-el-preview-ekastu-advice"> <div class="sw-cms-el-preview-ekastu-advice__banner"> <span class="sw-cms-el-preview-ekastu-advice__icon"></span> <span class="sw-cms-el-preview-ekastu-advice__text">Hilfe bei der Auswahl?</span> <span class="sw-cms-el-preview-ekastu-advice__btn"></span> </div> </div> {% endblock %}',s={template:e,compatConfig:Shopware.compatConfig};export{s as default};
+//# sourceMappingURL=index-CLhA-nsJ.js.map

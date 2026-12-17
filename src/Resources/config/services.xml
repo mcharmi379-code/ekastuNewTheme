@@ -25,5 +25,15 @@
             <argument>ekastu-statement</argument>
             <tag name="shopware.cms.data_resolver"/>
         </service>
+        <service id="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuProductsCmsElementResolver">
+            <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\Listing\ProductListingLoader"/>
+            <argument type="service" id="Shopware\Core\Content\ProductStream\Service\ProductStreamBuilder"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+        <service id="EkastuSafetyTheme\Core\Content\Cms\DataResolver\Element\EkastuTopSellerCmsElementResolver">
+            <argument type="tagged_iterator" tag="shopware.cms.product_slider.processor"/>
+            <argument type="service" id="logger"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
     </services>
 </container>

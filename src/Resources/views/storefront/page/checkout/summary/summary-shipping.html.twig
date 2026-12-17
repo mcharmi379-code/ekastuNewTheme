@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/page/checkout/summary/summary-shipping.html.twig' %}
+
+{# Optional shipping note under the shipping costs (Settings > Snippets: ekastu.cart.shippingNote) #}
+{% block page_checkout_summary_shippings %}
+    {{ parent() }}
+
+    {% set shippingNote = 'ekastu.cart.shippingNote'|trans|striptags|trim %}
+    {% if shippingNote and shippingNote != 'ekastu.cart.shippingNote' %}
+        <dd class="col-12 checkout-aside-summary-note">{{ 'ekastu.cart.shippingNote'|trans|sw_sanitize }}</dd>
+    {% endif %}
+{% endblock %}

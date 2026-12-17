@@ -10,7 +10,10 @@
 // Colors
 $sw-color-brand-primary: #32A068 !default;
 $sw-color-brand-secondary: #000000 !default;
-$sw-background-color: #f7f8f5 !default;
+$sw-color-price: #2b3136 !default;
+$sw-color-danger: #c20017 !default;
+$sw-background-color: #fff !default;
+$ekastu-surface-color: #f7f8f5 !default;
 $sw-border-color: #e5e7eb !default;
 $sw-text-color: #111827 !default;
 $sw-headline-color: #2b3136 !default;
@@ -74,9 +77,12 @@ $ekastu-section-spacing-desktop: clamp(56px, 5.5vw, 88px) !default;
 $ekastu-card-radius: 12px !default;
 $ekastu-image-hover-zoom: 1.06 !default;
 $ekastu-transition-duration: 0.3s !default;
+$ekastu-product-card-max-width: 300px !default;
+$ekastu-rating-color: #f5a623 !default;
 $ekastu-grid-gap-mobile: 12px !default;
 $ekastu-grid-gap-tablet: 16px !default;
 $ekastu-grid-gap-desktop: 20px !default;
+
 
 // Breakpoints from the styling specification
 $ekastu-bp-tablet: 1024px;
@@ -113,6 +119,23 @@ $ekastu-bp-mobile: 480px;
     @include ekastu-mobile {
         font-size: $mobile;
     }
+}
+
+// Scaled theme font sizes (keeps the desktop/tablet/mobile values from the theme config)
+@mixin ekastu-content-size($factor: 1) {
+    @include ekastu-font-size(
+        calc(#{$ekastu-fs-content-desktop} * #{$factor}),
+        calc(#{$ekastu-fs-content-tablet} * #{$factor}),
+        calc(#{$ekastu-fs-content-mobile} * #{$factor})
+    );
+}
+
+@mixin ekastu-button-size($factor: 1) {
+    @include ekastu-font-size(
+        calc(#{$ekastu-fs-button-desktop} * #{$factor}),
+        calc(#{$ekastu-fs-button-tablet} * #{$factor}),
+        calc(#{$ekastu-fs-button-mobile} * #{$factor})
+    );
 }
 
 @mixin ekastu-container {

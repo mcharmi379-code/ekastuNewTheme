@@ -12,6 +12,10 @@ import './module/sw-cms/elements/ekastu-statement';
 import './module/sw-cms/blocks/ekastu-statement-block';
 import './module/sw-cms/elements/ekastu-newsletter';
 import './module/sw-cms/blocks/ekastu-newsletter-block';
+import './module/sw-cms/elements/ekastu-products';
+import './module/sw-cms/blocks/ekastu-products-block';
+import './module/sw-cms/elements/ekastu-topseller';
+import './module/sw-cms/blocks/ekastu-topseller-block';
 
 Shopware.Locale.extend('en-GB', enGB);
 Shopware.Locale.extend('de-DE', deDE);

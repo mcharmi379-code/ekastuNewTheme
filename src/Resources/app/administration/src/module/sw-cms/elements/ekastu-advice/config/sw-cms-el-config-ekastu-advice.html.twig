@@ -46,6 +46,18 @@
         label="Open link in new tab"
     />
 
+    <sw-colorpicker
+        v-model:value="element.config.sectionBackgroundColor.value"
+        label="Section background colour"
+        help-text="Background of the full-width area around the banner. Leave empty for transparent."
+    />
+
+    <sw-colorpicker
+        v-model:value="element.config.bannerBackgroundColor.value"
+        label="Banner background colour"
+        help-text="Leave empty to use the theme primary colour."
+    />
+
     <sw-media-modal-v2
         v-if="mediaModalIsOpen"
         :allow-multi-select="false"

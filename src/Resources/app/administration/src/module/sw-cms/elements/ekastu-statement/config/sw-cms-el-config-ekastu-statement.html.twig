@@ -36,6 +36,12 @@
         help-text="Leave empty to use the theme primary colour."
     />
 
+    <sw-colorpicker
+        v-model:value="element.config.textColor.value"
+        label="Text colour"
+        help-text="Colour of the icon, heading and body text. Leave empty to use the theme's primary button text colour."
+    />
+
     <sw-media-modal-v2
         v-if="mediaModalIsOpen"
         :allow-multi-select="false"

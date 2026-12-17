@@ -1,0 +1,16 @@
+{% block sw_cms_el_preview_ekastu_products %}
+<div class="sw-cms-el-preview-ekastu-products">
+    <div class="sw-cms-el-preview-ekastu-products__title">Category</div>
+    <div class="sw-cms-el-preview-ekastu-products__cards">
+        <div
+            v-for="n in 4"
+            :key="n"
+            class="sw-cms-el-preview-ekastu-products__card"
+        >
+            <div class="sw-cms-el-preview-ekastu-products__img"></div>
+            <div class="sw-cms-el-preview-ekastu-products__line"></div>
+            <div class="sw-cms-el-preview-ekastu-products__price"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
