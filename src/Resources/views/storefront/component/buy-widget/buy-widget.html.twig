@@ -1,0 +1,60 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{# Design: price, stock, quantity/cart, contact buttons and product number sit in
+   one panel; "Compare" and "Wishlist" form a row underneath it. #}
+{% block buy_widget %}
+    <div class="pdp-buy-panel">
+        {{ parent() }}
+    </div>
+
+    {% set ekastuShowCompare = config('FroshProductCompare.config.active') %}
+    {% set ekastuShowWishlist = config('core.cart.wishlistEnabled') %}
+
+    {% if ekastuShowCompare or ekastuShowWishlist %}
+        <div class="pdp-secondary-actions">
+            {% if ekastuShowCompare %}
+                {% sw_include '@EkastuSafetyTheme/storefront/component/buy-widget/pdp-compare-button.html.twig' with {
+                    productId: product.id
+                } %}
+            {% endif %}
+
+            {% if ekastuShowWishlist %}
+                {% sw_include '@EkastuSafetyTheme/storefront/component/buy-widget/pdp-wishlist-button.html.twig' with {
+                    productId: product.id
+                } %}
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block buy_widget_buy_form %}
+    {{ parent() }}
+
+    {% set shopPhone = config('core.basicInformation.phoneNumber') %}
+    {% set shopEmail = config('core.basicInformation.email') %}
+    {% if shopPhone or shopEmail %}
+        <div class="pdp-contact-actions{% if shopPhone and shopEmail %} has-both{% endif %}">
+            {% if shopPhone %}
+                <a href="tel:{{ shopPhone|replace({' ': '', '(': '', ')': '', '-': ''}) }}"
+                   class="btn pdp-contact-btn pdp-contact-btn--phone"
+                   title="{{ shopPhone }}">
+                    {% sw_icon 'phone' style { size: 'xs' } %}
+                    <span class="pdp-contact-label">{{ 'ekastu.pdp.callUs'|trans|sw_sanitize }}</span>
+                    <span class="visually-hidden">{{ shopPhone }}</span>
+                </a>
+            {% endif %}
+            {% if shopEmail %}
+                <a href="mailto:{{ shopEmail }}"
+                   class="btn pdp-contact-btn pdp-contact-btn--email"
+                   title="{{ shopEmail }}">
+                    {% sw_icon 'envelope' style { size: 'xs' } %}
+                    <span class="pdp-contact-label">{{ 'ekastu.pdp.emailUs'|trans|sw_sanitize }}</span>
+                    <span class="visually-hidden">{{ shopEmail }}</span>
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{# Rendered in .pdp-secondary-actions below the panel instead. #}
+{% block buy_widget_wishlist %}{% endblock %}

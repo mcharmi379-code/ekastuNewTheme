@@ -10,6 +10,13 @@
             "emptyText": "No matching products were found for your current filter criteria. Please adjust your filters.",
             "resetFilters": "Reset filters",
             "quantityLabel": "Quantity",
+            "addToCart": "Add to cart",
+            "compare": "Compare",
+            "compareAdded": "Compared",
+            "wishlist": "Wishlist",
+            "wishlisted": "Wishlisted",
+            "exclVat": "excl. VAT",
+            "inclVat": "incl. VAT",
             "decreaseQuantity": "Decrease quantity",
             "increaseQuantity": "Increase quantity",
             "filtersButton": "Filters",
@@ -22,6 +29,14 @@
             "allPricesLabel": "All prices",
             "underPriceLabel": "< %price%",
             "overPriceLabel": "> %price%"
+        },
+        "pdp": {
+            "callUs": "Call us",
+            "emailUs": "Email us",
+            "compare": "Compare",
+            "compared": "Compared",
+            "addToWishlist": "Add to wishlist",
+            "removeFromWishlist": "Wishlisted"
         }
     }
 }

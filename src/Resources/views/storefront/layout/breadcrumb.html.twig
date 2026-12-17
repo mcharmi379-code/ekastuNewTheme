@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/layout/breadcrumb.html.twig' %}
+
+{% block layout_breadcrumb_list_item %}
+    {% if activeRoute == 'frontend.detail.page' and loop.first %}
+        <li class="breadcrumb-item ekastu-breadcrumb-home">
+            <a href="{{ path('frontend.home.page') }}" class="breadcrumb-link">
+                {{ 'general.homeLink'|trans|sw_sanitize }}
+            </a>
+        </li>
+        {# 6.7 draws separators as elements between items (6.8 uses CSS only) #}
+        {% if not (feature('v6.8.0.0') or feature('BREADCRUMB_REWORK')) %}
+            <div class="breadcrumb-placeholder" aria-hidden="true">
+                {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

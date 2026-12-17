@@ -57,29 +57,9 @@
         {% endif %}
 
         {% block ekastu_plp_active_filters %}
-            {% set activeCategory = page.category|default(null) %}
-            {% set rootCategoryId = context.salesChannel.navigationCategoryId|default('') %}
-            {% set isSubCategory = activeCategory and rootCategoryId and activeCategory.id != rootCategoryId %}
-            {% set shopRootUrl = rootCategoryId ? seoUrl('frontend.navigation.page', { navigationId: rootCategoryId }) : path('frontend.home.page') %}
-
-            <div class="active-filters-bar{% if not isSubCategory %} is-empty{% endif %}" data-plp-active-filters="true">
+            <div class="active-filters-bar is-empty" data-plp-active-filters="true">
                 <span class="active-filters-title">{{ 'ekastu.plp.activeFiltersLabel'|trans|sw_sanitize }}</span>
-                {% if isSubCategory %}
-                    <span class="filter-active filter-active-category">
-                        <span>{{ activeCategory.translated.name }}</span>
-                        <a
-                            href="{{ shopRootUrl }}"
-                            class="filter-active-remove"
-                            aria-label="{{ 'listing.filterRemoveAriaLabel'|trans|striptags }}"
-                        >&times;</a>
-                    </span>
-                {% endif %}
                 <div class="filter-panel-active-container d-flex flex-wrap align-items-center gap-2 flex-grow-1"></div>
-                {% if isSubCategory %}
-                    <a href="{{ shopRootUrl }}" class="filter-reset-all plp-clear-all-category">
-                        {{ 'listing.filterPanelResetAll'|trans|sw_sanitize }}
-                    </a>
-                {% endif %}
             </div>
         {% endblock %}
 
@@ -103,12 +83,14 @@
                                         {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
                                             layout: boxLayout,
                                             displayMode: displayMode,
+                                            isEkastuPlp: true,
                                             referrerCategoryId: config('core.listing.buildBreadcrumbByReferrerCategory') ? shopware.navigation.id : null,
                                         } %}
                                     {% else %}
                                         {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
                                             layout: boxLayout,
-                                            displayMode: displayMode
+                                            displayMode: displayMode,
+                                            isEkastuPlp: true
                                         } %}
                                     {% endif %}
                                 {% endblock %}

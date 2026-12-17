@@ -1,0 +1,31 @@
+{% set size = size|default('sm') %}
+{% set wishlistOptions = {
+    productId: productId,
+    router: {
+        add: {
+            afterLoginPath: path('frontend.wishlist.add.after.login', { productId: productId }),
+            path: path('frontend.wishlist.product.add', { productId: productId })
+        },
+        remove: {
+            path: path('frontend.wishlist.product.remove', { productId: productId })
+        }
+    },
+    texts: {
+        add: 'ekastu.plp.wishlist'|trans|sw_sanitize,
+        remove: 'ekastu.plp.wishlisted'|trans|sw_sanitize
+    }
+} %}
+
+<div class="product-wishlist">
+    <button
+        class="product-wishlist-{{ productId }} product-wishlist-action product-wishlist-not-added product-wishlist-loading z-2"
+        type="button"
+        title="{{ 'ekastu.plp.wishlist'|trans|sw_sanitize }}"
+        data-add-to-wishlist="true"
+        data-add-to-wishlist-options="{{ wishlistOptions|json_encode }}"
+    >
+        {% sw_icon 'heart-fill' style { class: 'wishlist icon-wishlist-added', size: size } %}
+        {% sw_icon 'heart' style { class: 'wishlist icon-wishlist-not-added', size: size } %}
+        <span class="product-wishlist-btn-content product-wishlist-btn-content-{{ size }}">{{ 'ekastu.plp.wishlist'|trans|sw_sanitize }}</span>
+    </button>
+</div>

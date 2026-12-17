@@ -1,0 +1,24 @@
+{# PDP "Compare" text button (FroshProductCompare). Expects: productId #}
+{% set compareOptions = {
+    productId: productId,
+    showIconOnly: false,
+    defaultText: 'ekastu.pdp.compare'|trans|sw_sanitize,
+    addedText: 'ekastu.pdp.compared'|trans|sw_sanitize
+} %}
+
+<button
+    type="button"
+    class="pdp-compare-button"
+    data-add-to-compare-button="true"
+    data-add-to-compare-button-options="{{ compareOptions|json_encode }}"
+    title="{{ 'ekastu.pdp.compare'|trans|striptags }}"
+>
+    <svg class="ekastu-compare-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+        <path d="M7 21h10"/>
+        <path d="M12 3v18"/>
+        <path d="M3 7h2c2 0 4-1 7-2 3 1 5 2 7 2h2"/>
+    </svg>
+    <span class="compare-button-text">{{ 'ekastu.pdp.compare'|trans|sw_sanitize }}</span>
+</button>

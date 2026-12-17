@@ -1,5 +1,14 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
+{% set currentCmsPage = page.landingPage|default(null) ? page.landingPage.cmsPage : page.cmsPage|default(null) %}
+{% set isEkastuPlp = isEkastuPlp|default(false) or (currentCmsPage and (currentCmsPage.type == 'product_list' or currentCmsPage.getFirstElementOfType('product-listing'))) or activeRoute in ['frontend.cms.navigation.filter', 'frontend.cms.navigation.page'] %}
+
+{% block component_product_box_wishlist_action %}
+    {% if not isEkastuPlp %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block component_product_box_name %}
     {% if sku %}
         <div class="product-meta-sku meta-art-no">
@@ -8,4 +17,33 @@
     {% endif %}
 
     {{ parent() }}
+{% endblock %}
+
+{% block component_product_box_action %}
+    {% if isEkastuPlp %}
+        <div class="plp-product-actions">
+            {{ parent() }}
+            <div class="plp-card-action-links">
+                {% if config('FroshProductCompare.config.active') and activeRoute != 'frontend.compare.content' %}
+                    {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-compare-button.html.twig' with { product: product } %}
+                {% endif %}
+
+                {% if config('core.cart.wishlistEnabled') %}
+                    <div class="catalog-card-wishlist">
+                        {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-wishlist-button.html.twig' with { productId: id, size: 'sm' } %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_price %}
+    {% if isEkastuPlp %}
+        {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-price-unit.html.twig' %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
 {% endblock %}

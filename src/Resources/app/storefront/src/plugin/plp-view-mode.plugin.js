@@ -7,8 +7,9 @@ const VIEW_LIST = 'list';
 export default class PlpViewModePlugin extends Plugin {
     init() {
         this._registerEvents();
-        this._observeActiveFilters();
+        this._observeListingChanges();
         this._applyViewMode(this._getStoredViewMode());
+        this._syncActiveFiltersBar();
     }
 
     _registerEvents() {
@@ -34,31 +35,28 @@ export default class PlpViewModePlugin extends Plugin {
             }
         });
 
-        const wrapper = this.el.closest('[data-listing="true"]');
-        if (wrapper) {
-            const listingInstance = window.PluginManager.getPluginInstanceFromElement(wrapper, 'Listing');
-            if (listingInstance && listingInstance.$emitter) {
-                listingInstance.$emitter.subscribe('Listing/afterRenderResponse', () => {
-                    this._applyViewMode(this._getStoredViewMode());
-                    this._syncActiveFiltersBar();
-                    window.PluginManager.initializePlugins();
-                });
-            }
+        const listingInstance = window.PluginManager.getPluginInstanceFromElement(this.el, 'Listing');
+        if (listingInstance && listingInstance.$emitter) {
+            listingInstance.$emitter.subscribe('Listing/afterRenderResponse', () => {
+                const newActiveContainer = this.el.querySelector('.filter-panel-active-container');
+                if (newActiveContainer && typeof listingInstance._buildLabels === 'function') {
+                    listingInstance.activeFilterContainer = newActiveContainer;
+                    listingInstance._buildLabels();
+                }
+
+                this._applyViewMode(this._getStoredViewMode());
+                this._syncActiveFiltersBar();
+                window.PluginManager.initializePlugins();
+            });
         }
     }
 
-    _observeActiveFilters() {
-        const container = this.el.querySelector('.filter-panel-active-container');
-        if (!container) {
-            return;
-        }
-
-        this._syncActiveFiltersBar();
-
+    _observeListingChanges() {
         const observer = new MutationObserver(() => {
             this._syncActiveFiltersBar();
+            this._applyViewMode(this._getStoredViewMode());
         });
-        observer.observe(container, { childList: true, subtree: true });
+        observer.observe(this.el, { childList: true, subtree: true });
     }
 
     _syncActiveFiltersBar() {
@@ -68,14 +66,12 @@ export default class PlpViewModePlugin extends Plugin {
             return;
         }
 
-        const hasCategoryChip = Boolean(bar.querySelector('.filter-active-category'));
         const hasFilterChips = container.querySelectorAll('.filter-active').length > 0;
-        bar.classList.toggle('is-empty', !hasCategoryChip && !hasFilterChips);
+        bar.classList.toggle('is-empty', !hasFilterChips);
 
-        const categoryClear = bar.querySelector('.plp-clear-all-category');
-        const containerReset = container.querySelector('.filter-reset-all');
-        if (categoryClear) {
-            categoryClear.style.display = containerReset ? 'none' : '';
+        const resetBox = document.querySelector('[data-plp-reset-box]');
+        if (resetBox) {
+            resetBox.classList.toggle('is-empty', !hasFilterChips);
         }
     }
 
@@ -83,12 +79,7 @@ export default class PlpViewModePlugin extends Plugin {
         const activeReset = document.querySelector('.filter-panel-active-container .filter-reset-all');
         if (activeReset) {
             activeReset.click();
-            return;
         }
-
-        const sidebarReset = document.querySelector('[data-plp-reset-filters]');
-        const resetUrl = sidebarReset ? sidebarReset.getAttribute('data-reset-url') : null;
-        window.location.href = resetUrl || window.location.pathname;
     }
 
     _getStoredViewMode() {
@@ -110,7 +101,10 @@ export default class PlpViewModePlugin extends Plugin {
 
     _applyViewMode(mode) {
         const isList = mode === VIEW_LIST;
-        this.el.classList.toggle('is-list-view', isList);
+        const listingEl = this.el.querySelector('.cms-element-product-listing');
+        if (listingEl) {
+            listingEl.classList.toggle('is-list-view', isList);
+        }
 
         const gridWrapper = this.el.querySelector('.js-listing-wrapper');
         if (gridWrapper) {
