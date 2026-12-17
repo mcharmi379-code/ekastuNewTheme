@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-product-slider.html.twig' %}
+
+{# PDP sliders (cross-selling "Accessories"): design shows 4 cards filling the
+   row (3 on tablet, 1–2 on mobile). The slider derives its column count from
+   floor(containerWidth / (minWidth + gutter)), so set both here instead of
+   depending on the CMS element's min-width. #}
+{% block element_product_slider_slider %}
+    {% if activeRoute == 'frontend.detail.page' %}
+        {% set productSliderOptions = productSliderOptions|merge({
+            productboxMinWidth: '260px',
+            slider: productSliderOptions.slider|merge({ gutter: 20 })
+        }) %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

@@ -1077,6 +1077,11 @@
                         display: block;
                     }
                 }
+
+                &.product-wishlist-not-added .icon-wishlist-added,
+                &.product-wishlist-added .icon-wishlist-not-added {
+                    display: none;
+                }
             }
         }
     }
