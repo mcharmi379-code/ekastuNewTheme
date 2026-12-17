@@ -2,7 +2,7 @@
     "ekastu": {
         "plp": {
             "productsCount": "products",
-            "countIndicator": "%shown% of %total% products",
+            "countIndicator": "%from%–%to% of %total% products",
             "gridView": "Grid view",
             "listView": "List view",
             "skuLabel": "Art. No.",
@@ -31,12 +31,13 @@
             "overPriceLabel": "> %price%"
         },
         "pdp": {
-            "callUs": "Call us",
-            "emailUs": "Email us",
+            "callUs": "Call",
+            "emailUs": "Email",
             "compare": "Compare",
             "compared": "Compared",
-            "addToWishlist": "Add to wishlist",
-            "removeFromWishlist": "Wishlisted"
+            "addToWishlist": "Wishlist",
+            "removeFromWishlist": "Wishlisted",
+            "playVideo": "Play video"
         }
     }
 }

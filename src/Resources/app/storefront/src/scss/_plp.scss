@@ -43,12 +43,18 @@
         flex-wrap: wrap;
     }
 
-    .plp-breadcrumb-prefix .breadcrumb-item + .breadcrumb-item::before,
-    .plp-breadcrumb-prefix .breadcrumb::after {
-        content: '›';
-        padding: 0 calc(#{$ekastu-grid-gap-mobile} / 2);
+    .plp-breadcrumb-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
         color: rgba($sw-text-color, 0.5);
-        font-weight: 400;
+
+        svg {
+            display: block;
+            width: 14px;
+            height: 14px;
+        }
     }
 
     a {
@@ -317,13 +323,57 @@
         }
     }
 
+    .filter-widget-offers {
+        border-top: 0;
+        background: transparent;
+
+        .filter-boolean,
+        .filter-panel-item,
+        .filter-switch-wrap {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+        }
+
+        .filter-boolean.filter-panel-item {
+            margin: 0;
+            padding: 0;
+        }
+
+        .filter-switch-wrap {
+            padding: 0;
+        }
+
+        .lucide-sparkles {
+            display: block;
+            flex: 0 0 auto;
+            line-height: 0;
+        }
+    }
+
     .cat-count {
-        @include ekastu-font-size($ekastu-fs-button-desktop, $ekastu-fs-button-tablet, $ekastu-fs-button-mobile);
+        @include ekastu-font-size($ekastu-fs-plp-badge-desktop, $ekastu-fs-plp-badge-tablet, $ekastu-fs-plp-badge-mobile);
         background-color: $sw-background-color;
         color: $sw-text-color;
         padding: calc(#{$ekastu-grid-gap-mobile} / 6) calc(#{$ekastu-grid-gap-mobile} / 2);
         border-radius: 9999px;
         font-weight: 700;
+    }
+
+    .filter-multi-select-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: calc(#{$ekastu-grid-gap-mobile} * 1.5);
+        min-height: calc(#{$ekastu-grid-gap-mobile} * 1.5);
+        margin-inline-start: auto;
+        padding: 0 calc(#{$ekastu-grid-gap-mobile} / 4);
+        border-radius: 9999px;
+        background: $sw-background-color;
+        color: $sw-text-color;
+        @include ekastu-font-size($ekastu-fs-plp-badge-desktop, $ekastu-fs-plp-badge-tablet, $ekastu-fs-plp-badge-mobile);
+        font-weight: 700;
+        line-height: 1;
     }
 
     .price-presets {
@@ -717,6 +767,12 @@
             color: $ekastu-plp-danger-color;
         }
     }
+
+    .filter-boolean.filter-panel-item {
+        padding: 0;
+        height: 0;
+        border-top: 0;
+    }
 }
 
 // ---------------------------------------------------------------------
@@ -822,9 +878,8 @@
             .badge-pill {
                 display: inline-flex;
                 align-items: center;
-                padding: calc(#{$ekastu-grid-gap-mobile} / 4) calc(#{$ekastu-grid-gap-mobile} / 2);
                 border-radius: 9999px;
-                @include ekastu-font-size($ekastu-fs-button-desktop, $ekastu-fs-button-tablet, $ekastu-fs-button-mobile);
+                @include ekastu-font-size($ekastu-fs-plp-badge-desktop, $ekastu-fs-plp-badge-tablet, $ekastu-fs-plp-badge-mobile);
                 font-weight: 700;
                 text-transform: uppercase;
                 letter-spacing: 0.04em;
@@ -920,7 +975,7 @@
 
         .product-description {
             @include ekastu-font-size($ekastu-fs-content-desktop, $ekastu-fs-content-tablet, $ekastu-fs-content-mobile);
-            color: rgba($sw-text-color, 0.75);
+            color: $sw-text-color;
             line-height: 1.45;
             height: auto;
             margin-top: 0;
@@ -932,7 +987,7 @@
         }
 
         .product-price-info {
-            margin-top: auto;
+            margin-top: 0;
             margin-bottom: $ekastu-grid-gap-mobile;
             display: flex;
             flex-wrap: wrap;
@@ -967,7 +1022,7 @@
                 line-height: 1.2;
                 padding: 0;
                 border: none;
-                color: rgba($sw-text-color, 0.7);
+                color: $sw-text-color;
                 font-weight: 600;
                 text-decoration: none;
                 white-space: normal;
@@ -1006,6 +1061,7 @@
             align-items: center;
             justify-content: center;
             gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+            line-height: 1.2;
             padding: 0;
             border: 0;
             background: transparent;
@@ -1026,7 +1082,7 @@
                 align-items: center;
                 justify-content: center;
                 flex: 0 0 auto;
-                line-height: 1;
+                line-height: 0;
                 vertical-align: middle;
             }
 
@@ -1053,6 +1109,7 @@
                 align-items: center;
                 justify-content: center;
                 gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+                line-height: 1.2;
                 padding: 0;
                 border: none;
                 background: transparent;
@@ -1065,12 +1122,17 @@
                     color: $sw-color-brand-primary;
                 }
 
+                &.product-wishlist-added,
+                &.product-wishlist-added:hover {
+                    color: $ekastu-plp-danger-color;
+                }
+
                 .icon {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
                     flex: 0 0 auto;
-                    line-height: 1;
+                    line-height: 0;
                     vertical-align: middle;
 
                     svg {
@@ -1078,9 +1140,19 @@
                     }
                 }
 
+                .product-wishlist-btn-content {
+                    display: inline-flex;
+                    align-items: center;
+                    line-height: inherit;
+                }
+
                 &.product-wishlist-not-added .icon-wishlist-added,
                 &.product-wishlist-added .icon-wishlist-not-added {
                     display: none;
+                }
+
+                span.icon.icon-heart-fill.icon-sm.icon-wishlist.icon-wishlist-added {
+                    color: $ekastu-plp-danger-color;
                 }
             }
         }
@@ -1155,6 +1227,7 @@
     align-items: center;
     justify-content: center;
     gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1174,6 +1247,21 @@
 
     .icon {
         color: currentColor;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        line-height: 0;
+
+        svg {
+            display: block;
+        }
+    }
+
+    > span {
+        display: inline-flex;
+        align-items: center;
+        line-height: inherit;
     }
 }
 
@@ -1326,5 +1414,64 @@
 .plp-main {
     .pagination-nav {
         margin-top: $ekastu-grid-gap-desktop;
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+            margin: 0;
+        }
+
+        .page-item {
+            margin: 0;
+            border-radius: 100%;
+            background-color: #cbd5e1;
+        }
+
+        .page-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: calc(#{$ekastu-grid-gap-desktop} * 2);
+            min-height: calc(#{$ekastu-grid-gap-desktop} * 2);
+            padding: calc(#{$ekastu-grid-gap-mobile} / 2);
+            border: 1px solid transparent;
+            border-radius: 100%;
+            background: transparent;
+            color: #fff;
+            line-height: 1;
+            text-decoration: none;
+
+            &:hover,
+            &:focus-visible {
+                background: $sw-background-color;
+                color: $sw-text-color;
+                border-color: $sw-border-color;
+            }
+
+            .icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 0;
+
+                svg {
+                    display: block;
+                }
+            }
+        }
+
+        .page-item.active .page-link {
+            background: $sw-color-brand-primary;
+            border-color: $sw-color-brand-primary;
+            color: $ekastu-btn-primary-color;
+        }
+
+        .page-item.disabled .page-link {
+            background: transparent;
+            border-color: transparent;
+            color: rgba($sw-text-color, 0.4);
+        }
     }
 }

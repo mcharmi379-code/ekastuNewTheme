@@ -28,6 +28,7 @@
 
         <service id="EkastuSafetyTheme\Subscriber\PlpNavigationSubscriber">
             <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\Listing\ProductListingRoute"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 

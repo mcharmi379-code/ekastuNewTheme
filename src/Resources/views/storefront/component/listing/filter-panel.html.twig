@@ -37,6 +37,7 @@
                         id="filter-discounted-only"
                         {% if listing.currentFilters.discounted %}checked{% endif %}
                     >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
                     <label class="form-check-label filter-boolean-label" for="filter-discounted-only">
                         {{ 'ekastu.plp.discountedOnlyLabel'|trans|sw_sanitize }}
                         {% if discountedCount > 0 %}
@@ -57,6 +58,7 @@
 
             <div class="filter-widget filter-widget-categories" role="listitem">
                 <h2 class="filter-title h4">{{ 'ekastu.plp.categoriesFilterTitle'|trans|sw_sanitize }}</h2>
+                {% set categoryCountResults = page.extensions.ekastuCategoryCounts|default(null) %}
 
                 <ul class="plp-cat-list">
                     {% for item in navigationTree %}
@@ -66,10 +68,14 @@
                             {% set categoryName = category.translated.name %}
                             {% set isCurrent = categoryId is same as(activeId) %}
                             {% set isInPath = categoryId in activePath %}
+                            {% set categoryCount = categoryCountResults ? categoryCountResults.get(categoryId) : null %}
 
                             <li class="plp-cat-item">
                                 {% if category.type == 'folder' %}
-                                    <span class="plp-cat-btn is-folder">{{ categoryName }}</span>
+                                    <span class="plp-cat-btn is-folder">
+                                        <span class="cat-name-wrap">{{ categoryName }}</span>
+                                        {% if categoryCount is not null %}<span class="cat-count">{{ categoryCount }}</span>{% endif %}
+                                    </span>
                                 {% else %}
                                     <a
                                         href="{{ category.seoUrl }}"
@@ -78,6 +84,7 @@
                                         {% if category.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
                                     >
                                         <span class="cat-name-wrap">{{ categoryName }}</span>
+                                        {% if categoryCount is not null %}<span class="cat-count">{{ categoryCount }}</span>{% endif %}
                                     </a>
                                 {% endif %}
 
@@ -87,9 +94,13 @@
                                             {% set child = childItem.category %}
                                             {% if child and child.active and child.visible %}
                                                 {% set isChildCurrent = child.id is same as(activeId) %}
+                                                {% set childCount = categoryCountResults ? categoryCountResults.get(child.id) : null %}
                                                 <li class="plp-cat-subitem">
                                                     {% if child.type == 'folder' %}
-                                                        <span class="plp-cat-btn is-sub is-folder">{{ child.translated.name }}</span>
+                                                        <span class="plp-cat-btn is-sub is-folder">
+                                                            <span class="cat-name-wrap">{{ child.translated.name }}</span>
+                                                            {% if childCount is not null %}<span class="cat-count">{{ childCount }}</span>{% endif %}
+                                                        </span>
                                                     {% else %}
                                                         <a
                                                             href="{{ child.seoUrl }}"
@@ -98,6 +109,7 @@
                                                             {% if child.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
                                                         >
                                                             <span class="cat-name-wrap">{{ child.translated.name }}</span>
+                                                            {% if childCount is not null %}<span class="cat-count">{{ childCount }}</span>{% endif %}
                                                         </a>
                                                     {% endif %}
                                                 </li>

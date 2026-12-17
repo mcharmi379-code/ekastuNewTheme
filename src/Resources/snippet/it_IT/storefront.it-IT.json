@@ -2,13 +2,13 @@
     "ekastu": {
         "plp": {
             "productsCount": "prodotti",
-            "countIndicator": "%shown% di %total% prodotti",
-            "gridView": "Vista griglia",
+            "countIndicator": "%from%–%to% di %total% prodotti",
+            "gridView": "Vista a griglia",
             "listView": "Vista elenco",
             "skuLabel": "Cod. art.",
             "emptyTitle": "Nessun prodotto trovato",
             "emptyText": "Nessun articolo corrisponde ai criteri di filtro attuali. Modifica i filtri.",
-            "resetFilters": "Reimposta filtri",
+            "resetFilters": "Reimposta i filtri",
             "quantityLabel": "Quantità",
             "addToCart": "Aggiungi al carrello",
             "compare": "Confronta",
@@ -31,12 +31,13 @@
             "overPriceLabel": "> %price%"
         },
         "pdp": {
-            "callUs": "Chiamaci",
-            "emailUs": "Scrivici",
+            "callUs": "Chiama",
+            "emailUs": "E-mail",
             "compare": "Confronta",
             "compared": "Confrontato",
             "addToWishlist": "Aggiungi ai preferiti",
-            "removeFromWishlist": "Nei preferiti"
+            "removeFromWishlist": "Nei preferiti",
+            "playVideo": "Riproduci video"
         }
     }
 }
