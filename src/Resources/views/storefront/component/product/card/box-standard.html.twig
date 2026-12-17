@@ -2,21 +2,106 @@
 
 {% set currentCmsPage = page.landingPage|default(null) ? page.landingPage.cmsPage : page.cmsPage|default(null) %}
 {% set isEkastuPlp = isEkastuPlp|default(false) or (currentCmsPage and (currentCmsPage.type == 'product_list' or currentCmsPage.getFirstElementOfType('product-listing'))) or activeRoute in ['frontend.cms.navigation.filter', 'frontend.cms.navigation.page'] %}
+{% set isEkastuPdpSlider = not isEkastuPlp and activeRoute == 'frontend.detail.page' %}
 
 {% block component_product_box_wishlist_action %}
-    {% if not isEkastuPlp %}
+    {% if isEkastuPdpSlider %}
+        {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+        {% set displayFrom = product.calculatedPrices.count > 1 %}
+        {% set displayBuyButton = isAvailable and not displayFrom and product.childCount <= 0 %}
+
+        <div class="pdp-slider-hover-buy">
+            {% if displayBuyButton and config('core.listing.allowBuyInListing') %}
+                <form
+                    id="pdp-slider-buy-{{ id }}"
+                    action="{{ path('frontend.checkout.line-item.add') }}"
+                    method="post"
+                    class="buy-widget"
+                    data-add-to-cart="true"
+                >
+                    <input type="hidden" name="redirectTo" value="frontend.detail.page">
+                    <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ {productId: id}|json_encode }}">
+                    <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+                    <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+                    <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+                    <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+                    <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+                    <input type="hidden" name="lineItems[{{ id }}][quantity]" value="{{ product.minPurchase ?: 1 }}">
+                    <input type="hidden" name="product-name" value="{{ name }}">
+
+                    <button type="submit" class="btn pdp-slider-hover-btn">
+                        {% sw_icon 'bag' style { size: 'xs' } %}
+                        <span>{{ 'listing.boxAddProduct'|trans|sw_sanitize }}</span>
+                    </button>
+                </form>
+            {% else %}
+                <a href="{{ seoUrl('frontend.detail.page', routeArguments) }}" class="btn pdp-slider-hover-btn">
+                    <span>{{ 'listing.boxProductDetails'|trans|sw_sanitize }}</span>
+                </a>
+            {% endif %}
+        </div>
+    {% elseif not isEkastuPlp %}
         {{ parent() }}
     {% endif %}
 {% endblock %}
 
 {% block component_product_box_name %}
-    {% if sku %}
+    {% if isEkastuPlp and sku %}
         <div class="product-meta-sku meta-art-no">
             {{ 'ekastu.plp.skuLabel'|trans|sw_sanitize }} {{ sku }}
         </div>
     {% endif %}
 
     {{ parent() }}
+{% endblock %}
+
+{% block component_product_box_variant_characteristics %}
+    {% if not isEkastuPdpSlider %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_description %}
+    {% if not isEkastuPdpSlider %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_price %}
+    {% if isEkastuPlp %}
+        {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-price-unit.html.twig' %}
+    {% elseif isEkastuPdpSlider %}
+        {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+        {% set displayFrom = product.calculatedPrices.count > 1 %}
+        {% set displayBuyButton = isAvailable and not displayFrom and product.childCount <= 0 %}
+
+        <div class="pdp-slider-price-row">
+            {{ parent() }}
+
+            {% if displayBuyButton and config('core.listing.allowBuyInListing') %}
+                <button
+                    type="submit"
+                    form="pdp-slider-buy-{{ id }}"
+                    class="pdp-slider-quick-cart"
+                    title="{{ 'listing.boxAddProduct'|trans|striptags }}"
+                    aria-label="{{ 'listing.boxAddProduct'|trans|striptags }}"
+                >
+                    {% sw_icon 'bag' style { size: 'xs' } %}
+                </button>
+            {% else %}
+                <a
+                    href="{{ seoUrl('frontend.detail.page', routeArguments) }}"
+                    class="pdp-slider-quick-cart"
+                    title="{{ 'listing.boxProductDetails'|trans|striptags }}"
+                    aria-label="{{ 'listing.boxProductDetails'|trans|striptags }}"
+                >
+                    {% sw_icon 'bag' style { size: 'xs' } %}
+                </a>
+            {% endif %}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
 {% endblock %}
 
 {% block component_product_box_action %}
@@ -35,14 +120,18 @@
                 {% endif %}
             </div>
         </div>
-    {% else %}
-        {{ parent() }}
-    {% endif %}
-{% endblock %}
+    {% elseif isEkastuPdpSlider %}
+        <div class="plp-card-action-links pdp-slider-action-links">
+            {% if config('FroshProductCompare.config.active') %}
+                {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-compare-button.html.twig' with { product: product } %}
+            {% endif %}
 
-{% block component_product_box_price %}
-    {% if isEkastuPlp %}
-        {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-price-unit.html.twig' %}
+            {% if config('core.cart.wishlistEnabled') %}
+                <div class="catalog-card-wishlist">
+                    {% sw_include '@EkastuSafetyTheme/storefront/component/product/card/plp-wishlist-button.html.twig' with { productId: id, size: 'sm' } %}
+                </div>
+            {% endif %}
+        </div>
     {% else %}
         {{ parent() }}
     {% endif %}

@@ -136,6 +136,12 @@
                     "en-GB": "Listing cards",
                     "de-DE": "Produktkarten"
                 }
+            },
+            "ekastuPdpContact": {
+                "label": {
+                    "en-GB": "Contact buttons",
+                    "de-DE": "Kontaktbuttons"
+                }
             }
         },
         "sections": {
@@ -1048,6 +1054,22 @@
                 "block": "ekastuPlpCards",
                 "section": "ekastuPlpCardStyle",
                 "order": 60
+            },
+            "ekastu-pdp-phone-number": {
+                "label": {
+                    "en-GB": "Phone number for PDP call button",
+                    "de-DE": "Telefonnummer für den Anruf-Button auf der Produktseite"
+                },
+                "type": "text",
+                "value": "",
+                "editable": true,
+                "tab": "pdp",
+                "block": "ekastuPdpContact",
+                "order": 560,
+                "helpText": {
+                    "en-GB": "Enter the number customers should call. Leave empty to hide the call button.",
+                    "de-DE": "Gib die Telefonnummer ein, unter der Kunden dich erreichen. Leer lassen, um den Anruf-Button auszublenden."
+                }
             }
         }
     }
