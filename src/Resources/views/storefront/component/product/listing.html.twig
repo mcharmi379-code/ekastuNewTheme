@@ -7,8 +7,16 @@
                 <div class="cms-element-product-listing-actions plp-topbar-modern">
                     <div class="plp-topbar-left">
                         <span class="plp-count-indicator">
+                            {% set pageNumber = searchResult.page|default(1) %}
+                            {% set pageLimit = searchResult.limit|default(searchResult.elements|length) %}
+                            {% set rangeFrom = (pageNumber - 1) * pageLimit + 1 %}
+                            {% set rangeTo = rangeFrom + searchResult.elements|length - 1 %}
+                            {% if rangeTo > searchResult.total %}
+                                {% set rangeTo = searchResult.total %}
+                            {% endif %}
                             {{ 'ekastu.plp.countIndicator'|trans({
-                                '%shown%': searchResult.elements|length,
+                                '%from%': rangeFrom,
+                                '%to%': rangeTo,
                                 '%total%': searchResult.total
                             })|sw_sanitize }}
                         </span>

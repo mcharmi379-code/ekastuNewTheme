@@ -1,5 +1,17 @@
 {% sw_extends '@Storefront/storefront/component/product/card/price-unit.html.twig' %}
 
+{% block component_product_box_price_unit %}
+    {% if referencePrice and referencePrice.unitName %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_cheapest_price %}
+    {% if cheapest.unitPrice != real.unitPrice and cheapest.variantId != product.id %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block component_product_box_price_tax_info %}
     {% set cmsPath = 'frontend.cms.page' %}
 

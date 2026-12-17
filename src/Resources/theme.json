@@ -240,6 +240,12 @@
                     "en-GB": "Images and colours",
                     "de-DE": "Bilder und Farben"
                 }
+            },
+            "ekastuTypoPlpBadge": {
+                "label": {
+                    "en-GB": "Listing badges and counts",
+                    "de-DE": "Abzeichen und Anzahlen in der Produktliste"
+                }
             }
         },
         "fields": {
@@ -1070,6 +1076,45 @@
                     "en-GB": "Enter the number customers should call. Leave empty to hide the call button.",
                     "de-DE": "Gib die Telefonnummer ein, unter der Kunden dich erreichen. Leer lassen, um den Anruf-Button auszublenden."
                 }
+            },
+            "ekastu-fs-plp-badge-mobile": {
+                "label": {
+                    "en-GB": "Mobile",
+                    "de-DE": "Mobile"
+                },
+                "type": "text",
+                "value": "10px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpTypography",
+                "section": "ekastuTypoPlpBadge",
+                "order": 551
+            },
+            "ekastu-fs-plp-badge-tablet": {
+                "label": {
+                    "en-GB": "Tablet",
+                    "de-DE": "Tablet"
+                },
+                "type": "text",
+                "value": "10px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpTypography",
+                "section": "ekastuTypoPlpBadge",
+                "order": 552
+            },
+            "ekastu-fs-plp-badge-desktop": {
+                "label": {
+                    "en-GB": "Desktop",
+                    "de-DE": "Desktop"
+                },
+                "type": "text",
+                "value": "11px",
+                "editable": true,
+                "tab": "plp",
+                "block": "ekastuPlpTypography",
+                "section": "ekastuTypoPlpBadge",
+                "order": 553
             }
         }
     }
