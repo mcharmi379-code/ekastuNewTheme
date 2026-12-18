@@ -863,3 +863,261 @@
         color: rgba($sw-text-color, 0.4);
     }
 }
+
+.pdp-sticky-cart {
+    position: fixed;
+    z-index: 1030;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: $ekastu-grid-gap-desktop;
+    padding: $ekastu-grid-gap-tablet $ekastu-container-gutter-desktop;
+    border-top: 1px solid $sw-border-color;
+    background-color: $ekastu-surface-color;
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform $ekastu-transition-duration ease, visibility $ekastu-transition-duration ease;
+
+    &.is-visible {
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .pdp-sticky-cart-product {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: calc(#{$ekastu-grid-gap-mobile} / 3);
+        padding-right: $ekastu-grid-gap-desktop;
+        border-right: 1px solid $sw-border-color;
+    }
+
+    .pdp-sticky-cart-name {
+        overflow: hidden;
+        color: $sw-text-color;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pdp-sticky-cart-sku-label,
+    .pdp-sticky-cart-tax {
+        color: rgba($sw-text-color, 0.65);
+        @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+    }
+
+    .pdp-sticky-cart-sku {
+        color: $sw-color-brand-primary;
+        font-weight: 600;
+    }
+
+    .pdp-sticky-cart-meta {
+        display: grid;
+        min-width: 0;
+        gap: calc(#{$ekastu-grid-gap-mobile} / 3);
+        padding-right: $ekastu-grid-gap-desktop;
+        border-right: 1px solid $sw-border-color;
+    }
+
+    .pdp-sticky-cart-price-group {
+        display: flex;
+        align-items: baseline;
+        gap: calc(#{$ekastu-grid-gap-mobile} / 2);
+    }
+
+    .pdp-sticky-cart-price {
+        color: $sw-color-brand-primary;
+        font-family: $sw-font-family-headline;
+        @include ekastu-font-size($ekastu-fs-h3-desktop, $ekastu-fs-h3-tablet, $ekastu-fs-h3-mobile);
+    }
+
+    .pdp-sticky-cart-quantity {
+        display: grid;
+        gap: calc(#{$ekastu-grid-gap-mobile} / 3);
+        min-width: calc(#{$ekastu-grid-gap-desktop} * 5);
+    }
+
+    .pdp-sticky-cart-quantity-label {
+        color: rgba($sw-text-color, 0.75);
+        @include ekastu-font-size($ekastu-fs-h4-desktop, $ekastu-fs-h4-tablet, $ekastu-fs-h4-mobile);
+    }
+
+    .pdp-sticky-cart-quantity-control {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: calc(#{$ekastu-grid-gap-desktop} * 2.5);
+        overflow: hidden;
+        border: 1px solid $sw-border-color;
+        border-radius: $ekastu-card-radius;
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: stretch;
+            min-width: calc(#{$ekastu-grid-gap-desktop} * 2);
+            border: 0;
+            background: transparent;
+            color: $sw-color-brand-primary;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+        }
+
+        output {
+            min-width: calc(#{$ekastu-grid-gap-desktop} * 1.5);
+            color: $sw-text-color;
+            font-weight: 700;
+            text-align: center;
+        }
+    }
+
+    .pdp-sticky-cart-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: $ekastu-grid-gap-mobile;
+    }
+
+    .pdp-sticky-cart-submit,
+    .pdp-sticky-cart-buy-now {
+        min-width: 0;
+        padding-right: $ekastu-grid-gap-tablet;
+        padding-left: $ekastu-grid-gap-tablet;
+        border-radius: calc(#{$ekastu-card-radius} / 2);
+        font-weight: 600;
+        white-space: nowrap;
+
+        &:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+    }
+
+    .pdp-sticky-cart-submit {
+        @include ekastu-btn-variant($ekastu-btn-primary-bg, $ekastu-btn-primary-color, $ekastu-btn-primary-hover-bg, $ekastu-btn-primary-hover-color);
+    }
+
+    .pdp-sticky-cart-buy-now {
+        background-color: #ffffff;
+        border: 1px solid $sw-color-brand-primary;
+        color: $sw-color-brand-primary;
+
+        &:hover,
+        &:focus {
+            background-color: #eef7f2;
+            border-color: $sw-color-brand-primary;
+            color: $sw-color-brand-primary;
+        }
+    }
+
+    @include ekastu-tablet-small {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+        gap: $ekastu-grid-gap-mobile;
+        padding: $ekastu-grid-gap-mobile $ekastu-container-gutter-tablet;
+
+        .pdp-sticky-cart-sku-label,
+        .pdp-sticky-cart-sku,
+        .pdp-sticky-cart-quantity-label {
+            display: none;
+        }
+
+        .pdp-sticky-cart-product,
+        .pdp-sticky-cart-meta {
+            padding-right: $ekastu-grid-gap-mobile;
+        }
+
+        .pdp-sticky-cart-quantity {
+            min-width: 0;
+        }
+    }
+
+    @include ekastu-mobile {
+        grid-template-columns: minmax(0, 1fr);
+        padding-right: $ekastu-container-gutter-mobile;
+        padding-left: $ekastu-container-gutter-mobile;
+
+        .pdp-sticky-cart-product,
+        .pdp-sticky-cart-quantity {
+            display: none;
+        }
+
+        .pdp-sticky-cart-price-group {
+            gap: calc(#{$ekastu-grid-gap-mobile} / 3);
+        }
+
+        .pdp-sticky-cart-meta {
+            padding-right: 0;
+            border-right: 0;
+        }
+
+        .pdp-sticky-cart-actions {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+// CMS product proof points, editable from the EKASTU Product Highlights block.
+.cms-block-ekastu-product-highlights-block {
+    .ekastu-features {
+        padding-top: 0;
+    }
+
+    .ekastu-features__container {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .ekastu-features__header,
+    .ekastu-features__icon {
+        display: none;
+    }
+
+    .ekastu-features__grid {
+        grid-template-columns: repeat(var(--ekastu-cards-per-row, 2), minmax(0, 1fr));
+        gap: $ekastu-grid-gap-desktop;
+
+        @include ekastu-mobile {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ekastu-features__card {
+        background-color: $sw-background-color;
+        border: 0;
+        border-radius: $ekastu-card-radius;
+        padding: $ekastu-grid-gap-desktop;
+        box-shadow: none;
+        transform: none;
+
+        &::before {
+            display: none;
+        }
+
+        &:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    }
+
+    .ekastu-features__card-title {
+        color: $sw-color-brand-primary;
+        margin: 0;
+    }
+
+    .ekastu-features__card-text {
+        color: $sw-text-color;
+        margin: 0;
+    }
+}
