@@ -1,0 +1,58 @@
+{% block sw_cms_element_product_slider_title %}
+<div
+    class="sw-cms-el-ekastu-topseller__header"
+    :style="sectionStyle"
+>
+    <div>
+        <div
+            v-if="element.config.label && element.config.label.value"
+            class="sw-cms-el-ekastu-topseller__label"
+        >
+            {{ element.config.label.value }}
+        </div>
+        <div
+            v-if="element.config.title.value"
+            class="sw-cms-el-ekastu-topseller__title"
+        >
+            {{ element.config.title.value }}
+        </div>
+    </div>
+
+    <div
+        v-if="hasNavigationArrows"
+        class="sw-cms-el-ekastu-topseller__arrows"
+    >
+        <span class="sw-cms-el-ekastu-topseller__arrow">
+            <mt-icon
+                name="regular-chevron-left"
+                size="14"
+            />
+        </span>
+        <span class="sw-cms-el-ekastu-topseller__arrow">
+            <mt-icon
+                name="regular-chevron-right"
+                size="14"
+            />
+        </span>
+    </div>
+</div>
+{% endblock %}
+
+{% block sw_cms_element_product_slider_arrow_left %}{% endblock %}
+{% block sw_cms_element_product_slider_arrow_right %}{% endblock %}
+
+{% block sw_cms_element_product_slider_content %}
+{% parent %}
+
+<div class="sw-cms-el-ekastu-topseller__footer">
+    <span v-if="element.config.showCount && element.config.showCount.value && productCount">
+        Zeige {{ productCount }} von {{ productCount }}
+    </span>
+    <span
+        v-if="element.config.viewAllLabel && element.config.viewAllLabel.value"
+        class="sw-cms-el-ekastu-topseller__view-all"
+    >
+        {{ element.config.viewAllLabel.value }} →
+    </span>
+</div>
+{% endblock %}

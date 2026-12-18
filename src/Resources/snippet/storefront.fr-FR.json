@@ -1,0 +1,18 @@
+{
+    "ekastu": {
+        "productCard": {
+            "topSeller": "TOP VENTE",
+            "wishlist": "Favoris",
+            "compare": "Comparer",
+            "compareAdded": "Comparé",
+            "bestseller": "MEILLEURE VENTE"
+        },
+        "topSeller": {
+            "showing": "Affichage de %shown% sur %total%"
+        },
+        "cart": {
+            "shippingNote": "(Remarque : les frais de livraison affichés s'appliquent aux livraisons en Allemagne. Les frais définitifs sont calculés après la saisie de l'adresse de livraison.)",
+            "breadcrumbLabel": "Fil d'Ariane"
+        }
+    }
+}

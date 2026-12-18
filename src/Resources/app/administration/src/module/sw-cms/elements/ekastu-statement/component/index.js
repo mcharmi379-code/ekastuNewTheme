@@ -21,6 +21,7 @@ export default {
             // Admin preview fallback; the storefront uses the theme primary colour
             return {
                 backgroundColor: this.element.config.backgroundColor?.value || '#32a068',
+                color: this.element.config.textColor?.value || '#fff',
             };
         },
     },

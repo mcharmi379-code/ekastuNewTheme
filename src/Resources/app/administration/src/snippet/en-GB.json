@@ -57,7 +57,14 @@
                         "ekastu-transition-duration": {
                             "label": "Hover animation duration"
                         },
-                        "label": "Cards"
+                        "label": "Cards",
+                        "ekastu-product-card-max-width": {
+                            "label": "Product card max width",
+                            "helpText": "Cards never get wider than this (desktop and tablet), even with fewer cards per row. Phones (≤ 480px) use the full width."
+                        },
+                        "ekastu-rating-color": {
+                            "label": "Rating stars colour"
+                        }
                     },
                     "ekastuGridGap": {
                         "ekastu-grid-gap-mobile": {
@@ -281,6 +288,16 @@
                         "label": "Category H1 – font size"
                     },
                     "label": "Typography"
+                }
+            },
+            "default": {
+                "themeColors": {
+                    "default": {
+                        "ekastu-surface-color": {
+                            "label": "Surface colour (boxes / panels)",
+                            "helpText": "Light background for boxes such as the cart summary."
+                        }
+                    }
                 }
             }
         }

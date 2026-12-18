@@ -1,265 +1,18 @@
 {% sw_extends '@Storefront/storefront/layout/header.html.twig' %}
 
 {% block header %}
-    {% set localeCode = context.languageInfo.localeCode|default('de-DE') %}
-    {% set langPrefix = localeCode|split('-')|first|upper %}
-    {% set ekastuLang = langPrefix in ['DE', 'EN', 'FR', 'IT'] ? langPrefix : 'DE' %}
-
-    {% set ekastuI18n = {
-        DE: {
-            freeDelivery: 'Lieferung ab 75 € innerhalb Deutschlands',
-            since1933: 'Seit 1933 für sicheres Arbeiten',
-            searchPlaceholder: 'Was suchen Sie?',
-            wishlist: 'Merkliste',
-            cart: 'Warenkorb',
-            menu: 'Menü',
-            explore: 'EKASTU entdecken',
-            close: 'Schließen',
-            sale: 'SALE',
-            aboutEkastu: 'Über EKASTU',
-            showAllPrefix: 'Alle ',
-            showAllSuffix: ' anzeigen',
-            catRespiratory: 'Atemschutz',
-            catFirstAid: 'Erste Hilfe',
-            catEye: 'Augenschutz',
-            catHand: 'Handschutz',
-            catAdr: 'ADR',
-            catHood: 'Schutzhauben',
-            footerTagline: 'Schutz für Menschen. Verantwortung für morgen.',
-            revokeContract: 'Vertrag widerrufen',
-            shopService: 'Shop-Service',
-            shopContact: 'Kontakt',
-            termsCancellation: 'AGB inkl. Widerrufsbelehrung',
-            company: 'Unternehmen & Recht',
-            privacy: 'Datenschutzerklärung',
-            imprint: 'Impressum',
-            contact: 'Kontakt & Zertifikate',
-            hours: 'Mo–Do 08:00–17:00 Fr 08:00–14:00',
-            certifiedSince: 'Zertifizierte Qualität seit 1933',
-            rights: '© 2025 EKASTU Safety GmbH',
-            madeIn: '* Alle Preise exkl. gesetzl. MwSt. zzgl. Versandkosten und ggf. Liefergebühren, sofern nicht anders angegeben.'
-        },
-        EN: {
-            freeDelivery: 'Free delivery from € 75 within Germany',
-            since1933: 'Made for safer work since 1933',
-            searchPlaceholder: 'What are you looking for?',
-            wishlist: 'Wishlist',
-            cart: 'Cart',
-            menu: 'Menu',
-            explore: 'Explore EKASTU',
-            close: 'Close',
-            sale: 'SALE',
-            aboutEkastu: 'About EKASTU',
-            showAllPrefix: 'Show all ',
-            showAllSuffix: '',
-            catRespiratory: 'Respiratory protection',
-            catFirstAid: 'First aid',
-            catEye: 'Eye protection',
-            catHand: 'Hand protection',
-            catAdr: 'ADR',
-            catHood: 'Protective hoods',
-            footerTagline: 'Protection for people. Responsibility for tomorrow.',
-            revokeContract: 'Revoke a contract',
-            shopService: 'Shop service',
-            shopContact: 'Contact',
-            termsCancellation: 'Terms and conditions including cancellation policy',
-            company: 'Company & legal',
-            privacy: 'Privacy policy',
-            imprint: 'Imprint',
-            contact: 'Contact & certifications',
-            hours: 'Mon–Thu 08:00–17:00 Fri 08:00–14:00',
-            certifiedSince: 'Certified quality since 1933',
-            rights: '© 2025 EKASTU Safety GmbH',
-            madeIn: '* All prices excl. VAT plus shipping costs and possible delivery charges, if not stated otherwise.'
-        },
-        FR: {
-            freeDelivery: 'Livraison offerte dès 75 € en Allemagne',
-            since1933: 'Au service de la sécurité depuis 1933',
-            searchPlaceholder: 'Que recherchez-vous ?',
-            wishlist: 'Wishlist',
-            cart: 'Panier',
-            menu: 'Menu',
-            explore: 'Découvrir EKASTU',
-            close: 'Fermer',
-            sale: 'SOLDES',
-            aboutEkastu: 'À propos d\'EKASTU',
-            showAllPrefix: 'Tout afficher : ',
-            showAllSuffix: '',
-            catRespiratory: 'Protection respiratoire',
-            catFirstAid: 'Premiers secours',
-            catEye: 'Protection des yeux',
-            catHand: 'Protection des mains',
-            catAdr: 'ADR',
-            catHood: 'Cagoules de protection',
-            footerTagline: 'Protection des personnes. Responsabilité de demain.',
-            revokeContract: 'Révoquer un contrat',
-            shopService: 'Service boutique',
-            shopContact: 'Contact',
-            termsCancellation: 'Conditions générales incluant le droit de rétractation',
-            company: 'Entreprise & juridique',
-            privacy: 'Politique de confidentialité',
-            imprint: 'Mentions légales',
-            contact: 'Contact & certifications',
-            hours: 'Lun–Jeu 08:00–17:00 Ven 08:00–14:00',
-            certifiedSince: 'Qualité certifiée depuis 1933',
-            rights: '© 2025 EKASTU Safety GmbH',
-            madeIn: '* Tous les prix hors TVA plus frais d\'expédition et éventuels frais de livraison, sauf indication contraire.'
-        },
-        IT: {
-            freeDelivery: 'Spedizione gratuita da € 75 in Germania',
-            since1933: 'Per un lavoro più sicuro dal 1933',
-            searchPlaceholder: 'Cosa stai cercando?',
-            wishlist: 'Wishlist',
-            cart: 'Carrello',
-            menu: 'Menu',
-            explore: 'Scopri EKASTU',
-            close: 'Chiudi',
-            sale: 'SALDI',
-            aboutEkastu: 'Informazioni su EKASTU',
-            showAllPrefix: 'Mostra tutto: ',
-            showAllSuffix: '',
-            catRespiratory: 'Protezione respiratoria',
-            catFirstAid: 'Primo soccorso',
-            catEye: 'Protezione degli occhi',
-            catHand: 'Protezione delle mani',
-            catAdr: 'ADR',
-            catHood: 'Cappucci protettivi',
-            footerTagline: 'Protezione per le persone. Responsabilità per il domani.',
-            revokeContract: 'Revocare un contratto',
-            shopService: 'Servizio negozio',
-            shopContact: 'Contatto',
-            termsCancellation: 'Termini e condizioni inclusa la politica di recesso',
-            company: 'Azienda & legale',
-            privacy: 'Informativa sulla privacy',
-            imprint: 'Impressum',
-            contact: 'Contatto & certificazioni',
-            hours: 'Lun–Gio 08:00–17:00 Ven 08:00–14:00',
-            certifiedSince: 'Qualità certificata dal 1933',
-            rights: '© 2025 EKASTU Safety GmbH',
-            madeIn: '* Tutti i prezzi IVA esclusa più spese di spedizione ed eventuali costi di consegna, se non diversamente indicato.'
-        }
-    } %}
-
-    {% set ekastuLabels = attribute(ekastuI18n, ekastuLang) %}
-
-    {% set ekastuCategories = [
-        { id: 'respiratory', key: 'catRespiratory', href: '#category-respiratory', hasMega: true },
-        { id: 'firstAid', key: 'catFirstAid', href: '#category-firstAid', hasMega: true },
-        { id: 'eye', key: 'catEye', href: '#category-eye', hasMega: true },
-        { id: 'hand', key: 'catHand', href: '#category-hand', hasMega: false },
-        { id: 'adr', key: 'catAdr', href: '#category-adr', hasMega: false },
-        { id: 'hood', key: 'catHood', href: '#category-hood', hasMega: false }
-    ] %}
-
-    {% set ekastuMegaMenus = {
-        respiratory: [
-            {
-                title: { DE: 'Partikelfiltrierende Halbmasken', EN: 'Filtering Face Pieces', FR: 'Demi-masques filtrants', IT: 'Semimaschere filtranti' },
-                items: []
-            },
-            {
-                title: { DE: 'Halbmasken', EN: 'Half Masks', FR: 'Demi-masques', IT: 'Semimaschere' },
-                items: [
-                    { DE: 'Einfilter', EN: 'One-Filter', FR: 'Mono-filtre', IT: 'Monofiltro' },
-                    { DE: 'Zweifilter', EN: 'Two-Filters', FR: 'Bi-filtre', IT: 'Bifiltro' },
-                    { DE: 'Einwegmasken', EN: 'Disposable-Masks', FR: 'Masques jetables', IT: 'Maschere monouso' }
-                ]
-            },
-            {
-                title: { DE: 'Vollmasken', EN: 'Full Face Masks', FR: 'Masques complets', IT: 'Maschere a pieno facciale' },
-                items: []
-            },
-            {
-                title: { DE: 'Filter', EN: 'Filter', FR: 'Filtres', IT: 'Filtri' },
-                items: [
-                    { DE: 'Serie DIRIN 230', EN: 'Series DIRIN 230', FR: 'Série DIRIN 230', IT: 'Serie DIRIN 230' },
-                    { DE: 'Serie DIRIN 500/530', EN: 'Series DIRIN 500/530', FR: 'Série DIRIN 500/530', IT: 'Serie DIRIN 500/530' },
-                    { DE: 'Serie 230', EN: 'Series 230', FR: 'Série 230', IT: 'Serie 230' },
-                    { DE: 'Serie 200', EN: 'Series 200', FR: 'Série 200', IT: 'Serie 200' }
-                ]
-            },
-            {
-                title: { DE: 'Maskenzubehör', EN: 'Mask accessories', FR: 'Accessoires pour masques', IT: 'Accessori per maschere' },
-                items: []
-            },
-            {
-                title: { DE: 'Sets', EN: 'Sets', FR: 'Kits', IT: 'Set' },
-                items: []
-            },
-            {
-                title: { DE: 'Gebläsefiltergeräte', EN: 'Powered filtering device', FR: 'Appareils à ventilation assistée', IT: 'Dispositivi filtranti motorizzati' },
-                items: []
-            },
-            {
-                title: { DE: 'Fluchtgeräte', EN: 'Escape Devices', FR: 'Appareils d\'évacuation', IT: 'Dispositivi di fuga' },
-                items: [
-                    { DE: 'Einweg-Fluchtfiltergerät', EN: 'Single use rescue breathing device', FR: 'Appareil respiratoire de sauvetage à usage unique', IT: 'Dispositivo di soccorso monouso' }
-                ]
-            },
-            {
-                title: { DE: 'Strahlerschutzhelm & Strahlerschutzausrüstung', EN: 'Shotblasting protective Helmet & Shotblasting protective equipment', FR: 'Casque et équipement de sablage', IT: 'Casco e attrezzatura per sabbiatura' },
-                items: []
-            },
-            {
-                title: { DE: 'Atemgeräte', EN: 'Breathing apparatus', FR: 'Appareils respiratoires', IT: 'Apparecchi respiratori' },
-                items: [
-                    { DE: 'Druckluft-Schlauchgeräte', EN: 'Compressed Air Line Breathing Devices', FR: 'Appareils à adduction d\'air comprimé', IT: 'Respiratori ad aria compressa' },
-                    { DE: 'Frischluft-Schlauchgeräte', EN: 'Fresh Air Hose Breathing Devices', FR: 'Appareils à tuyau d\'air frais', IT: 'Respiratori a tubo d\'aria fresca' },
-                    { DE: 'Pressluftatmer', EN: 'SCBAS', FR: 'ARI', IT: 'Autorespiratori' }
-                ]
-            }
-        ],
-        firstAid: [
-            {
-                title: { DE: 'Augenspülflaschen', EN: 'Eye Wash Bottles', FR: 'Flacons rince-œil', IT: 'Flaconi lavaocchi' },
-                items: []
-            },
-            {
-                title: { DE: 'Augenspülstationen', EN: 'Eye Wash Stations', FR: 'Stations rince-œil', IT: 'Stazioni lavaocchi' },
-                items: []
-            },
-            {
-                title: { DE: 'Einweg-Beatmungshilfe für Laien', EN: 'Single Use Rescue Breathing Device for Lay Persons', FR: 'Dispositif de réanimation à usage unique', IT: 'Dispositivo di respirazione monouso per soccorritori' },
-                items: []
-            }
-        ],
-        eye: [
-            {
-                title: { DE: 'Schutzbrillen', EN: 'Spectacles', FR: 'Lunettes de protection', IT: 'Occhiali protettivi' },
-                items: []
-            },
-            {
-                title: { DE: 'Vollsichtbrillen', EN: 'Goggles', FR: 'Lunettes-masques', IT: 'Occhiali a maschera' },
-                items: []
-            },
-            {
-                title: { DE: 'Gesichtsschutzschilde', EN: 'Face Shields', FR: 'Écrans faciaux', IT: 'Visiere protettive' },
-                items: []
-            },
-            {
-                title: { DE: 'Zubehör', EN: 'Accessories', FR: 'Accessoires', IT: 'Accessori' },
-                items: []
-            }
-        ]
-    } %}
-
     {% block base_header %}
         {% sw_include '@Storefront/storefront/utilities/staging-info.html.twig' %}
 
         {% block layout_top_bar %}
-            {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' with {
-                ekastuLabels: ekastuLabels
-            } %}
+            {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
         {% endblock %}
 
         <header class="ekastu-header" data-ekastu-header="true">
             {% block base_header_inner %}
                 <div class="ekastu-header__main">
                     <div class="ekastu-header__container">
-                        {% sw_include '@Storefront/storefront/layout/header/header.html.twig' with {
-                            ekastuLang: ekastuLang,
-                            ekastuLabels: ekastuLabels
-                        } %}
+                        {% sw_include '@Storefront/storefront/layout/header/header.html.twig' %}
                     </div>
                 </div>
             {% endblock %}
@@ -267,11 +20,7 @@
             {% block base_navigation %}
                 {% block base_navigation_inner %}
                     {% sw_include '@Storefront/storefront/layout/navbar/navbar.html.twig' with {
-                        header: header,
-                        ekastuLang: ekastuLang,
-                        ekastuLabels: ekastuLabels,
-                        ekastuCategories: ekastuCategories,
-                        ekastuMegaMenus: ekastuMegaMenus
+                        header: header
                     } %}
                 {% endblock %}
             {% endblock %}
@@ -279,32 +28,28 @@
     {% endblock %}
 
     {% block ekastu_mobile_menu %}
-        <div class="ekastu-mobile-menu" id="ekastu-mobile-menu" role="dialog" aria-modal="false" aria-label="{{ ekastuLabels.explore }}" hidden>
+        <div class="ekastu-mobile-menu" id="ekastu-mobile-menu" role="dialog" aria-modal="false" aria-label="{{ 'ekastu.header.explore'|trans|striptags }}" hidden>
             <div class="ekastu-mobile-menu__header">
-                <strong class="ekastu-mobile-menu__title" data-ekastu-i18n="explore">{{ ekastuLabels.explore }}</strong>
-                <button type="button" class="ekastu-mobile-menu__close" data-ekastu-mobile-close="true" aria-label="{{ ekastuLabels.close }}" data-ekastu-i18n-attr="aria-label:close">
+                <strong class="ekastu-mobile-menu__title">{{ 'ekastu.header.explore'|trans|striptags }}</strong>
+                <button type="button" class="ekastu-mobile-menu__close" data-ekastu-mobile-close="true" aria-label="{{ 'ekastu.header.close'|trans|striptags }}">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M18 6 6 18"/>
                         <path d="m6 6 12 12"/>
                     </svg>
                 </button>
             </div>
-            {% for cat in ekastuCategories %}
-                <a href="{{ cat.href }}" class="ekastu-mobile-menu__link" data-ekastu-mobile-link="true">
-                    <span data-ekastu-i18n="{{ cat.key }}">{{ attribute(ekastuLabels, cat.key) }}</span>
+            {% for treeItem in header.navigation.tree|default([]) %}
+                {% set category = treeItem.category %}
+                {% if not (category.type == 'folder' and treeItem.children|length == 0) %}
+                <a href="{{ category.type == 'folder' ? '#' : seoUrl('frontend.navigation.page', { navigationId: category.id }) }}" class="ekastu-mobile-menu__link" data-ekastu-mobile-link="true"{% if category.type != 'folder' and category.shouldOpenInNewTab %} target="_blank" rel="noopener"{% endif %}>
+                    <span>{{ category.translated.name }}</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14"/>
                         <path d="m12 5 7 7-7 7"/>
                     </svg>
                 </a>
+                {% endif %}
             {% endfor %}
-            <a href="#about" class="ekastu-mobile-menu__link" data-ekastu-mobile-link="true">
-                <span data-ekastu-i18n="aboutEkastu">{{ ekastuLabels.aboutEkastu }}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"/>
-                    <path d="m12 5 7 7-7 7"/>
-                </svg>
-            </a>
         </div>
     {% endblock %}
 
@@ -319,9 +64,6 @@
                 return;
             }
 
-            var i18nData = {{ ekastuI18n|json_encode|raw }};
-            var megaMenuData = {{ ekastuMegaMenus|json_encode|raw }};
-            var categoryMeta = {{ ekastuCategories|json_encode|raw }};
 
             // Search bar focus & clear state
             var searchBar = root.querySelector('[data-ekastu-search-bar]');
@@ -474,74 +216,6 @@
                 }
             });
 
-            // Client-side language preview for languages not yet configured in Shopware (e.g. FR/IT)
-            var langButtons = Array.prototype.slice.call(root.querySelectorAll('[data-ekastu-lang-preview]'));
-            var allLangButtons = Array.prototype.slice.call(root.querySelectorAll('.ekastu-lang-switcher__btn'));
-
-            var applyClientLanguage = function (lang) {
-                var dict = i18nData[lang];
-                if (!dict) {
-                    return;
-                }
-
-                allLangButtons.forEach(function (btn) {
-                    btn.classList.toggle('is-active', btn.getAttribute('aria-label') === lang);
-                });
-
-                document.querySelectorAll('[data-ekastu-i18n]').forEach(function (el) {
-                    var key = el.getAttribute('data-ekastu-i18n');
-                    if (dict[key] !== undefined) {
-                        el.textContent = dict[key];
-                    }
-                });
-
-                document.querySelectorAll('[data-ekastu-i18n-attr]').forEach(function (el) {
-                    el.getAttribute('data-ekastu-i18n-attr').split(',').forEach(function (pair) {
-                        var parts = pair.split(':');
-                        if (parts.length === 2 && dict[parts[1]] !== undefined) {
-                            el.setAttribute(parts[0], dict[parts[1]]);
-                        }
-                    });
-                });
-
-                categoryMeta.forEach(function (cat) {
-                    if (!cat.hasMega) {
-                        return;
-                    }
-                    var panel = root.querySelector('[data-ekastu-mega-panel="' + cat.id + '"]');
-                    if (!panel) {
-                        return;
-                    }
-                    var showAllLabel = panel.querySelector('[data-ekastu-show-all-text]');
-                    if (showAllLabel) {
-                        showAllLabel.textContent = dict.showAllPrefix + dict[cat.key] + dict.showAllSuffix;
-                    }
-                    var groups = megaMenuData[cat.id] || [];
-                    var groupEls = panel.querySelectorAll('[data-ekastu-mega-group]');
-                    groups.forEach(function (group, idx) {
-                        var groupEl = groupEls[idx];
-                        if (!groupEl) {
-                            return;
-                        }
-                        var titleEl = groupEl.querySelector('[data-ekastu-mega-title]');
-                        if (titleEl && group.title[lang]) {
-                            titleEl.textContent = group.title[lang];
-                        }
-                        var subEls = groupEl.querySelectorAll('[data-ekastu-mega-sub]');
-                        (group.items || []).forEach(function (item, subIdx) {
-                            if (subEls[subIdx] && item[lang]) {
-                                subEls[subIdx].textContent = item[lang];
-                            }
-                        });
-                    });
-                });
-            };
-
-            langButtons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    applyClientLanguage(btn.getAttribute('data-ekastu-lang-preview'));
-                });
-            });
         })();
     </script>
 {% endblock %}

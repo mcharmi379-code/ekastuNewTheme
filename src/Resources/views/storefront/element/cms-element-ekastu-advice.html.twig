@@ -6,8 +6,11 @@
     {% set buttonUrl = config.buttonUrl.value|default('') %}
     {% set buttonNewTab = config.buttonNewTab.value|default(false) %}
     {% set iconMedia = element.data.iconMedia ?? null %}
+    {% set sectionBackgroundColor = config.sectionBackgroundColor.value|default('') %}
+    {% set bannerBackgroundColor = config.bannerBackgroundColor.value|default('') %}
+    {% set adviceStyle = (sectionBackgroundColor ? '--ekastu-advice-section-bg: ' ~ sectionBackgroundColor ~ ';' : '') ~ (bannerBackgroundColor ? '--ekastu-advice-banner-bg: ' ~ bannerBackgroundColor ~ ';' : '') %}
 
-    <section class="ekastu-advice">
+    <section class="ekastu-advice"{% if adviceStyle %} style="{{ adviceStyle }}"{% endif %}>
         <div class="ekastu-advice__container">
             <div class="ekastu-advice__banner">
                 <div class="ekastu-advice__icon" aria-hidden="true">

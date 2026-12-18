@@ -76,5 +76,10 @@ Shopware.Service('cmsService').registerCmsElement({
             source: 'static',
             value: '',
         },
+        // empty = theme primary button text colour (white)
+        textColor: {
+            source: 'static',
+            value: '',
+        },
     },
 });

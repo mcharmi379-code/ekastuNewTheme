@@ -1,0 +1,18 @@
+{
+    "ekastu": {
+        "productCard": {
+            "topSeller": "TOP SELLER",
+            "wishlist": "Merken",
+            "compare": "Vergleichen",
+            "compareAdded": "Im Vergleich",
+            "bestseller": "BESTSELLER"
+        },
+        "topSeller": {
+            "showing": "Zeige %shown% von %total%"
+        },
+        "cart": {
+            "shippingNote": "(Hinweis: Die angezeigten Versandkosten gelten für Lieferungen innerhalb Deutschlands. Die endgültigen Versandkosten werden nach Eingabe der Lieferadresse berechnet.)",
+            "breadcrumbLabel": "Brotkrümelnavigation"
+        }
+    }
+}

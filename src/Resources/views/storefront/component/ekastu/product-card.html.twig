@@ -1,0 +1,228 @@
+{#
+    EKASTU product card.
+    - Add to cart uses the core form (data-add-to-cart), so the off-canvas cart
+      and every plugin hooking into it keep working.
+    - Wishlist uses the core AddToWishlist JS plugin.
+    - "Compare" is rendered only when FroshProductCompare is active.
+    Params: product (SalesChannelProductEntity), cardId (unique per page)
+    Optional: displayMode ('standard' | 'cover' | 'contain'), boxLayout ('standard' | 'image' | 'minimal'),
+              topSellerLabel (badge text for top sellers)
+#}
+{% block ekastu_product_card %}
+    {% set id = product.id %}
+    {% set name = product.translated.name|default(product.name) %}
+    {% set detailUrl = seoUrl('frontend.detail.page', { productId: id }) %}
+    {% set formId = 'ekastu-buy-' ~ cardId %}
+    {% set displayMode = displayMode|default('standard') %}
+    {% set boxLayout = boxLayout|default('standard') %}
+    {% set topSellerLabel = topSellerLabel|default('ekastu.productCard.topSeller'|trans|striptags) %}
+    {% set isMinimal = boxLayout == 'minimal' %}
+
+    {# same rules as the core listing box (component/product/card/action.html.twig) #}
+    {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+    {% set displayFrom = product.calculatedPrices.count > 1 %}
+    {% set isBuyable = isAvailable and not displayFrom and product.childCount <= 0 and config('core.listing.allowBuyInListing') %}
+
+    {% set real = product.calculatedPrice %}
+    {% if product.calculatedPrices.count > 0 %}
+        {% set real = product.calculatedPrices.last %}
+    {% endif %}
+    {% set hasListPrice = real.listPrice and real.listPrice.percentage > 0 and not displayFrom %}
+
+    <article class="ekastu-product-card is-display-{{ displayMode }} is-layout-{{ boxLayout }}{% if hasListPrice %} has-list-price{% endif %}">
+        {% block ekastu_product_card_media %}
+            <div class="ekastu-product-card__media">
+                {% block ekastu_product_card_badges %}
+                    {% if product.markAsTopseller or hasListPrice %}
+                        <div class="ekastu-product-card__badges">
+                            {% if product.markAsTopseller %}
+                                <span class="ekastu-product-card__badge is-topseller">
+                                    {% if hasListPrice %}% {% endif %}{{ topSellerLabel }}
+                                </span>
+                            {% elseif hasListPrice %}
+                                <span class="ekastu-product-card__badge is-discount">%</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                <a href="{{ detailUrl }}" class="ekastu-product-card__image-link" title="{{ name }}" tabindex="-1" aria-hidden="true">
+                    {% if product.cover.media %}
+                        {% sw_thumbnails 'ekastu-product-card-image' with {
+                            media: product.cover.media,
+                            sizes: {
+                                xs: '100vw',
+                                sm: '50vw',
+                                md: '33vw',
+                                lg: '25vw',
+                                xl: '300px'
+                            },
+                            attributes: {
+                                class: 'ekastu-product-card__img',
+                                alt: product.cover.media.translated.alt|default(name),
+                                loading: 'lazy'
+                            }
+                        } %}
+                    {% else %}
+                        <span class="ekastu-product-card__img-placeholder">
+                            {% sw_icon 'placeholder' style { size: 'fluid' } %}
+                        </span>
+                    {% endif %}
+                </a>
+
+                {% block ekastu_product_card_overlay %}
+                    {% if isBuyable %}
+                        <button type="submit" form="{{ formId }}" class="ekastu-product-card__overlay-btn btn-buy">
+                            {% sw_icon 'bag' style { size: 'xs' } %}
+                            <span>{{ 'listing.boxAddProduct'|trans|sw_sanitize }}</span>
+                        </button>
+                    {% else %}
+                        <a href="{{ detailUrl }}" class="ekastu-product-card__overlay-btn">
+                            <span>{{ 'listing.boxProductDetails'|trans|sw_sanitize }}</span>
+                        </a>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        {% block ekastu_product_card_body %}
+            <div class="ekastu-product-card__body">
+                {% block ekastu_product_card_rating %}
+                    {% if not isMinimal and config('core.listing.showReview') and product.ratingAverage > 0 %}
+                        <div class="ekastu-product-card__rating">
+                            {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                                points: product.ratingAverage,
+                                style: 'text-primary'
+                            } %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                <a href="{{ detailUrl }}" class="ekastu-product-card__name" title="{{ name }}">{{ name }}</a>
+
+                {% set description = product.translated.description|default('')|striptags|trim %}
+                {% if description and not isMinimal %}
+                    <p class="ekastu-product-card__desc">{{ description }}</p>
+                {% endif %}
+
+                {% block ekastu_product_card_price %}
+                    <div class="ekastu-product-card__price-row">
+                        <p class="ekastu-product-card__price">
+                            <span class="visually-hidden">
+                                {{ (hasListPrice ? 'listing.listPriceLabel' : 'listing.regularPriceLabel')|trans|sw_sanitize }}
+                            </span>
+                            {% if displayFrom %}
+                                <span class="ekastu-product-card__price-from">{{ 'listing.listingTextFrom'|trans|sw_sanitize }}</span>
+                            {% endif %}
+                            <span class="ekastu-product-card__price-current">{{ real.unitPrice|currency }}</span>
+                            {% if hasListPrice %}
+                                <span class="ekastu-product-card__price-list">
+                                    <span class="visually-hidden">{{ 'listing.regularPriceLabel'|trans|sw_sanitize }}</span>
+                                    <s>{{ real.listPrice.price|currency }}</s>
+                                </span>
+                                <span class="ekastu-product-card__price-saved">{{ 'detail.listPricePercentage'|trans({ '%price%': real.listPrice.percentage })|sw_sanitize }}</span>
+                            {% endif %}
+                        </p>
+
+                        {% if isBuyable %}
+                            <button
+                                type="submit"
+                                form="{{ formId }}"
+                                class="ekastu-product-card__cart-btn btn-buy"
+                                title="{{ 'listing.boxAddProduct'|trans|striptags }}"
+                                aria-label="{{ 'listing.boxAddProduct'|trans|striptags }}"
+                            >
+                                {% sw_icon 'bag' style { size: 'sm' } %}
+                            </button>
+                        {% endif %}
+                    </div>
+                {% endblock %}
+
+                {% block ekastu_product_card_actions %}
+                    {% set showCompare = config('FroshProductCompare.config.active') %}
+                    {% set showWishlist = config('core.cart.wishlistEnabled') %}
+                    {% if (showCompare or showWishlist) and not isMinimal %}
+                        <div class="ekastu-product-card__actions">
+                            {% if showCompare %}
+                                {# Same JS hook as FroshProductCompare's own button; short labels via .compare-button-text #}
+                                {% set addToCompareOptions = {
+                                    productId: id,
+                                    showIconOnly: false,
+                                    defaultText: 'ekastu.productCard.compare'|trans|sw_sanitize,
+                                    addedText: 'ekastu.productCard.compareAdded'|trans|sw_sanitize
+                                } %}
+                                <div class="compare-button ekastu-product-card__compare">
+                                    <button
+                                        type="button"
+                                        class="btn-compare"
+                                        title="{{ 'froshProductCompare.general.addToCompare'|trans|striptags }}"
+                                        data-add-to-compare-button="true"
+                                        data-add-to-compare-button-options="{{ addToCompareOptions|json_encode }}"
+                                    >
+                                        {% sw_icon 'arrow-switch' style { size: 'xs' } %}
+                                        <span class="compare-button-text">{{ 'ekastu.productCard.compare'|trans|sw_sanitize }}</span>
+                                    </button>
+                                </div>
+                            {% endif %}
+
+                            {% if showWishlist %}
+                                {% set addToWishlistOptions = {
+                                    productId: id,
+                                    router: {
+                                        add: {
+                                            afterLoginPath: path('frontend.wishlist.add.after.login', { productId: id }),
+                                            path: path('frontend.wishlist.product.add', { productId: id }),
+                                        },
+                                        remove: {
+                                            path: path('frontend.wishlist.product.remove', { productId: id }),
+                                        }
+                                    },
+                                    texts: {
+                                        add: 'listing.addToWishlist'|trans|sw_sanitize,
+                                        remove: 'listing.removeFromWishlist'|trans|sw_sanitize
+                                    },
+                                } %}
+                                <div class="product-wishlist ekastu-product-card__wishlist">
+                                    <button
+                                        type="button"
+                                        class="product-wishlist-{{ id }} product-wishlist-action product-wishlist-not-added product-wishlist-loading"
+                                        title="{{ 'listing.addToWishlist'|trans|striptags }}"
+                                        data-add-to-wishlist="true"
+                                        data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}"
+                                    >
+                                        {% sw_icon 'heart-fill' style { class: 'wishlist icon-wishlist-added', size: 'xs' } %}
+                                        {% sw_icon 'heart' style { class: 'wishlist icon-wishlist-not-added', size: 'xs' } %}
+                                        <span class="ekastu-product-card__wishlist-text">{{ 'ekastu.productCard.wishlist'|trans|sw_sanitize }}</span>
+                                    </button>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        {% block ekastu_product_card_buy_form %}
+            {% if isBuyable %}
+                <form
+                    id="{{ formId }}"
+                    action="{{ path('frontend.checkout.line-item.add') }}"
+                    method="post"
+                    class="buy-widget ekastu-product-card__form"
+                    data-add-to-cart="true"
+                >
+                    {# fallback redirect back to detail page is deactivated via js #}
+                    <input type="hidden" name="redirectTo" value="frontend.detail.page">
+                    <input type="hidden" name="redirectParameters" data-redirect-parameters="true" value="{{ { productId: id }|json_encode }}">
+                    <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+                    <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+                    <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+                    <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+                    <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+                    <input type="hidden" name="lineItems[{{ id }}][quantity]" value="{{ product.minPurchase }}">
+                    <input type="hidden" name="product-name" value="{{ name }}">
+                </form>
+            {% endif %}
+        {% endblock %}
+    </article>
+{% endblock %}

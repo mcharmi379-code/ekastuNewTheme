@@ -39,6 +39,33 @@
             "removeFromWishlist": "Dans les favoris",
             "playVideo": "Lire la vidéo",
             "buyNow": "Acheter maintenant"
+        },
+        "header": {
+            "freeDelivery": "Livraison offerte dès 75 € en Allemagne",
+            "since1933": "Au service de la sécurité depuis 1933",
+            "searchPlaceholder": "Que recherchez-vous ?",
+            "wishlist": "Liste de souhaits",
+            "cart": "Panier",
+            "menu": "Menu",
+            "explore": "Découvrir EKASTU",
+            "close": "Fermer",
+            "showAll": "Tout afficher : %category%",
+            "languageLabel": "Langue"
+        },
+        "footer": {
+            "tagline": "Protection des personnes. Responsabilité de demain.",
+            "revokeContract": "Révoquer un contrat",
+            "shopService": "Service boutique",
+            "contactLink": "Contact",
+            "terms": "Conditions générales incluant le droit de rétractation",
+            "company": "Entreprise & juridique",
+            "privacy": "Politique de confidentialité",
+            "imprint": "Mentions légales",
+            "contactHeading": "Contact & certifications",
+            "hours": "Lun–Jeu 08:00–17:00 Ven 08:00–14:00",
+            "certifiedSince": "Qualité certifiée depuis 1933",
+            "copyright": "© %year% %company%",
+            "paymentMethods": "Modes de paiement"
         }
     }
 }

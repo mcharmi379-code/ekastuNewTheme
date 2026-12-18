@@ -1,0 +1,52 @@
+{% block sw_cms_el_ekastu_products %}
+<div class="sw-cms-el-ekastu-products">
+    <div
+        v-if="headingText"
+        class="sw-cms-el-ekastu-products__heading"
+    >
+        {{ headingText }}
+    </div>
+
+    <div
+        class="sw-cms-el-ekastu-products__grid"
+        :style="gridStyle"
+    >
+        <template v-if="products.length">
+            <div
+                v-for="product in products"
+                :key="product.id"
+                class="sw-cms-el-ekastu-products__card"
+            >
+                <div class="sw-cms-el-ekastu-products__image">
+                    <img
+                        v-if="productImage(product)"
+                        :src="productImage(product)"
+                        alt=""
+                    >
+                </div>
+                <div class="sw-cms-el-ekastu-products__name">{{ productName(product) }}</div>
+                <div class="sw-cms-el-ekastu-products__price">{{ productPrice(product) }}</div>
+            </div>
+        </template>
+        <template v-else>
+            <div
+                v-for="n in placeholderCount"
+                :key="n"
+                class="sw-cms-el-ekastu-products__card is-placeholder"
+            >
+                <div class="sw-cms-el-ekastu-products__image"></div>
+                <div class="sw-cms-el-ekastu-products__name">
+                    {{ categoryId ? 'No products in this category' : 'Select a category' }}
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <div
+        v-if="element.config.showLink.value && element.config.linkLabel.value"
+        class="sw-cms-el-ekastu-products__link"
+    >
+        {{ element.config.linkLabel.value }} →
+    </div>
+</div>
+{% endblock %}

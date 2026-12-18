@@ -1,0 +1,49 @@
+{% block element_ekastu_products %}
+    {% set config = element.fieldConfig.elements %}
+    {% set colsDesktop = config.cardsPerRowDesktop.value|default(4) %}
+    {% set colsTablet = config.cardsPerRowTablet.value|default(3) %}
+    {% set colsMobile = config.cardsPerRowMobile.value|default(1) %}
+    {% set showLink = config.showLink.value ?? true %}
+    {% set linkLabel = config.linkLabel.value|default('') %}
+    {% set category = element.data.category ?? null %}
+    {% set products = element.data.products ?? [] %}
+    {# heading = the selected category's translated name #}
+    {% set heading = category ? category.translated.name|default(category.name) : '' %}
+
+    {% if products is not empty %}
+        <section
+            class="ekastu-products"
+            style="--ekastu-products-cols-desktop: {{ colsDesktop }}; --ekastu-products-cols-tablet: {{ colsTablet }}; --ekastu-products-cols-mobile: {{ colsMobile }};"
+        >
+            <div class="ekastu-products__container">
+                {% if heading %}
+                    <h2 class="ekastu-products__heading">{{ heading }}</h2>
+                {% endif %}
+
+                <ul class="ekastu-products__grid">
+                    {% for product in products %}
+                        <li class="ekastu-products__item">
+                            {% sw_include '@Storefront/storefront/component/ekastu/product-card.html.twig' with {
+                                product: product,
+                                cardId: element.id ~ '-' ~ product.id
+                            } %}
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                {% if showLink and linkLabel and category %}
+                    <div class="ekastu-products__footer">
+                        <a
+                            href="{{ category_url(category) }}"
+                            class="ekastu-products__link"
+                            {% if category_linknewtab(category) %}target="_blank" rel="noopener noreferrer"{% endif %}
+                        >
+                            <span>{{ linkLabel }}</span>
+                            <span class="ekastu-products__link-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

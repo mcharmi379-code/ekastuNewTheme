@@ -1,0 +1,46 @@
+.sw-cms-el-preview-ekastu-products {
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+
+    &__title {
+        font-size: 10px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+    }
+
+    &__card {
+        padding: 3px;
+        border: 1px solid #e5e7eb;
+        border-radius: 3px;
+    }
+
+    &__img {
+        aspect-ratio: 1 / 1;
+        border-radius: 2px;
+        background: #d1d5db;
+    }
+
+    &__line {
+        height: 3px;
+        width: 80%;
+        margin-top: 4px;
+        background: #9ca3af;
+        border-radius: 2px;
+    }
+
+    &__price {
+        height: 3px;
+        width: 35%;
+        margin-top: 3px;
+        background: #e53935;
+        border-radius: 2px;
+    }
+}

@@ -9,7 +9,8 @@
     "style": [
         "app/storefront/src/scss/overrides.scss",
         "@Storefront",
-        "app/storefront/src/scss/base.scss"
+        "app/storefront/src/scss/base.scss",
+        "app/storefront/src/scss/cart.scss"
     ],
     "script": [
         "@Storefront",
@@ -49,6 +50,12 @@
                 "label": {
                     "en-GB": "PLP (Category page)",
                     "de-DE": "PLP (Kategorieseite)"
+                }
+            },
+            "footer": {
+                "label": {
+                    "en-GB": "Footer",
+                    "de-DE": "Footer"
                 }
             }
         },
@@ -141,6 +148,12 @@
                 "label": {
                     "en-GB": "Contact buttons",
                     "de-DE": "Kontaktbuttons"
+                }
+            },
+            "ekastuFooterContact": {
+                "label": {
+                    "en-GB": "Company & contact details",
+                    "de-DE": "Firma & Kontaktdaten"
                 }
             }
         },
@@ -259,7 +272,18 @@
                 "value": "#e5e7eb"
             },
             "sw-background-color": {
-                "value": "#f7f8f5"
+                "value": "#fff"
+            },
+            "ekastu-panel-color": {
+                "label": {
+                    "en-GB": "Surface colour (boxes / panels)",
+                    "de-DE": "Flächenfarbe (Boxen / Panels)"
+                },
+                "type": "color",
+                "value": "#f7f8f5",
+                "editable": true,
+                "block": "themeColors",
+                "order": 401
             },
             "ekastu-surface-color": {
                 "label": {
@@ -411,6 +435,32 @@
                 "block": "ekastuCards",
                 "section": "ekastuCardStyle",
                 "order": 100
+            },
+            "ekastu-product-card-max-width": {
+                "label": {
+                    "en-GB": "Product card max width",
+                    "de-DE": "Produktkarte max. Breite"
+                },
+                "type": "text",
+                "value": "300px",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 101
+            },
+            "ekastu-rating-color": {
+                "label": {
+                    "en-GB": "Rating stars colour",
+                    "de-DE": "Bewertungssterne – Farbe"
+                },
+                "type": "color",
+                "value": "#f5a623",
+                "editable": true,
+                "tab": "layout",
+                "block": "ekastuCards",
+                "section": "ekastuCardStyle",
+                "order": 102
             },
             "ekastu-grid-gap-mobile": {
                 "label": {
@@ -1115,6 +1165,57 @@
                 "block": "ekastuPlpTypography",
                 "section": "ekastuTypoPlpBadge",
                 "order": 553
+            },
+            "ekastu-footer-company": {
+                "label": {
+                    "en-GB": "Company name",
+                    "de-DE": "Firmenname"
+                },
+                "type": "text",
+                "value": "EKASTU Safety GmbH",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 10,
+                "helpText": {
+                    "en-GB": "Used in the copyright line and as the logo's alt text.",
+                    "de-DE": "Wird in der Copyright-Zeile und als Alt-Text des Logos verwendet."
+                }
+            },
+            "ekastu-footer-phone": {
+                "label": {
+                    "en-GB": "Phone number",
+                    "de-DE": "Telefonnummer"
+                },
+                "type": "text",
+                "value": "+49 (0) 7159 8007-0",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 20,
+                "helpText": {
+                    "en-GB": "Leave empty to hide.",
+                    "de-DE": "Leer lassen zum Ausblenden."
+                }
+            },
+            "ekastu-footer-email": {
+                "label": {
+                    "en-GB": "Email address",
+                    "de-DE": "E-Mail-Adresse"
+                },
+                "type": "text",
+                "value": "info@ekastu.de",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 30,
+                "helpText": {
+                    "en-GB": "Leave empty to hide.",
+                    "de-DE": "Leer lassen zum Ausblenden."
+                }
             }
         }
     }

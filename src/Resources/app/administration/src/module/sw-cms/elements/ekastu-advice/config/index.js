@@ -40,6 +40,12 @@ export default {
     methods: {
         createdComponent() {
             this.initElementConfig('ekastu-advice');
+
+            ['sectionBackgroundColor', 'bannerBackgroundColor'].forEach((key) => {
+                if (!this.element.config[key]) {
+                    this.element.config[key] = { source: 'static', value: '' };
+                }
+            });
         },
 
         setIcon(media) {

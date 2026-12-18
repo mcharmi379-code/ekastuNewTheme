@@ -1,58 +1,66 @@
 {% sw_extends '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
 
+{#
+    Categories come from the Shopware category tree (Sales Channel → main navigation).
+    Level 1 = nav bar links, level 2 = mega menu group titles, level 3 = group items.
+    The depth comes from the sales channel's "Navigation levels" setting (needs 3).
+#}
 {% block layout_navbar %}
+    {% set ekastuTree = header.navigation.tree|default([]) %}
+
     <nav class="ekastu-cat-nav"
          data-ekastu-cat-nav="true"
          aria-label="{{ 'header.navigationAriaLabel'|trans|striptags }}">
         <div class="ekastu-cat-nav__container">
             <div class="ekastu-cat-nav__inner">
-                {% for cat in ekastuCategories %}
-                    {% set catLabel = attribute(ekastuLabels, cat.key) %}
-                    <a href="{{ cat.href }}"
-                       class="ekastu-cat-nav__link"
-                       data-ekastu-cat-link="{{ cat.id }}"
-                       {% if cat.hasMega %}data-ekastu-mega-target="{{ cat.id }}" aria-expanded="false"{% endif %}>
-                        <span data-ekastu-i18n="{{ cat.key }}">{{ catLabel }}</span>
-                        {% if cat.hasMega %}
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m6 9 6 6 6-6"/>
-                            </svg>
-                        {% endif %}
-                    </a>
+                {% for treeItem in ekastuTree %}
+                    {% set category = treeItem.category %}
+                    {% set hasMega = treeItem.children|length > 0 %}
+                    {% if not (category.type == 'folder' and not hasMega) %}
+                        <a href="{{ category.seoUrl ?: '#' }}"
+                           class="ekastu-cat-nav__link"
+                           data-ekastu-cat-link="{{ category.id }}"
+                           {% if category.type != 'folder' and category.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
+                           {% if hasMega %}data-ekastu-mega-target="{{ category.id }}" aria-expanded="false"{% endif %}>
+                            <span>{{ category.translated.name }}</span>
+                            {% if hasMega %}
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                            {% endif %}
+                        </a>
+                    {% endif %}
                 {% endfor %}
-
-                <a href="#sale"
-                   class="ekastu-cat-nav__link ekastu-cat-nav__link--sale"
-                   data-ekastu-cat-link="sale">
-                    <strong data-ekastu-i18n="sale">{{ ekastuLabels.sale }}</strong>
-                </a>
             </div>
         </div>
 
         <div class="ekastu-mega-menu" data-ekastu-mega-wrap="true" hidden>
             <div class="ekastu-mega-menu__container">
                 <div class="ekastu-mega-menu__panel">
-                    {% for cat in ekastuCategories %}
-                        {% if cat.hasMega %}
-                            {% set catLabel = attribute(ekastuLabels, cat.key) %}
-                            {% set groups = attribute(ekastuMegaMenus, cat.id)|default([]) %}
+                    {% for treeItem in ekastuTree %}
+                        {% set category = treeItem.category %}
+                        {% if treeItem.children|length > 0 %}
+                            {% set catLabel = category.translated.name %}
                             <div class="ekastu-mega-menu__section"
-                                 data-ekastu-mega-panel="{{ cat.id }}"
+                                 data-ekastu-mega-panel="{{ category.id }}"
                                  role="region"
                                  aria-label="{{ catLabel }}"
                                  hidden>
                                 <div class="ekastu-mega-menu__header">
-                                    <a href="{{ cat.href }}" class="ekastu-mega-menu__show-all">
-                                        <span data-ekastu-show-all-text="true">{{ ekastuLabels.showAllPrefix }}{{ catLabel }}{{ ekastuLabels.showAllSuffix }}</span>
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="m9 18 6-6-6-6"/>
-                                        </svg>
-                                    </a>
+                                    {% if category.type != 'folder' %}
+                                        <a href="{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}" class="ekastu-mega-menu__show-all">
+                                            <span>{{ 'ekastu.header.showAll'|trans({'%category%': catLabel})|sw_sanitize }}</span>
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="m9 18 6-6-6-6"/>
+                                            </svg>
+                                        </a>
+                                    {% else %}
+                                        <span></span>
+                                    {% endif %}
                                     <button type="button"
                                             class="ekastu-mega-menu__close"
                                             data-ekastu-mega-close="true"
-                                            aria-label="{{ ekastuLabels.close }}"
-                                            data-ekastu-i18n-attr="aria-label:close">
+                                            aria-label="{{ 'ekastu.header.close'|trans|striptags }}">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M18 6 6 18"/>
                                             <path d="m6 6 12 12"/>
@@ -61,17 +69,23 @@
                                 </div>
 
                                 <div class="ekastu-mega-menu__grid">
-                                    {% for group in groups %}
+                                    {% for group in treeItem.children %}
+                                        {% set groupCat = group.category %}
                                         <div class="ekastu-mega-menu__group" data-ekastu-mega-group="true">
-                                            <a href="{{ cat.href }}" class="ekastu-mega-menu__group-title" data-ekastu-mega-title="true">
-                                                {{ attribute(group.title, ekastuLang)|default(group.title.DE) }}
+                                            <a href="{{ groupCat.seoUrl ?: '#' }}"
+                                               class="ekastu-mega-menu__group-title"
+                                               {% if groupCat.type != 'folder' and groupCat.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}>
+                                                {{ groupCat.translated.name }}
                                             </a>
-                                            {% if group.items is not empty %}
+                                            {% if group.children|length > 0 %}
                                                 <ul class="ekastu-mega-menu__items">
-                                                    {% for item in group.items %}
+                                                    {% for item in group.children %}
+                                                        {% set itemCat = item.category %}
                                                         <li>
-                                                            <a href="{{ cat.href }}" class="ekastu-mega-menu__sub-link" data-ekastu-mega-sub="true">
-                                                                {{ attribute(item, ekastuLang)|default(item.DE) }}
+                                                            <a href="{{ itemCat.seoUrl ?: '#' }}"
+                                                               class="ekastu-mega-menu__sub-link"
+                                                               {% if itemCat.type != 'folder' and itemCat.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}>
+                                                                {{ itemCat.translated.name }}
                                                             </a>
                                                         </li>
                                                     {% endfor %}

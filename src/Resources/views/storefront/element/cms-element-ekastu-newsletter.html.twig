@@ -5,7 +5,7 @@
     {% set emailPlaceholder = config.emailPlaceholder.value|default('newsletter.placeholderMail'|trans|striptags) %}
     {% set buttonLabel = config.buttonLabel.value|default('newsletter.formSubmit'|trans|striptags) %}
     {% set requireDataProtection = config('core.loginRegistration.requireDataProtectionCheckbox') == 1 %}
-    {% set showPrivacyNotice = config.showPrivacyNotice.value is not defined or config.showPrivacyNotice.value or requireDataProtection %}
+    {% set showPrivacyNotice = config.showPrivacyNotice is not defined or config.showPrivacyNotice.value or requireDataProtection %}
     {% set formId = 'ekastu-newsletter-' ~ element.id %}
 
     <section class="ekastu-newsletter">
@@ -51,7 +51,7 @@
                                     required
                                 >
 
-                                <button type="submit" class="btn btn-primary ekastu-newsletter__btn">
+                                <button type="submit" class="btn btn-secondary ekastu-newsletter__btn">
                                     {{ buttonLabel }}
                                 </button>
                             </div>

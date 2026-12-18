@@ -1,6 +1,12 @@
 {% block sw_cms_el_ekastu_advice %}
-<div class="sw-cms-el-ekastu-advice">
-    <div class="sw-cms-el-ekastu-advice__banner">
+<div
+    class="sw-cms-el-ekastu-advice"
+    :style="sectionStyle"
+>
+    <div
+        class="sw-cms-el-ekastu-advice__banner"
+        :style="bannerStyle"
+    >
         <div class="sw-cms-el-ekastu-advice__icon">
             <img
                 v-if="iconUrl"

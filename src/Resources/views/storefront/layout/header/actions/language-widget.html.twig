@@ -1,41 +1,31 @@
 {% sw_extends '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
 
+{# Shows only the languages assigned to the sales channel (Admin → Sales Channels → Languages). #}
 {% block layout_header_actions_language_widget %}
-    {% set langMap = {} %}
-    {% for language in header.languages %}
-        {% set code = language.translationCode.code|split('-')|first|upper %}
-        {% set langMap = langMap|merge({ (code): language }) %}
-    {% endfor %}
+    {% if header.languages|length > 1 %}
+        <div class="ekastu-lang-switcher" aria-label="{{ 'ekastu.header.languageLabel'|trans|striptags }}">
+            {% for language in header.languages %}
+                {% set code = language.translationCode.code|split('-')|first|upper %}
+                {% set isActive = language.id is same as(context.context.languageId) %}
 
-    <div class="ekastu-lang-switcher" aria-label="Language">
-        {% for code in ['DE', 'EN', 'FR', 'IT'] %}
-            {% set matchedLang = attribute(langMap, code)|default(null) %}
-            {% set isActive = matchedLang ? (matchedLang.id is same as(context.context.languageId)) : (ekastuLang == code) %}
-
-            {% if matchedLang %}
                 <form method="post"
                       action="{{ path('frontend.checkout.switch-language') }}"
                       class="ekastu-lang-switcher__form"
                       data-form-add-dynamic-redirect="true">
                     <button type="submit"
                             name="languageId"
-                            value="{{ matchedLang.id }}"
+                            value="{{ language.id }}"
                             class="ekastu-lang-switcher__btn{% if isActive %} is-active{% endif %}"
-                            aria-label="{{ code }}">
+                            title="{{ language.translated.name|default(language.name) }}"
+                            aria-label="{{ language.translated.name|default(language.name) }}"
+                            {% if isActive %}aria-current="true"{% endif %}>
                         {{ code }}
                     </button>
                     {% if app.request.attributes.get('_route_params')['_locale'] %}
-                        <input type="hidden" name="languageCode_{{ matchedLang.id }}" value="{{ matchedLang.translationCode.code }}">
+                        <input type="hidden" name="languageCode_{{ language.id }}" value="{{ language.translationCode.code }}">
                     {% endif %}
                 </form>
-            {% else %}
-                <button type="button"
-                        class="ekastu-lang-switcher__btn{% if isActive %} is-active{% endif %}"
-                        data-ekastu-lang-preview="{{ code }}"
-                        aria-label="{{ code }}">
-                    {{ code }}
-                </button>
-            {% endif %}
-        {% endfor %}
-    </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}

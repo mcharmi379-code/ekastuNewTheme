@@ -57,7 +57,14 @@
                         "ekastu-transition-duration": {
                             "label": "Dauer der Hover-Animation"
                         },
-                        "label": "Karten"
+                        "label": "Karten",
+                        "ekastu-product-card-max-width": {
+                            "label": "Produktkarte max. Breite",
+                            "helpText": "Karten werden nie breiter als dieser Wert (Desktop und Tablet), auch bei weniger Karten pro Reihe. Smartphones (≤ 480px) nutzen die volle Breite."
+                        },
+                        "ekastu-rating-color": {
+                            "label": "Bewertungssterne – Farbe"
+                        }
                     },
                     "ekastuGridGap": {
                         "ekastu-grid-gap-mobile": {
@@ -281,6 +288,16 @@
                         "label": "Kategorie H1 – Schriftgröße"
                     },
                     "label": "Typografie"
+                }
+            },
+            "default": {
+                "themeColors": {
+                    "default": {
+                        "ekastu-surface-color": {
+                            "label": "Flächenfarbe (Boxen / Panels)",
+                            "helpText": "Heller Hintergrund für Boxen wie die Warenkorb-Zusammenfassung."
+                        }
+                    }
                 }
             }
         }

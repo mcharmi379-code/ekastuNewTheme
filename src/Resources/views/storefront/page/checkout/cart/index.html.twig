@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
+
+{# Breadcrumb + one-line heading "Warenkorb (2 Artikel)" #}
+{% block page_checkout_cart_header %}
+    <nav class="ekastu-cart-breadcrumb" aria-label="{{ 'ekastu.cart.breadcrumbLabel'|trans|striptags }}">
+        <ol class="ekastu-cart-breadcrumb__list">
+            <li class="ekastu-cart-breadcrumb__item">
+                <a href="{{ path('frontend.home.page') }}" class="ekastu-cart-breadcrumb__link">{{ 'general.homeLink'|trans|sw_sanitize }}</a>
+            </li>
+            <li class="ekastu-cart-breadcrumb__item is-active" aria-current="page">
+                {{ 'checkout.cartHeader'|trans|sw_sanitize }}
+            </li>
+        </ol>
+    </nav>
+
+    <h1 class="cart-main-header ekastu-cart-header">
+        {{ 'checkout.cartHeader'|trans|sw_sanitize }}
+        <span class="cart-main-header-item-counter ekastu-cart-header__count">({{- 'checkout.itemCounter'|trans({'%count%': page.cart.lineItems|length})|sw_sanitize -}})</span>
+    </h1>
+{% endblock %}

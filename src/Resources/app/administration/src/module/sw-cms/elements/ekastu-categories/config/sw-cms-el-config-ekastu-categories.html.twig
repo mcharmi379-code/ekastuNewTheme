@@ -52,24 +52,24 @@
         columns="1fr 1fr 1fr"
         gap="0 16px"
     >
-        <sw-number-field
-            v-model:value="element.config.cardsPerRowDesktop.value"
+        <mt-number-field
+            v-model="element.config.cardsPerRowDesktop.value"
             label="Cards per row – desktop"
             number-type="int"
             :step="1"
             :min="1"
             :max="8"
         />
-        <sw-number-field
-            v-model:value="element.config.cardsPerRowTablet.value"
+        <mt-number-field
+            v-model="element.config.cardsPerRowTablet.value"
             label="Cards per row – tablet"
             number-type="int"
             :step="1"
             :min="1"
             :max="6"
         />
-        <sw-number-field
-            v-model:value="element.config.cardsPerRowMobile.value"
+        <mt-number-field
+            v-model="element.config.cardsPerRowMobile.value"
             label="Cards per row – mobile"
             number-type="int"
             :step="1"

@@ -4,7 +4,7 @@
     "name": "defaults"
   },
   "main.js": {
-    "file": "assets/ekastu-safety-theme-BycdYAWG.js",
+    "file": "assets/ekastu-safety-theme-4InY8jEJ.js",
     "name": "ekastu-safety-theme",
     "src": "main.js",
     "isEntry": true,
@@ -42,7 +42,17 @@
       "module/sw-cms/elements/ekastu-newsletter/config/index.js",
       "module/sw-cms/elements/ekastu-newsletter/preview/index.js",
       "module/sw-cms/blocks/ekastu-newsletter-block/component/index.js",
-      "module/sw-cms/blocks/ekastu-newsletter-block/preview/index.js"
+      "module/sw-cms/blocks/ekastu-newsletter-block/preview/index.js",
+      "module/sw-cms/elements/ekastu-products/component/index.js",
+      "module/sw-cms/elements/ekastu-products/config/index.js",
+      "module/sw-cms/elements/ekastu-products/preview/index.js",
+      "module/sw-cms/blocks/ekastu-products-block/component/index.js",
+      "module/sw-cms/blocks/ekastu-products-block/preview/index.js",
+      "module/sw-cms/elements/ekastu-topseller/component/index.js",
+      "module/sw-cms/elements/ekastu-topseller/config/index.js",
+      "module/sw-cms/elements/ekastu-topseller/preview/index.js",
+      "module/sw-cms/blocks/ekastu-topseller-block/component/index.js",
+      "module/sw-cms/blocks/ekastu-topseller-block/preview/index.js"
     ]
   },
   "module/sw-cms/blocks/ekastu-advice-block/component/index.js": {
@@ -132,6 +142,18 @@
     "src": "module/sw-cms/blocks/ekastu-product-highlights-block/preview/index.js",
     "isDynamicEntry": true
   },
+  "module/sw-cms/blocks/ekastu-products-block/component/index.js": {
+    "file": "assets/index-DFVg1Wc7.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/ekastu-products-block/component/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/blocks/ekastu-products-block/preview/index.js": {
+    "file": "assets/index-BZjjkdlR.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/ekastu-products-block/preview/index.js",
+    "isDynamicEntry": true
+  },
   "module/sw-cms/blocks/ekastu-statement-block/component/index.js": {
     "file": "assets/index-ozEKrS53.js",
     "name": "index",
@@ -144,28 +166,40 @@
     "src": "module/sw-cms/blocks/ekastu-statement-block/preview/index.js",
     "isDynamicEntry": true
   },
+  "module/sw-cms/blocks/ekastu-topseller-block/component/index.js": {
+    "file": "assets/index-B5kyxc5S.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/ekastu-topseller-block/component/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/blocks/ekastu-topseller-block/preview/index.js": {
+    "file": "assets/index-8lPiwg_W.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/ekastu-topseller-block/preview/index.js",
+    "isDynamicEntry": true
+  },
   "module/sw-cms/elements/ekastu-advice/component/index.js": {
-    "file": "assets/index-BjnhQU7u.js",
+    "file": "assets/index-C1PCzlvx.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-advice/component/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-BJhQc1AF.css"
+      "assets/index-DQaAv6b4.css"
     ]
   },
   "module/sw-cms/elements/ekastu-advice/config/index.js": {
-    "file": "assets/index-D1xnFus8.js",
+    "file": "assets/index-CRdcKyJ1.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-advice/config/index.js",
     "isDynamicEntry": true
   },
   "module/sw-cms/elements/ekastu-advice/preview/index.js": {
-    "file": "assets/index-Cjf521dX.js",
+    "file": "assets/index-CLhA-nsJ.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-advice/preview/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-cT7h_vaY.css"
+      "assets/index-DyvxOkDv.css"
     ]
   },
   "module/sw-cms/elements/ekastu-categories/component/index.js": {
@@ -178,7 +212,7 @@
     ]
   },
   "module/sw-cms/elements/ekastu-categories/config/index.js": {
-    "file": "assets/index-9hhH3Hp1.js",
+    "file": "assets/index-CZY5mmY9.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-categories/config/index.js",
     "isDynamicEntry": true
@@ -205,7 +239,7 @@
     ]
   },
   "module/sw-cms/elements/ekastu-features/config/index.js": {
-    "file": "assets/index-_bqUFPou.js",
+    "file": "assets/index-CXRyJB3O.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-features/config/index.js",
     "isDynamicEntry": true,
@@ -226,12 +260,12 @@
     ]
   },
   "module/sw-cms/elements/ekastu-hero/component/index.js": {
-    "file": "assets/index-Cx7QE4Jl.js",
+    "file": "assets/index-AXksMa1l.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-hero/component/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-Dp7RGiw8.css"
+      "assets/index-BeZwJU8d.css"
     ]
   },
   "module/sw-cms/elements/ekastu-hero/config/index.js": {
@@ -250,12 +284,12 @@
     ]
   },
   "module/sw-cms/elements/ekastu-newsletter/component/index.js": {
-    "file": "assets/index-Dbpk69qC.js",
+    "file": "assets/index-Bm-p-LYW.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-newsletter/component/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-B7_ZYeJV.css"
+      "assets/index-CQ4yMKxo.css"
     ]
   },
   "module/sw-cms/elements/ekastu-newsletter/config/index.js": {
@@ -265,25 +299,49 @@
     "isDynamicEntry": true
   },
   "module/sw-cms/elements/ekastu-newsletter/preview/index.js": {
-    "file": "assets/index-DLZkUDso.js",
+    "file": "assets/index-DxBlsQAJ.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-newsletter/preview/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-P5UGYEb9.css"
+      "assets/index-CQ21bJHH.css"
+    ]
+  },
+  "module/sw-cms/elements/ekastu-products/component/index.js": {
+    "file": "assets/index-BTpHoUiX.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-products/component/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-CDdfqNWJ.css"
+    ]
+  },
+  "module/sw-cms/elements/ekastu-products/config/index.js": {
+    "file": "assets/index-C6p1uLjD.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-products/config/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/elements/ekastu-products/preview/index.js": {
+    "file": "assets/index-D6Xktazp.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-products/preview/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-D9mW9UVf.css"
     ]
   },
   "module/sw-cms/elements/ekastu-statement/component/index.js": {
-    "file": "assets/index-DbE8-ghh.js",
+    "file": "assets/index-DHUQjdvc.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-statement/component/index.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/index-uHWRTfFr.css"
+      "assets/index-CcdoDxKU.css"
     ]
   },
   "module/sw-cms/elements/ekastu-statement/config/index.js": {
-    "file": "assets/index-Br5dsFpf.js",
+    "file": "assets/index-BKCRFKoJ.js",
     "name": "index",
     "src": "module/sw-cms/elements/ekastu-statement/config/index.js",
     "isDynamicEntry": true
@@ -295,6 +353,30 @@
     "isDynamicEntry": true,
     "css": [
       "assets/index-BHoCe7yx.css"
+    ]
+  },
+  "module/sw-cms/elements/ekastu-topseller/component/index.js": {
+    "file": "assets/index-C9mm6kDv.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-topseller/component/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-BxljHTZt.css"
+    ]
+  },
+  "module/sw-cms/elements/ekastu-topseller/config/index.js": {
+    "file": "assets/index-dSmkVCa_.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-topseller/config/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/elements/ekastu-topseller/preview/index.js": {
+    "file": "assets/index-Ca66rIgE.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/ekastu-topseller/preview/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-15i8wzse.css"
     ]
   }
 }

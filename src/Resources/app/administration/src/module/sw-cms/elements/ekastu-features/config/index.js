@@ -54,6 +54,13 @@ export default {
             }
 
             this.normalizeCards();
+            this.normalizeCardsPerRow();
+        },
+
+        // Older saves may contain decimals (e.g. 1.03): force a whole number 1–6
+        normalizeCardsPerRow() {
+            const value = Math.round(Number(this.element.config.cardsPerRow?.value)) || 5;
+            this.element.config.cardsPerRow.value = Math.min(6, Math.max(1, value));
         },
 
         /**
