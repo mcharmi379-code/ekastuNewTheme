@@ -51,6 +51,12 @@
                     "en-GB": "PLP (Category page)",
                     "de-DE": "PLP (Kategorieseite)"
                 }
+            },
+            "footer": {
+                "label": {
+                    "en-GB": "Footer",
+                    "de-DE": "Footer"
+                }
             }
         },
         "blocks": {
@@ -142,6 +148,12 @@
                 "label": {
                     "en-GB": "Contact buttons",
                     "de-DE": "Kontaktbuttons"
+                }
+            },
+            "ekastuFooterContact": {
+                "label": {
+                    "en-GB": "Company & contact details",
+                    "de-DE": "Firma & Kontaktdaten"
                 }
             }
         },
@@ -1153,6 +1165,57 @@
                 "block": "ekastuPlpTypography",
                 "section": "ekastuTypoPlpBadge",
                 "order": 553
+            },
+            "ekastu-footer-company": {
+                "label": {
+                    "en-GB": "Company name",
+                    "de-DE": "Firmenname"
+                },
+                "type": "text",
+                "value": "EKASTU Safety GmbH",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 10,
+                "helpText": {
+                    "en-GB": "Used in the copyright line and as the logo's alt text.",
+                    "de-DE": "Wird in der Copyright-Zeile und als Alt-Text des Logos verwendet."
+                }
+            },
+            "ekastu-footer-phone": {
+                "label": {
+                    "en-GB": "Phone number",
+                    "de-DE": "Telefonnummer"
+                },
+                "type": "text",
+                "value": "+49 (0) 7159 8007-0",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 20,
+                "helpText": {
+                    "en-GB": "Leave empty to hide.",
+                    "de-DE": "Leer lassen zum Ausblenden."
+                }
+            },
+            "ekastu-footer-email": {
+                "label": {
+                    "en-GB": "Email address",
+                    "de-DE": "E-Mail-Adresse"
+                },
+                "type": "text",
+                "value": "info@ekastu.de",
+                "editable": true,
+                "scss": false,
+                "tab": "footer",
+                "block": "ekastuFooterContact",
+                "order": 30,
+                "helpText": {
+                    "en-GB": "Leave empty to hide.",
+                    "de-DE": "Leer lassen zum Ausblenden."
+                }
             }
         }
     }

@@ -51,6 +51,21 @@
             "close": "Close",
             "showAll": "Show all %category%",
             "languageLabel": "Language"
+        },
+        "footer": {
+            "tagline": "Protection for people. Responsibility for tomorrow.",
+            "revokeContract": "Revoke a contract",
+            "shopService": "Shop service",
+            "contactLink": "Contact",
+            "terms": "Terms and conditions including cancellation policy",
+            "company": "Company & legal",
+            "privacy": "Privacy policy",
+            "imprint": "Imprint",
+            "contactHeading": "Contact & certifications",
+            "hours": "Mon–Thu 08:00–17:00 Fri 08:00–14:00",
+            "certifiedSince": "Certified quality since 1933",
+            "copyright": "© %year% %company%",
+            "paymentMethods": "Payment methods"
         }
     }
 }

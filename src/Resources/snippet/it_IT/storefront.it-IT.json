@@ -51,6 +51,21 @@
             "close": "Chiudi",
             "showAll": "Mostra tutto: %category%",
             "languageLabel": "Lingua"
+        },
+        "footer": {
+            "tagline": "Protezione per le persone. Responsabilità per il domani.",
+            "revokeContract": "Revocare un contratto",
+            "shopService": "Servizio negozio",
+            "contactLink": "Contatto",
+            "terms": "Termini e condizioni inclusa la politica di recesso",
+            "company": "Azienda & legale",
+            "privacy": "Informativa sulla privacy",
+            "imprint": "Impressum",
+            "contactHeading": "Contatto & certificazioni",
+            "hours": "Lun–Gio 08:00–17:00 Ven 08:00–14:00",
+            "certifiedSince": "Qualità certificata dal 1933",
+            "copyright": "© %year% %company%",
+            "paymentMethods": "Metodi di pagamento"
         }
     }
 }

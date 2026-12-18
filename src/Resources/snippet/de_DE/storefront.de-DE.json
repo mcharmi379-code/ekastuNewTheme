@@ -51,6 +51,21 @@
             "close": "Schließen",
             "showAll": "Alle %category% anzeigen",
             "languageLabel": "Sprache"
+        },
+        "footer": {
+            "tagline": "Schutz für Menschen. Verantwortung für morgen.",
+            "revokeContract": "Vertrag widerrufen",
+            "shopService": "Shop-Service",
+            "contactLink": "Kontakt",
+            "terms": "AGB inkl. Widerrufsbelehrung",
+            "company": "Unternehmen & Recht",
+            "privacy": "Datenschutzerklärung",
+            "imprint": "Impressum",
+            "contactHeading": "Kontakt & Zertifikate",
+            "hours": "Mo–Do 08:00–17:00 Fr 08:00–14:00",
+            "certifiedSince": "Zertifizierte Qualität seit 1933",
+            "copyright": "© %year% %company%",
+            "paymentMethods": "Zahlungsarten"
         }
     }
 }

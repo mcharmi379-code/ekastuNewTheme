@@ -275,7 +275,11 @@
     }
 
     &__pay-icons { display: inline-flex; align-items: center; gap: 7px; }
+    &__pay-icons { flex-wrap: wrap; }
     &__pay-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 27px; padding: 4px; border-radius: 3px; background: #fff; }
+    &__pay-badge img { max-height: 19px; width: auto; }
+    &__pay-badge--text { padding: 4px 8px; color: #1a2920; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    &__bottom a { color: inherit; text-decoration: underline; }
 }
 
 @media (max-width: 1024px) {
