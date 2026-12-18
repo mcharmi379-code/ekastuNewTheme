@@ -1,0 +1,138 @@
+{% sw_extends '@Storefront/storefront/component/product/listing.html.twig' %}
+
+{% block element_product_listing_wrapper_content %}
+    <div class="cms-element-product-listing plp-content" data-plp-view-mode="true">
+        {% if searchResult.total > 0 %}
+            {% block element_product_listing_pagination_nav_actions %}
+                <div class="cms-element-product-listing-actions plp-topbar-modern">
+                    <div class="plp-topbar-left">
+                        <span class="plp-count-indicator">
+                            {% set pageNumber = searchResult.page|default(1) %}
+                            {% set pageLimit = searchResult.limit|default(searchResult.elements|length) %}
+                            {% set rangeFrom = (pageNumber - 1) * pageLimit + 1 %}
+                            {% set rangeTo = rangeFrom + searchResult.elements|length - 1 %}
+                            {% if rangeTo > searchResult.total %}
+                                {% set rangeTo = searchResult.total %}
+                            {% endif %}
+                            {{ 'ekastu.plp.countIndicator'|trans({
+                                '%from%': rangeFrom,
+                                '%to%': rangeTo,
+                                '%total%': searchResult.total
+                            })|sw_sanitize }}
+                        </span>
+                    </div>
+
+                    <div class="plp-topbar-right">
+                        <div class="plp-sort-wrap">
+                            <span class="sort-icon" aria-hidden="true">
+                                {% sw_icon 'arrow-up-down' style { size: 'xs' } %}
+                            </span>
+                            {% block element_product_listing_sorting %}
+                                {% sw_include '@Storefront/storefront/component/sorting.html.twig' with {
+                                    current: searchResult.sorting,
+                                    sortings: searchResult.availableSortings
+                                } %}
+                            {% endblock %}
+                        </div>
+
+                        {% block ekastu_plp_view_toggle %}
+                            <div class="plp-view-mode-toggle" role="group" aria-label="{{ 'ekastu.plp.gridView'|trans|striptags }}">
+                                <button
+                                    type="button"
+                                    class="view-toggle-btn is-active"
+                                    data-plp-view="grid"
+                                    aria-pressed="true"
+                                    title="{{ 'ekastu.plp.gridView'|trans|striptags }}"
+                                    aria-label="{{ 'ekastu.plp.gridView'|trans|striptags }}"
+                                >
+                                    {% sw_icon 'view-grid' style { size: 'sm' } %}
+                                </button>
+                                <button
+                                    type="button"
+                                    class="view-toggle-btn"
+                                    data-plp-view="list"
+                                    aria-pressed="false"
+                                    title="{{ 'ekastu.plp.listView'|trans|striptags }}"
+                                    aria-label="{{ 'ekastu.plp.listView'|trans|striptags }}"
+                                >
+                                    {% sw_icon 'list' style { size: 'sm' } %}
+                                </button>
+                            </div>
+                        {% endblock %}
+                    </div>
+                </div>
+            {% endblock %}
+        {% endif %}
+
+        {% block ekastu_plp_active_filters %}
+            <div class="active-filters-bar is-empty" data-plp-active-filters="true">
+                <span class="active-filters-title">{{ 'ekastu.plp.activeFiltersLabel'|trans|sw_sanitize }}</span>
+                <div class="filter-panel-active-container d-flex flex-wrap align-items-center gap-2 flex-grow-1"></div>
+            </div>
+        {% endblock %}
+
+        {% block element_product_listing_row %}
+            {% if searchResult.total > searchResult.limit %}
+                {% set ariaLiveText = 'listing.filterPanelAriaLivePaginated'|trans({
+                    '%count%': searchResult.elements|length,
+                    '%total%': searchResult.total
+                })|sw_sanitize %}
+            {% else %}
+                {% set ariaLiveText = 'listing.filterPanelAriaLive'|trans({'%count%': searchResult.total})|sw_sanitize %}
+            {% endif %}
+
+            <div class="row cms-listing-row js-listing-wrapper plp-grid-modern" data-aria-live-text="{{- ariaLiveText -}}"{% if searchResult.total > 0 %} role="list"{% endif %}>
+                {% if searchResult.total > 0 %}
+                    {% block element_product_listing_col %}
+                        {% for product in searchResult %}
+                            <div class="cms-listing-col {{ listingColumns }}" role="listitem">
+                                {% block element_product_listing_box %}
+                                    {% if feature('v6.8.0.0') or feature('BREADCRUMB_REWORK') %}
+                                        {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                            layout: boxLayout,
+                                            displayMode: displayMode,
+                                            isEkastuPlp: true,
+                                            referrerCategoryId: config('core.listing.buildBreadcrumbByReferrerCategory') ? shopware.navigation.id : null,
+                                        } %}
+                                    {% else %}
+                                        {% sw_include '@Storefront/storefront/component/product/card/box.html.twig' with {
+                                            layout: boxLayout,
+                                            displayMode: displayMode,
+                                            isEkastuPlp: true
+                                        } %}
+                                    {% endif %}
+                                {% endblock %}
+                            </div>
+                        {% endfor %}
+                    {% endblock %}
+                {% else %}
+                    {% block element_product_listing_col_empty %}
+                        <div class="cms-listing-col col-12">
+                            {% block element_product_listing_col_empty_alert %}
+                                <div class="plp-empty-state" role="status">
+                                    <div class="empty-icon-wrap">
+                                        {% sw_icon 'search' style { size: 'lg' } %}
+                                    </div>
+                                    <h3>{{ 'ekastu.plp.emptyTitle'|trans|sw_sanitize }}</h3>
+                                    <p>{{ 'ekastu.plp.emptyText'|trans|sw_sanitize }}</p>
+                                    <button type="button" class="btn btn-secondary filter-reset-all">
+                                        {{ 'ekastu.plp.resetFilters'|trans|sw_sanitize }}
+                                    </button>
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% if searchResult.total > searchResult.limit %}
+            {% block element_product_listing_pagination_nav_bottom %}
+                {% sw_include '@Storefront/storefront/component/pagination.html.twig' with {
+                    entities: searchResult,
+                    paginationLocation: 'bottom',
+                } %}
+            {% endblock %}
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{
+    "ekastu": {
+        "plp": {
+            "productsCount": "products",
+            "countIndicator": "%from%–%to% of %total% products",
+            "gridView": "Grid view",
+            "listView": "List view",
+            "skuLabel": "Art. No.",
+            "emptyTitle": "No products found",
+            "emptyText": "No matching products were found for your current filter criteria. Please adjust your filters.",
+            "resetFilters": "Reset filters",
+            "quantityLabel": "Quantity",
+            "addToCart": "Add to cart",
+            "compare": "Compare",
+            "compareAdded": "Compared",
+            "wishlist": "Wishlist",
+            "wishlisted": "Wishlisted",
+            "exclVat": "excl. VAT",
+            "inclVat": "incl. VAT",
+            "decreaseQuantity": "Decrease quantity",
+            "increaseQuantity": "Increase quantity",
+            "filtersButton": "Filters",
+            "categoriesFilterTitle": "Categories",
+            "shopBreadcrumb": "Shop",
+            "resetAllFilters": "Reset all filters",
+            "specialOffersTitle": "Special Offers",
+            "discountedOnlyLabel": "Discounted items only",
+            "activeFiltersLabel": "Active filters:",
+            "allPricesLabel": "All prices",
+            "underPriceLabel": "< %price%",
+            "overPriceLabel": "> %price%"
+        },
+        "pdp": {
+            "callUs": "Call",
+            "emailUs": "Email",
+            "compare": "Compare",
+            "compared": "Compared",
+            "addToWishlist": "Wishlist",
+            "removeFromWishlist": "Wishlisted",
+            "playVideo": "Play video",
+            "buyNow": "Buy now"
+        }
+    }
+}

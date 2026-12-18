@@ -1,0 +1,2 @@
+const e='{% block sw_cms_preview_ekastu_gallery_buybox_block %} <div class="sw-cms-preview-gallery-buybox"> <div class="sw-cms-preview-gallery-buybox__gallery"> <sw-cms-el-preview-image-gallery /> </div> <div class="sw-cms-preview-gallery-buybox__buybox"> <sw-cms-el-preview-buy-box /> <sw-cms-el-preview-ekastu-features /> </div> </div> {% endblock %}',s={template:e,compatConfig:Shopware.compatConfig};export{s as default};
+//# sourceMappingURL=index-CWlYjZLI.js.map

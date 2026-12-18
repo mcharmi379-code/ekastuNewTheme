@@ -1,0 +1,173 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
+
+{% block component_filter_panel_items %}
+    {# Reset All Filters Button #}
+    {% block ekastu_plp_filter_reset %}
+        <div class="plp-filter-reset-box is-empty" data-plp-reset-box="true">
+            <button type="button" class="btn-reset-filters" data-plp-reset-filters="true">
+                {% sw_icon 'arrow-360-left' style { size: 'xs' } %}
+                <span>{{ 'ekastu.plp.resetAllFilters'|trans|sw_sanitize }}</span>
+            </button>
+        </div>
+    {% endblock %}
+
+    {# Special Offers (Discounted items only) #}
+    {% block ekastu_plp_filter_offers %}
+        {% set discountedAgg = listing.aggregations.get('discounted') %}
+        {% set discountedCount = discountedAgg ? discountedAgg.count|default(0) : 0 %}
+        {% set filterBooleanOptions = {
+            name: 'discounted',
+            displayName: 'ekastu.plp.discountedOnlyLabel'|trans|sw_sanitize,
+            altText: 'ekastu.plp.discountedOnlyLabel'|trans|sw_sanitize,
+            altTextActive: 'ekastu.plp.discountedOnlyLabel'|trans|sw_sanitize
+        } %}
+
+        <div class="filter-widget filter-widget-offers">
+            <h2 class="filter-title h4">{{ 'ekastu.plp.specialOffersTitle'|trans|sw_sanitize }}</h2>
+            <div
+                class="filter-boolean filter-panel-item"
+                role="listitem"
+                data-filter-boolean="true"
+                data-filter-boolean-options="{{ filterBooleanOptions|json_encode }}"
+            >
+                <div class="form-check form-switch filter-switch-wrap">
+                    <input
+                        type="checkbox"
+                        class="form-check-input filter-boolean-input"
+                        id="filter-discounted-only"
+                        {% if listing.currentFilters.discounted %}checked{% endif %}
+                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+                    <label class="form-check-label filter-boolean-label" for="filter-discounted-only">
+                        {{ 'ekastu.plp.discountedOnlyLabel'|trans|sw_sanitize }}
+                        {% if discountedCount > 0 %}
+                            <span class="cat-count">{{ discountedCount }}</span>
+                        {% endif %}
+                    </label>
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+
+    {# 1. Categories Filter (First) #}
+    {% block ekastu_plp_filter_categories %}
+        {% set navigationTree = page.extensions.ekastuNavigationTree.tree|default(page.header.navigation.tree|default([])) %}
+        {% if navigationTree is not empty %}
+            {% set activeId = shopware.navigation.id|default('') %}
+            {% set activePath = shopware.navigation.pathIdList|default([]) %}
+
+            <div class="filter-widget filter-widget-categories" role="listitem">
+                <h2 class="filter-title h4">{{ 'ekastu.plp.categoriesFilterTitle'|trans|sw_sanitize }}</h2>
+                {% set categoryCountResults = page.extensions.ekastuCategoryCounts|default(null) %}
+
+                <ul class="plp-cat-list">
+                    {% for item in navigationTree %}
+                        {% set category = item.category %}
+                        {% if category and category.active and category.visible %}
+                            {% set categoryId = category.id %}
+                            {% set categoryName = category.translated.name %}
+                            {% set isCurrent = categoryId is same as(activeId) %}
+                            {% set isInPath = categoryId in activePath %}
+                            {% set categoryCount = categoryCountResults ? categoryCountResults.get(categoryId) : null %}
+
+                            <li class="plp-cat-item">
+                                {% if category.type == 'folder' %}
+                                    <span class="plp-cat-btn is-folder">
+                                        <span class="cat-name-wrap">{{ categoryName }}</span>
+                                        {% if categoryCount is not null %}<span class="cat-count">{{ categoryCount }}</span>{% endif %}
+                                    </span>
+                                {% else %}
+                                    <a
+                                        href="{{ category.seoUrl }}"
+                                        class="plp-cat-btn{% if isCurrent %} is-active{% elseif isInPath %} in-path{% endif %}"
+                                        {% if isCurrent %}aria-current="page"{% endif %}
+                                        {% if category.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
+                                    >
+                                        <span class="cat-name-wrap">{{ categoryName }}</span>
+                                        {% if categoryCount is not null %}<span class="cat-count">{{ categoryCount }}</span>{% endif %}
+                                    </a>
+                                {% endif %}
+
+                                {% if (isCurrent or isInPath) and item.children is not empty %}
+                                    <ul class="plp-cat-sublist">
+                                        {% for childItem in item.children %}
+                                            {% set child = childItem.category %}
+                                            {% if child and child.active and child.visible %}
+                                                {% set isChildCurrent = child.id is same as(activeId) %}
+                                                {% set childCount = categoryCountResults ? categoryCountResults.get(child.id) : null %}
+                                                <li class="plp-cat-subitem">
+                                                    {% if child.type == 'folder' %}
+                                                        <span class="plp-cat-btn is-sub is-folder">
+                                                            <span class="cat-name-wrap">{{ child.translated.name }}</span>
+                                                            {% if childCount is not null %}<span class="cat-count">{{ childCount }}</span>{% endif %}
+                                                        </span>
+                                                    {% else %}
+                                                        <a
+                                                            href="{{ child.seoUrl }}"
+                                                            class="plp-cat-btn is-sub{% if isChildCurrent %} is-active{% endif %}"
+                                                            {% if isChildCurrent %}aria-current="page"{% endif %}
+                                                            {% if child.shouldOpenInNewTab %}target="_blank" rel="noopener"{% endif %}
+                                                        >
+                                                            <span class="cat-name-wrap">{{ child.translated.name }}</span>
+                                                            {% if childCount is not null %}<span class="cat-count">{{ childCount }}</span>{% endif %}
+                                                        </a>
+                                                    {% endif %}
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# 2. Properties Filter (Second) #}
+    {% block ekastu_plp_filter_properties %}
+        {% set properties = listing.aggregations.get('properties') %}
+
+        {% if properties and properties.entities|length > 0 %}
+            <div class="filter-widget filter-widget-properties">
+                {% for property in properties.entities %}
+                    {% sw_include '@Storefront/storefront/component/listing/filter/filter-property-select.html.twig' with {
+                        elements: property.options,
+                        sidebar: sidebar,
+                        name: 'properties',
+                        displayName: property.translated.name,
+                        displayType: property.displayType,
+                        pluginSelector: 'filter-property-select',
+                        propertyName: property.translated.name,
+                        ariaLabel: 'listing.filterByAriaLabel'|trans({'%name%': property.translated.name})|sw_sanitize
+                    } %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# 3. Price Filter (Third) #}
+    {% block ekastu_plp_filter_price %}
+        {% set price = listing.aggregations.get('price') %}
+
+        {% if price is not null and price.min !== null and price.max !== null %}
+            <div class="filter-widget filter-widget-price">
+                <h2 class="filter-title h4">{{ 'listing.filterPriceDisplayName'|trans|sw_sanitize }}</h2>
+                {% sw_include '@Storefront/storefront/component/listing/filter/filter-range.html.twig' with {
+                    sidebar: sidebar,
+                    name: 'price',
+                    minKey: 'min-price',
+                    maxKey: 'max-price',
+                    lowerBound: 0,
+                    displayName: 'listing.filterPriceDisplayName'|trans|sw_sanitize,
+                    minInputValue: price.min,
+                    maxInputValue: price.max,
+                    ariaLabel: 'listing.filterByPriceAriaLabel'|trans|sw_sanitize
+                } %}
+            </div>
+        {% endif %}
+    {% endblock %}
+{% endblock %}
+
+{% block component_filter_panel_active_container %}{% endblock %}

@@ -1,0 +1,62 @@
+{% sw_extends '@Storefront/storefront/layout/header/search.html.twig' %}
+
+{% set searchWidgetOptions = { searchWidgetMinChars: shopware.minSearchLength } %}
+
+{% block layout_header_search %}
+    <div class="ekastu-search-wrap">
+        {% block layout_header_search_form %}
+            <form action="{{ path('frontend.search.page') }}"
+                  method="get"
+                  data-search-widget="true"
+                  data-search-widget-options="{{ searchWidgetOptions|json_encode }}"
+                  data-url="{{ path('frontend.search.suggest') }}?search="
+                  class="ekastu-search-form js-search-form">
+                {% block layout_header_search_input_group %}
+                    <div class="ekastu-search-bar" data-ekastu-search-bar="true">
+                        {% block layout_header_search_button %}
+                            <button type="submit"
+                                    class="ekastu-search-bar__submit"
+                                    aria-label="{{ ekastuLabels.searchPlaceholder }}"
+                                    data-ekastu-i18n-attr="aria-label:searchPlaceholder">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.3-4.3"/>
+                                </svg>
+                            </button>
+                        {% endblock %}
+
+                        {% block layout_header_search_input %}
+                            <input type="search"
+                                   id="header-main-search-input"
+                                   name="search"
+                                   class="ekastu-search-bar__input"
+                                   autocomplete="off"
+                                   autocapitalize="off"
+                                   placeholder="{{ ekastuLabels.searchPlaceholder }}"
+                                   aria-label="{{ ekastuLabels.searchPlaceholder }}"
+                                   data-ekastu-i18n-attr="placeholder:searchPlaceholder,aria-label:searchPlaceholder"
+                                   role="combobox"
+                                   aria-autocomplete="list"
+                                   aria-expanded="false"
+                                   value="{{ page.searchTerm }}">
+                        {% endblock %}
+
+                        {% block layout_header_close_button %}
+                            <button type="button"
+                                    class="ekastu-search-bar__clear js-search-close-btn"
+                                    data-ekastu-search-clear="true"
+                                    aria-label="{{ ekastuLabels.close }}"
+                                    data-ekastu-i18n-attr="aria-label:close"
+                                    hidden>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 6 6 18"/>
+                                    <path d="m6 6 12 12"/>
+                                </svg>
+                            </button>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </form>
+        {% endblock %}
+    </div>
+{% endblock %}

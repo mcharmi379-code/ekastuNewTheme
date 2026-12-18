@@ -1,0 +1,28 @@
+{% sw_extends '@Storefront/storefront/layout/header/actions/account-widget.html.twig' %}
+
+{% block layout_header_actions_account_widget %}
+    <div class="dropdown">
+        {% block layout_header_actions_account_widget_dropdown_button %}
+            <button class="ekastu-icon-btn"
+                    type="button"
+                    id="accountWidget"
+                    data-account-menu="true"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Login/Signup"
+                    title="Login/Signup">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </button>
+        {% endblock %}
+
+        {% block layout_header_actions_account_widget_dropdown_menu %}
+            <div class="dropdown-menu dropdown-menu-end account-menu-dropdown js-account-menu-dropdown"
+                 aria-labelledby="accountWidget">
+                {% sw_include '@Storefront/storefront/layout/header/account-menu.html.twig' %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
+
+{% block layout_header %}
+    {% block layout_header_navigation %}
+        <div class="ekastu-header__row">
+            {% block layout_header_logo %}
+                {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+            {% endblock %}
+
+            {% block layout_header_search %}
+                {% sw_include '@Storefront/storefront/layout/header/search.html.twig' with {
+                    ekastuLabels: ekastuLabels
+                } %}
+            {% endblock %}
+
+            {% block layout_header_actions %}
+                <div class="ekastu-header__actions">
+                    {% block layout_header_top_bar_language %}
+                        {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' with {
+                            ekastuLang: ekastuLang
+                        } %}
+                    {% endblock %}
+
+                    {% block layout_header_actions_account %}
+                        <div class="ekastu-header__account">
+                            {% sw_include '@Storefront/storefront/layout/header/actions/account-widget.html.twig' %}
+                        </div>
+                    {% endblock %}
+
+                    {% block layout_header_actions_wishlist %}
+                        <div class="ekastu-header__wishlist">
+                            {% if config('core.cart.wishlistEnabled') %}
+                                <a class="ekastu-icon-btn ekastu-icon-btn--wishlist"
+                                   href="{{ path('frontend.wishlist.page') }}"
+                                   title="{{ ekastuLabels.wishlist }}"
+                                   aria-label="{{ ekastuLabels.wishlist }}"
+                                   aria-labelledby="wishlist-basket-live-area"
+                                   data-ekastu-i18n-attr="title:wishlist,aria-label:wishlist">
+                                    {% sw_include '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
+                                </a>
+                            {% else %}
+                                <button type="button"
+                                        class="ekastu-icon-btn ekastu-icon-btn--wishlist"
+                                        title="{{ ekastuLabels.wishlist }}"
+                                        aria-label="{{ ekastuLabels.wishlist }}"
+                                        data-ekastu-i18n-attr="title:wishlist,aria-label:wishlist">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    </svg>
+                                </button>
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+
+                    {% set offcanvasCartOptions = {
+                        autoFocus: true
+                    } %}
+
+                    {% block layout_header_actions_cart %}
+                        <div class="ekastu-header__cart"
+                             data-off-canvas-cart="true"
+                             data-off-canvas-cart-options="{{ offcanvasCartOptions|json_encode }}">
+                            <a class="ekastu-icon-btn ekastu-icon-btn--cart"
+                               href="{{ path('frontend.checkout.cart.page') }}"
+                               data-cart-widget="true"
+                               title="{{ ekastuLabels.cart }}"
+                               aria-label="{{ ekastuLabels.cart }}"
+                               aria-labelledby="cart-widget-aria-label"
+                               aria-haspopup="dialog"
+                               data-ekastu-i18n-attr="title:cart,aria-label:cart">
+                                {% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
+                            </a>
+                        </div>
+                    {% endblock %}
+
+                    {% block layout_header_navigation_toggle %}
+                        <button type="button"
+                                class="ekastu-icon-btn ekastu-mobile-menu-toggle"
+                                data-ekastu-mobile-toggle="true"
+                                aria-controls="ekastu-mobile-menu"
+                                aria-expanded="false"
+                                aria-label="{{ ekastuLabels.menu }}"
+                                data-ekastu-i18n-attr="aria-label:menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="4" x2="20" y1="12" y2="12"/>
+                                <line x1="4" x2="20" y1="6" y2="6"/>
+                                <line x1="4" x2="20" y1="18" y2="18"/>
+                            </svg>
+                        </button>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% sw_extends '@FroshProductCompare/storefront/page/compare.html.twig' %}
+
+{# The plugin's own override of `frosh_product_compare_float_button` lives in an
+   included template and has no effect, so the floating button still covered the
+   table. Remove its container on this page. #}
+{% block frosh_product_compare_float_button_container %}{% endblock %}
+
+{% block frosh_product_compare_page_header %}
+    <div class="container">
+        <nav aria-label="breadcrumb" class="compare-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ path('frontend.home.page') }}" class="breadcrumb-link">
+                        {{ 'general.homeLink'|trans|sw_sanitize }}
+                    </a>
+                </li>
+                <li class="breadcrumb-placeholder" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ 'froshProductCompare.general.headline'|trans|sw_sanitize }}
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    {{ parent() }}
+{% endblock %}

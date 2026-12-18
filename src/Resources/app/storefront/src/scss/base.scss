@@ -3,6 +3,8 @@
 // (fallback defaults and mixins live in overrides.scss)
 // =====================================================================
 
+@import 'plp';
+@import 'header-footer';
 body {
     background-color: $sw-background-color;
     color: $sw-text-color;
@@ -1497,3 +1499,5 @@ h6, .h6 {
         transition: transform $ekastu-transition-duration ease;
     }
 }
+@import 'compare';
+@import 'pdp';

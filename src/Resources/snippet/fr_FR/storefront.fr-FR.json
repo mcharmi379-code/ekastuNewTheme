@@ -1,0 +1,44 @@
+{
+    "ekastu": {
+        "plp": {
+            "productsCount": "produits",
+            "countIndicator": "%from%–%to% sur %total% produits",
+            "gridView": "Vue en grille",
+            "listView": "Vue en liste",
+            "skuLabel": "Réf.",
+            "emptyTitle": "Aucun produit trouvé",
+            "emptyText": "Aucun article ne correspond à vos critères de filtrage actuels. Veuillez ajuster vos filtres.",
+            "resetFilters": "Réinitialiser les filtres",
+            "quantityLabel": "Quantité",
+            "addToCart": "Ajouter au panier",
+            "compare": "Comparer",
+            "compareAdded": "Comparé",
+            "wishlist": "Favoris",
+            "wishlisted": "Dans les favoris",
+            "exclVat": "HT",
+            "inclVat": "TTC",
+            "decreaseQuantity": "Diminuer la quantité",
+            "increaseQuantity": "Augmenter la quantité",
+            "filtersButton": "Filtres",
+            "categoriesFilterTitle": "Catégories",
+            "shopBreadcrumb": "Boutique",
+            "resetAllFilters": "Réinitialiser tous les filtres",
+            "specialOffersTitle": "Offres spéciales",
+            "discountedOnlyLabel": "Articles en promotion uniquement",
+            "activeFiltersLabel": "Filtres actifs :",
+            "allPricesLabel": "Tous les prix",
+            "underPriceLabel": "< %price%",
+            "overPriceLabel": "> %price%"
+        },
+        "pdp": {
+            "callUs": "Appeler",
+            "emailUs": "E-mail",
+            "compare": "Comparer",
+            "compared": "Comparé",
+            "addToWishlist": "Ajouter aux favoris",
+            "removeFromWishlist": "Dans les favoris",
+            "playVideo": "Lire la vidéo",
+            "buyNow": "Acheter maintenant"
+        }
+    }
+}

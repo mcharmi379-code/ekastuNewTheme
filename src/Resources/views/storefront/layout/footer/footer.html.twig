@@ -1,0 +1,195 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
+
+{% block layout_footer_inner_container %}
+    {% set localeCode = context.languageInfo.localeCode|default('de-DE') %}
+    {% set langPrefix = localeCode|split('-')|first|upper %}
+    {% set ekastuLang = langPrefix in ['DE', 'EN', 'FR', 'IT'] ? langPrefix : 'DE' %}
+
+    {% set ekastuFooterI18n = {
+        DE: {
+            footerTagline: 'Schutz für Menschen. Verantwortung für morgen.',
+            revokeContract: 'Vertrag widerrufen',
+            shopService: 'Shop-Service',
+            shopContact: 'Kontakt',
+            termsCancellation: 'AGB inkl. Widerrufsbelehrung',
+            company: 'Unternehmen & Recht',
+            aboutEkastu: 'Über EKASTU',
+            privacy: 'Datenschutzerklärung',
+            imprint: 'Impressum',
+            contact: 'Kontakt & Zertifikate',
+            hours: 'Mo–Do 08:00–17:00 Fr 08:00–14:00',
+            certifiedSince: 'Zertifizierte Qualität seit 1933',
+            rights: '© 2025 EKASTU Safety GmbH',
+            madeIn: '* Alle Preise exkl. gesetzl. MwSt. zzgl. Versandkosten und ggf. Liefergebühren, sofern nicht anders angegeben.'
+        },
+        EN: {
+            footerTagline: 'Protection for people. Responsibility for tomorrow.',
+            revokeContract: 'Revoke a contract',
+            shopService: 'Shop service',
+            shopContact: 'Contact',
+            termsCancellation: 'Terms and conditions including cancellation policy',
+            company: 'Company & legal',
+            aboutEkastu: 'About EKASTU',
+            privacy: 'Privacy policy',
+            imprint: 'Imprint',
+            contact: 'Contact & certifications',
+            hours: 'Mon–Thu 08:00–17:00 Fri 08:00–14:00',
+            certifiedSince: 'Certified quality since 1933',
+            rights: '© 2025 EKASTU Safety GmbH',
+            madeIn: '* All prices excl. VAT plus shipping costs and possible delivery charges, if not stated otherwise.'
+        },
+        FR: {
+            footerTagline: 'Protection des personnes. Responsabilité de demain.',
+            revokeContract: 'Révoquer un contrat',
+            shopService: 'Service boutique',
+            shopContact: 'Contact',
+            termsCancellation: 'Conditions générales incluant le droit de rétractation',
+            company: 'Entreprise & juridique',
+            aboutEkastu: 'À propos d\'EKASTU',
+            privacy: 'Politique de confidentialité',
+            imprint: 'Mentions légales',
+            contact: 'Contact & certifications',
+            hours: 'Lun–Jeu 08:00–17:00 Ven 08:00–14:00',
+            certifiedSince: 'Qualité certifiée depuis 1933',
+            rights: '© 2025 EKASTU Safety GmbH',
+            madeIn: '* Tous les prix hors TVA plus frais d\'expédition et éventuels frais de livraison, sauf indication contraire.'
+        },
+        IT: {
+            footerTagline: 'Protezione per le persone. Responsabilità per il domani.',
+            revokeContract: 'Revocare un contratto',
+            shopService: 'Servizio negozio',
+            shopContact: 'Contatto',
+            termsCancellation: 'Termini e condizioni inclusa la politica di recesso',
+            company: 'Azienda & legale',
+            aboutEkastu: 'Su EKASTU',
+            privacy: 'Informativa sulla privacy',
+            imprint: 'Impressum',
+            contact: 'Contatto & certificazioni',
+            hours: 'Lun–Gio 08:00–17:00 Ven 08:00–14:00',
+            certifiedSince: 'Qualità certificata dal 1933',
+            rights: '© 2025 EKASTU Safety GmbH',
+            madeIn: '* Tutti i prezzi IVA esclusa più spese di spedizione ed eventuali costi di consegna, se non diversamente indicato.'
+        }
+    } %}
+
+    {% set fLabels = attribute(ekastuFooterI18n, ekastuLang) %}
+
+    {% set configuredLogo = theme_config('sw-logo-desktop') %}
+    {% set hasCustomLogo = configuredLogo and ('demostore-logo' not in configuredLogo) %}
+    {% set logoSrc = hasCustomLogo ? configuredLogo|sw_encode_url : asset('assets/logo/ekastu-logo.jpg', 'theme') %}
+
+    {% set cmsPath = 'frontend.cms.page.full' %}
+    {% set contactPageId = config('core.basicInformation.contactPage') %}
+    {% set tosPageId = config('core.basicInformation.tosPage') %}
+    {% set privacyPageId = config('core.basicInformation.privacyPage') %}
+    {% set imprintPageId = config('core.basicInformation.imprintPage') %}
+    {% set revocationRequestPageId = config('core.basicInformation.revocationRequestPage') %}
+
+    {% set contactUrl = contactPageId ? path(cmsPath, { id: contactPageId }) : '#' %}
+    {% set tosUrl = tosPageId ? path(cmsPath, { id: tosPageId }) : '#' %}
+    {% set privacyUrl = privacyPageId ? path(cmsPath, { id: privacyPageId }) : '#' %}
+    {% set imprintUrl = imprintPageId ? path(cmsPath, { id: imprintPageId }) : '#' %}
+    {% set revocationUrl = revocationRequestPageId ? path(cmsPath, { id: revocationRequestPageId }) : '#' %}
+
+    {% for serviceMenuItem in footer.serviceMenu %}
+        {% if serviceMenuItem.seoUrl %}
+            {% if serviceMenuItem.cmsPageId == contactPageId %}{% set contactUrl = serviceMenuItem.seoUrl %}{% endif %}
+            {% if serviceMenuItem.cmsPageId == tosPageId %}{% set tosUrl = serviceMenuItem.seoUrl %}{% endif %}
+            {% if serviceMenuItem.cmsPageId == privacyPageId %}{% set privacyUrl = serviceMenuItem.seoUrl %}{% endif %}
+            {% if serviceMenuItem.cmsPageId == imprintPageId %}{% set imprintUrl = serviceMenuItem.seoUrl %}{% endif %}
+            {% if serviceMenuItem.cmsPageId == revocationRequestPageId %}{% set revocationUrl = serviceMenuItem.seoUrl %}{% endif %}
+        {% endif %}
+    {% endfor %}
+
+    <div class="ekastu-footer__container">
+        {% block layout_footer_navigation %}
+            <div class="ekastu-footer__grid">
+                {% block layout_footer_brand_column %}
+                    <div class="ekastu-footer__brand-col">
+                        <a class="ekastu-footer__brand" href="{{ path('frontend.home.page') }}" aria-label="EKASTU Safety">
+                            <img src="{{ logoSrc }}" alt="EKASTU Safety" class="ekastu-footer__logo">
+                        </a>
+
+                        <p class="ekastu-footer__tagline" data-ekastu-i18n="footerTagline">{{ fLabels.footerTagline }}</p>
+
+                        {% block layout_footer_navigation_revocation_button %}
+                            <a href="{{ revocationUrl }}" class="btn btn-revoke ekastu-footer__revoke" data-ekastu-i18n="revokeContract">{{ fLabels.revokeContract }}</a>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+
+                {% block layout_footer_navigation_columns %}
+                    <div class="ekastu-footer__col">
+                        <h4 class="ekastu-footer__heading" data-ekastu-i18n="shopService">{{ fLabels.shopService }}</h4>
+                        <a href="{{ contactUrl }}" class="ekastu-footer__link" data-ekastu-i18n="shopContact">{{ fLabels.shopContact }}</a>
+                        <a href="{{ tosUrl }}" class="ekastu-footer__link" data-ekastu-i18n="termsCancellation">{{ fLabels.termsCancellation }}</a>
+                    </div>
+
+                    <div class="ekastu-footer__col">
+                        <h4 class="ekastu-footer__heading" data-ekastu-i18n="company">{{ fLabels.company }}</h4>
+                        <a href="#about" class="ekastu-footer__link" data-ekastu-i18n="aboutEkastu">{{ fLabels.aboutEkastu }}</a>
+                        <a href="{{ privacyUrl }}" class="ekastu-footer__link" data-ekastu-i18n="privacy">{{ fLabels.privacy }}</a>
+                        <a href="{{ imprintUrl }}" class="ekastu-footer__link" data-ekastu-i18n="imprint">{{ fLabels.imprint }}</a>
+                    </div>
+                {% endblock %}
+
+                {% block layout_footer_navigation_hotline %}
+                    <div class="ekastu-footer__col ekastu-footer__contact-col">
+                        <h4 class="ekastu-footer__heading" data-ekastu-i18n="contact">{{ fLabels.contact }}</h4>
+                        <a href="tel:+49715980070" class="ekastu-footer__link ekastu-footer__contact-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <span>+49 (0) 7159 8007-0</span>
+                        </a>
+                        <a href="mailto:info@ekastu.de" class="ekastu-footer__link">info@ekastu.de</a>
+                        <span class="ekastu-footer__hours" data-ekastu-i18n="hours">{{ fLabels.hours }}</span>
+                        <div class="ekastu-footer__cert">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                            <span data-ekastu-i18n="certifiedSince">{{ fLabels.certifiedSince }}</span>
+                        </div>
+                    </div>
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        {% block layout_footer_bottom %}
+            <div class="ekastu-footer__bottom">
+                {% block layout_footer_copyright %}
+                    <span data-ekastu-i18n="rights">{{ fLabels.rights }}</span>
+                {% endblock %}
+
+                {% block layout_footer_vat %}
+                    <span data-ekastu-i18n="madeIn">{{ fLabels.madeIn }}</span>
+                {% endblock %}
+
+                {% block layout_footer_payment_shipping_logos %}
+                    <span class="ekastu-footer__pay-icons" aria-label="Payment methods: PayPal, Mastercard, VISA">
+                        <span class="ekastu-footer__pay-badge" title="PayPal">
+                            <svg width="16" height="18" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+                                <path d="M7.8 23.2H4.2a.7.7 0 0 1-.7-.8L6.4 3.8A1 1 0 0 1 7.4 3h6.8c3.4 0 5.6 1.7 5.1 5-.4 3.2-2.7 5.3-6.2 5.3H10l-1.4 9.1a.8.8 0 0 1-.8.8Z" fill="#003087"/>
+                                <path d="M19.8 8.3c-.5 3.4-2.9 5.5-6.6 5.5h-2.8l-1.3 8.4-.4 2.8a.6.6 0 0 0 .6.7h3.2a.8.8 0 0 0 .8-.7l.8-5.3.1-.5a.8.8 0 0 1 .8-.7h.5c3.2 0 5.7-1.3 6.4-5.1.3-1.6.1-2.9-.7-3.8a3.2 3.2 0 0 0-1.4-1.3Z" fill="#009CDE"/>
+                                <path d="M18.9 7.9a6 6 0 0 0-1.4-.2H11a.8.8 0 0 0-.8.7l-1 6.3-.1.4a.8.8 0 0 1 .8-.7h2.4c3.7 0 6.1-2.1 6.6-5.5 0-.4.1-.7 0-1Z" fill="#012169"/>
+                            </svg>
+                        </span>
+                        <span class="ekastu-footer__pay-badge" title="Mastercard">
+                            <svg width="26" height="16" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+                                <circle cx="13" cy="11" r="9" fill="#EB001B"/>
+                                <circle cx="23" cy="11" r="9" fill="#F79E1B"/>
+                                <path d="M18 3.6a9 9 0 0 1 0 14.8 9 9 0 0 1 0-14.8Z" fill="#FF5F00"/>
+                            </svg>
+                        </span>
+                        <span class="ekastu-footer__pay-badge" title="VISA">
+                            <svg width="30" height="10" viewBox="3 0 49 16" fill="none" aria-hidden="true">
+                                <path d="M21.4 1.2 18.8 14.8h3.1L24.5 1.2h-3.1Zm12.7 4.4c0-.6.5-1.2 1.8-1.4.6 0 2.3-.1 4.2.8l.8-3.4A11 11 0 0 0 37.2 1c-3.9 0-6.6 2-6.6 5 0 2.2 2 3.4 3.5 4.1 1.6.8 2.1 1.3 2.1 2 0 1-1.3 1.5-2.5 1.5-2 0-3.1-.3-4.8-1l-.8 3.6c1.1.5 3.1.9 5.2.9 4.2 0 6.9-2 6.9-5.2 0-4-5.7-4.2-5.7-6.3ZM47.8 1.2h-2.5c-.8 0-1.4.2-1.7 1l-5 12.6h3.4l.7-1.9h4.1l.4 1.9h3L47.8 1.2Zm-4 9 1.7-4.6 1 4.6h-2.7ZM16 1.2l-3.2 9.2-.3-1.7a9.7 9.7 0 0 0-4.6-5.3l2.9 11.4h3.5l5.2-13.6H16Z" fill="#1434CB"/>
+                                <path d="M9.8 1.2H4.6l-.1.3c4 1 6.7 3.4 7.8 6.4L11.2 2.2c-.2-.8-.8-1-1.4-1Z" fill="#1434CB"/>
+                            </svg>
+                        </span>
+                    </span>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

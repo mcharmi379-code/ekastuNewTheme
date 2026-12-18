@@ -1,0 +1,44 @@
+{
+    "ekastu": {
+        "plp": {
+            "productsCount": "Produkte",
+            "countIndicator": "%from%–%to% von %total% Produkten",
+            "gridView": "Rasteransicht",
+            "listView": "Listenansicht",
+            "skuLabel": "Art.-Nr.",
+            "emptyTitle": "Keine Produkte gefunden",
+            "emptyText": "Für Ihre aktuellen Filterkriterien liegen keine passenden Artikel vor. Bitte passen Sie Ihre Filter an.",
+            "resetFilters": "Filter zurücksetzen",
+            "quantityLabel": "Menge",
+            "addToCart": "In den Warenkorb",
+            "compare": "Vergleichen",
+            "compareAdded": "Verglichen",
+            "wishlist": "Merkzettel",
+            "wishlisted": "Auf dem Merkzettel",
+            "exclVat": "zzgl. MwSt.",
+            "inclVat": "inkl. MwSt.",
+            "decreaseQuantity": "Menge verringern",
+            "increaseQuantity": "Menge erhöhen",
+            "filtersButton": "Filter",
+            "categoriesFilterTitle": "Kategorien",
+            "shopBreadcrumb": "Shop",
+            "resetAllFilters": "Alle Filter zurücksetzen",
+            "specialOffersTitle": "Sonderangebote",
+            "discountedOnlyLabel": "Nur reduzierte Artikel",
+            "activeFiltersLabel": "Aktive Filter:",
+            "allPricesLabel": "Alle Preise",
+            "underPriceLabel": "< %price%",
+            "overPriceLabel": "> %price%"
+        },
+        "pdp": {
+            "callUs": "Anrufen",
+            "emailUs": "E-Mail",
+            "compare": "Vergleichen",
+            "compared": "Verglichen",
+            "addToWishlist": "Merkliste",
+            "removeFromWishlist": "Auf der Merkliste",
+            "playVideo": "Video abspielen",
+            "buyNow": "Jetzt kaufen"
+        }
+    }
+}

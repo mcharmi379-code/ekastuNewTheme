@@ -75,7 +75,7 @@ Shopware.Service('cmsService').registerCmsElement({
         },
         cardsPerRow: {
             source: 'static',
-            value: 5,
+            value: 2,
         },
         // Must stay EMPTY: Shopware core deep-merges saved slot configs onto the
         // defaultConfig when a page loads, and lodash merges arrays by index.

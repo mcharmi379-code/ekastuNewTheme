@@ -1,0 +1,90 @@
+{% sw_extends '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
+
+{% block layout_navbar %}
+    <nav class="ekastu-cat-nav"
+         data-ekastu-cat-nav="true"
+         aria-label="{{ 'header.navigationAriaLabel'|trans|striptags }}">
+        <div class="ekastu-cat-nav__container">
+            <div class="ekastu-cat-nav__inner">
+                {% for cat in ekastuCategories %}
+                    {% set catLabel = attribute(ekastuLabels, cat.key) %}
+                    <a href="{{ cat.href }}"
+                       class="ekastu-cat-nav__link"
+                       data-ekastu-cat-link="{{ cat.id }}"
+                       {% if cat.hasMega %}data-ekastu-mega-target="{{ cat.id }}" aria-expanded="false"{% endif %}>
+                        <span data-ekastu-i18n="{{ cat.key }}">{{ catLabel }}</span>
+                        {% if cat.hasMega %}
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+
+                <a href="#sale"
+                   class="ekastu-cat-nav__link ekastu-cat-nav__link--sale"
+                   data-ekastu-cat-link="sale">
+                    <strong data-ekastu-i18n="sale">{{ ekastuLabels.sale }}</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="ekastu-mega-menu" data-ekastu-mega-wrap="true" hidden>
+            <div class="ekastu-mega-menu__container">
+                <div class="ekastu-mega-menu__panel">
+                    {% for cat in ekastuCategories %}
+                        {% if cat.hasMega %}
+                            {% set catLabel = attribute(ekastuLabels, cat.key) %}
+                            {% set groups = attribute(ekastuMegaMenus, cat.id)|default([]) %}
+                            <div class="ekastu-mega-menu__section"
+                                 data-ekastu-mega-panel="{{ cat.id }}"
+                                 role="region"
+                                 aria-label="{{ catLabel }}"
+                                 hidden>
+                                <div class="ekastu-mega-menu__header">
+                                    <a href="{{ cat.href }}" class="ekastu-mega-menu__show-all">
+                                        <span data-ekastu-show-all-text="true">{{ ekastuLabels.showAllPrefix }}{{ catLabel }}{{ ekastuLabels.showAllSuffix }}</span>
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m9 18 6-6-6-6"/>
+                                        </svg>
+                                    </a>
+                                    <button type="button"
+                                            class="ekastu-mega-menu__close"
+                                            data-ekastu-mega-close="true"
+                                            aria-label="{{ ekastuLabels.close }}"
+                                            data-ekastu-i18n-attr="aria-label:close">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M18 6 6 18"/>
+                                            <path d="m6 6 12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="ekastu-mega-menu__grid">
+                                    {% for group in groups %}
+                                        <div class="ekastu-mega-menu__group" data-ekastu-mega-group="true">
+                                            <a href="{{ cat.href }}" class="ekastu-mega-menu__group-title" data-ekastu-mega-title="true">
+                                                {{ attribute(group.title, ekastuLang)|default(group.title.DE) }}
+                                            </a>
+                                            {% if group.items is not empty %}
+                                                <ul class="ekastu-mega-menu__items">
+                                                    {% for item in group.items %}
+                                                        <li>
+                                                            <a href="{{ cat.href }}" class="ekastu-mega-menu__sub-link" data-ekastu-mega-sub="true">
+                                                                {{ attribute(item, ekastuLang)|default(item.DE) }}
+                                                            </a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </nav>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{% set currentCmsPage = page.landingPage|default(null) ? page.landingPage.cmsPage : page.cmsPage|default(null) %}
+{% set isEkastuPlp = isEkastuPlp|default(false) or (currentCmsPage and (currentCmsPage.type == 'product_list' or currentCmsPage.getFirstElementOfType('product-listing'))) or activeRoute in ['frontend.cms.navigation.filter', 'frontend.cms.navigation.page'] %}
+
+{% block component_product_box_action_buy_info %}
+    {% if isEkastuPlp %}
+        <input type="hidden" name="lineItems[{{ id }}][id]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][referencedId]" value="{{ id }}">
+        <input type="hidden" name="lineItems[{{ id }}][type]" value="product">
+        <input type="hidden" name="lineItems[{{ id }}][stackable]" value="1">
+        <input type="hidden" name="lineItems[{{ id }}][removable]" value="1">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_action_buy_button %}
+    {% if isEkastuPlp %}
+        {% set minPurchase = product.minPurchase ?: 1 %}
+        {% set purchaseSteps = product.purchaseSteps ?: 1 %}
+        {% set maxPurchase = product.calculatedMaxPurchase|default(product.maxPurchase|default(null)) %}
+
+        <div class="catalog-buy-action">
+            <div class="card-qty-stepper" data-plp-qty-stepper="true">
+                <button type="button" class="card-qty-btn" data-qty-action="decrease" aria-label="{{ 'ekastu.plp.decreaseQuantity'|trans|striptags }}">
+                    {% sw_icon 'minus' style { size: 'xs' } %}
+                </button>
+                <input
+                    type="number"
+                    class="card-qty-input"
+                    name="lineItems[{{ id }}][quantity]"
+                    value="{{ minPurchase }}"
+                    min="{{ minPurchase }}"
+                    step="{{ purchaseSteps }}"
+                    {% if maxPurchase %}max="{{ maxPurchase }}"{% endif %}
+                    aria-label="{{ 'ekastu.plp.quantityLabel'|trans|striptags }}"
+                >
+                <button type="button" class="card-qty-btn" data-qty-action="increase" aria-label="{{ 'ekastu.plp.increaseQuantity'|trans|striptags }}">
+                    {% sw_icon 'plus' style { size: 'xs' } %}
+                </button>
+            </div>
+
+            <button class="btn btn-buy btn-add-cart-primary" type="submit">
+                {% block component_product_box_action_buy_button_label %}
+                    {% sw_icon 'cart' style { size: 'xs' } %}
+                    <span>{{ 'ekastu.plp.addToCart'|trans|sw_sanitize }}</span>
+                {% endblock %}
+            </button>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_action_add_to_compare_button %}
+    {% if not isEkastuPlp %}{{ parent() }}{% endif %}
+{% endblock %}
+
+{% block component_product_box_action_detail_add_to_compare_button %}
+    {% if not isEkastuPlp %}{{ parent() }}{% endif %}
+{% endblock %}

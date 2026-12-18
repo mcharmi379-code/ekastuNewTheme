@@ -1,0 +1,111 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-image-gallery.html.twig' %}
+
+{% block element_image_gallery_inner_item_video %}
+    {% set pdpGalleryHasVideo = false %}
+    {% for galleryMedia in mediaItems %}
+        {% if galleryMedia.getMediaType().getName() === 'VIDEO' %}
+            {% set pdpGalleryHasVideo = true %}
+        {% endif %}
+    {% endfor %}
+
+    {% set attributes = attributes|merge({ controls: true }) %}
+
+    {% if not feature('JSON_LD_DATA') and isProduct %}
+        {% set attributes = attributes|merge({ itemprop: 'video' }) %}
+    {% endif %}
+
+    {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+        media: image,
+        attributes: attributes
+    } %}
+
+    {% if pdpGalleryHasVideo %}
+        <button type="button"
+                class="pdp-gallery-video-play"
+                data-pdp-gallery-video-trigger
+                aria-label="{{ 'ekastu.pdp.playVideo'|trans|striptags }}"></button>
+    {% endif %}
+{% endblock %}
+
+{% block element_image_gallery_inner_item_image %}
+    {% set pdpGalleryHasVideo = false %}
+    {% for galleryMedia in mediaItems %}
+        {% if galleryMedia.getMediaType().getName() === 'VIDEO' %}
+            {% set pdpGalleryHasVideo = true %}
+        {% endif %}
+    {% endfor %}
+
+    {{ parent() }}
+
+    {% if pdpGalleryHasVideo %}
+        <button type="button"
+                class="pdp-gallery-video-play"
+                data-pdp-gallery-video-trigger
+                aria-label="{{ 'ekastu.pdp.playVideo'|trans|striptags }}"></button>
+    {% endif %}
+{% endblock %}
+
+{% block element_image_gallery_inner_single_video %}
+    {% set attributes = attributes|merge({ controls: true }) %}
+
+    {% if not feature('JSON_LD_DATA') and isProduct %}
+        {% set attributes = attributes|merge({ itemprop: 'video' }) %}
+    {% endif %}
+
+    {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+        media: mediaItems|first,
+        attributes: attributes
+    } %}
+
+    <button type="button"
+            class="pdp-gallery-video-play"
+            data-pdp-gallery-video-trigger
+            aria-label="{{ 'ekastu.pdp.playVideo'|trans|striptags }}"></button>
+{% endblock %}
+
+{% block element_image_gallery_inner %}
+    {{ parent() }}
+
+    {% set pdpGalleryVideoMedia = null %}
+    {% for galleryMedia in mediaItems %}
+        {% if pdpGalleryVideoMedia is null and galleryMedia.getMediaType().getName() === 'VIDEO' %}
+            {% set pdpGalleryVideoMedia = galleryMedia %}
+        {% endif %}
+    {% endfor %}
+
+    {% if pdpGalleryVideoMedia %}
+        <div class="modal fade pdp-gallery-video-modal"
+             data-pdp-gallery-video-modal
+             tabindex="-1"
+             aria-hidden="true"
+             aria-label="{{ 'ekastu.pdp.playVideo'|trans|striptags }}">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <button type="button"
+                            class="btn-close btn-close-white pdp-gallery-video-modal-close"
+                            data-bs-dismiss="modal"
+                            aria-label="{{ 'global.default.close'|trans|striptags }}"></button>
+                    <div class="modal-body">
+                        {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+                            media: pdpGalleryVideoMedia,
+                            attributes: {
+                                class: 'pdp-gallery-video-player',
+                                controls: true,
+                                autoplay: true,
+                                playsinline: true
+                            }
+                        } %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block element_image_gallery_inner_thumbnails_controls_left_prev_icon %}
+    {% sw_icon 'arrow-head-left' %}
+{% endblock %}
+
+{% block element_image_gallery_inner_thumbnails_controls_left_next_icon %}
+    {% sw_icon 'arrow-head-right' %}
+{% endblock %}
