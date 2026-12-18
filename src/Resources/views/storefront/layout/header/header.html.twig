@@ -8,17 +8,13 @@
             {% endblock %}
 
             {% block layout_header_search %}
-                {% sw_include '@Storefront/storefront/layout/header/search.html.twig' with {
-                    ekastuLabels: ekastuLabels
-                } %}
+                {% sw_include '@Storefront/storefront/layout/header/search.html.twig' %}
             {% endblock %}
 
             {% block layout_header_actions %}
                 <div class="ekastu-header__actions">
                     {% block layout_header_top_bar_language %}
-                        {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' with {
-                            ekastuLang: ekastuLang
-                        } %}
+                        {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
                     {% endblock %}
 
                     {% block layout_header_actions_account %}
@@ -32,22 +28,11 @@
                             {% if config('core.cart.wishlistEnabled') %}
                                 <a class="ekastu-icon-btn ekastu-icon-btn--wishlist"
                                    href="{{ path('frontend.wishlist.page') }}"
-                                   title="{{ ekastuLabels.wishlist }}"
-                                   aria-label="{{ ekastuLabels.wishlist }}"
-                                   aria-labelledby="wishlist-basket-live-area"
-                                   data-ekastu-i18n-attr="title:wishlist,aria-label:wishlist">
+                                   title="{{ 'ekastu.header.wishlist'|trans|striptags }}"
+                                   aria-label="{{ 'ekastu.header.wishlist'|trans|striptags }}"
+                                   aria-labelledby="wishlist-basket-live-area">
                                     {% sw_include '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
                                 </a>
-                            {% else %}
-                                <button type="button"
-                                        class="ekastu-icon-btn ekastu-icon-btn--wishlist"
-                                        title="{{ ekastuLabels.wishlist }}"
-                                        aria-label="{{ ekastuLabels.wishlist }}"
-                                        data-ekastu-i18n-attr="title:wishlist,aria-label:wishlist">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                                    </svg>
-                                </button>
                             {% endif %}
                         </div>
                     {% endblock %}
@@ -63,11 +48,10 @@
                             <a class="ekastu-icon-btn ekastu-icon-btn--cart"
                                href="{{ path('frontend.checkout.cart.page') }}"
                                data-cart-widget="true"
-                               title="{{ ekastuLabels.cart }}"
-                               aria-label="{{ ekastuLabels.cart }}"
+                               title="{{ 'ekastu.header.cart'|trans|striptags }}"
+                               aria-label="{{ 'ekastu.header.cart'|trans|striptags }}"
                                aria-labelledby="cart-widget-aria-label"
-                               aria-haspopup="dialog"
-                               data-ekastu-i18n-attr="title:cart,aria-label:cart">
+                               aria-haspopup="dialog">
                                 {% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
                             </a>
                         </div>
@@ -79,8 +63,7 @@
                                 data-ekastu-mobile-toggle="true"
                                 aria-controls="ekastu-mobile-menu"
                                 aria-expanded="false"
-                                aria-label="{{ ekastuLabels.menu }}"
-                                data-ekastu-i18n-attr="aria-label:menu">
+                                aria-label="{{ 'ekastu.header.menu'|trans|striptags }}">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="4" x2="20" y1="12" y2="12"/>
                                 <line x1="4" x2="20" y1="6" y2="6"/>

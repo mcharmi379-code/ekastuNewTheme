@@ -1,0 +1,339 @@
+// EKASTU storefront header and footer
+.ekastu-topbar {
+    background: #1a2920;
+    color: #fff;
+    font-size: 12px;
+
+    &__container,
+    &__inner {
+        width: min(1240px, calc(100% - 48px));
+        margin-inline: auto;
+    }
+
+    &__inner {
+        min-height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &__left {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__right { color: rgba(255, 255, 255, .76); }
+}
+
+.ekastu-header {
+    position: relative;
+    z-index: 20;
+    background: #fff;
+    color: #17211c;
+
+    &__main { border-bottom: 1px solid #e5e7eb; }
+
+    &__container,
+    &__row {
+        width: min(1240px, calc(100% - 48px));
+        margin-inline: auto;
+    }
+
+    &__row {
+        min-height: 92px;
+        display: grid;
+        grid-template-columns: 190px minmax(220px, 1fr) auto;
+        align-items: center;
+        gap: 36px;
+    }
+
+    &__brand { display: inline-flex; align-items: center; }
+
+    &__logo {
+        display: block;
+        width: 170px;
+        max-height: 66px;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    &__account,
+    &__wishlist,
+    &__cart { display: flex; align-items: center; }
+}
+
+.ekastu-search-wrap { min-width: 0; }
+
+.ekastu-search-form { margin: 0; }
+
+.ekastu-search-bar {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+
+    &:focus-within {
+        border-color: $sw-color-brand-primary;
+        box-shadow: 0 0 0 2px rgba(50, 160, 104, .14);
+    }
+
+    &__submit,
+    &__clear {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 46px;
+        width: 46px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #26332c;
+    }
+
+    &__submit { cursor: pointer; }
+
+    &__input {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        padding: 0 8px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+.ekastu-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #1a2920;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible { background: #f1f5f2; color: $sw-color-brand-primary; }
+
+    svg { display: block; }
+}
+
+.ekastu-badge {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: $sw-color-brand-primary;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+
+    &--wishlist:empty { display: none; }
+}
+
+.ekastu-lang-switcher { display: flex; align-items: center; gap: 3px; }
+.ekastu-lang-switcher__form { display: contents; }
+
+.ekastu-lang-switcher__btn {
+    min-width: 32px;
+    height: 30px;
+    padding: 0 5px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &.is-active { border-color: #d1d5db; color: #1a2920; }
+}
+
+.ekastu-cat-nav {
+    position: relative;
+    background: #1a2920;
+    color: #fff;
+
+    &__container,
+    &__inner {
+        width: min(1240px, calc(100% - 48px));
+        margin-inline: auto;
+    }
+
+    &__inner { display: flex; align-items: stretch; min-height: 48px; gap: 4px; }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 15px;
+        color: #fff;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color .15s ease;
+
+        &:hover,
+        &:focus-visible,
+        &[aria-expanded="true"] { background: #2a3d32; color: #fff; }
+
+        &--sale { color: #c7f2d8; }
+    }
+}
+
+.ekastu-mega-menu {
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 22px 0 28px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+    box-shadow: 0 14px 24px rgba(17, 24, 39, .12);
+
+    &[hidden] { display: none; }
+
+    &__container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+    &__section[hidden] { display: none; }
+    &__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    &__show-all { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; }
+    &__close { display: inline-flex; border: 0; background: transparent; cursor: pointer; }
+    &__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+    &__group-title { color: #1a2920; font-weight: 700; text-decoration: none; }
+    &__items { margin: 10px 0 0; padding: 0; list-style: none; }
+    &__items li + li { margin-top: 7px; }
+    &__sub-link { color: #59635d; font-size: 14px; text-decoration: none; }
+    &__sub-link:hover { color: $sw-color-brand-primary; }
+}
+
+.ekastu-mobile-menu,
+.ekastu-mobile-menu[hidden] { display: none; }
+
+.ekastu-footer {
+    padding: 64px 0 20px;
+    background: #17211c;
+    color: #fff;
+
+    &__container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.5fr) repeat(2, minmax(140px, 1fr)) minmax(210px, 1.2fr);
+        gap: 40px;
+        padding-bottom: 46px;
+    }
+
+    &__brand { display: inline-flex; align-items: center; padding: 8px; background: #fff; border-radius: 3px; }
+    &__logo { display: block; width: 160px; max-height: 64px; object-fit: contain; }
+    &__tagline { max-width: 270px; margin: 20px 0; color: #d1d8d3; }
+    &__revoke { display: inline-flex; padding: 10px 16px; border-radius: 4px; text-decoration: none; }
+    &__col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    &__heading { margin: 4px 0 8px; color: #fff; font-size: 15px; font-weight: 700; }
+    &__link { color: #d1d8d3; font-size: 14px; text-decoration: none; }
+    &__link:hover { color: #fff; text-decoration: underline; }
+    &__contact-link,
+    &__cert { display: inline-flex; align-items: center; gap: 8px; }
+    &__hours { color: #d1d8d3; font-size: 13px; }
+    &__cert { margin-top: 6px; color: #b9e7cb; font-size: 13px; }
+
+    &__bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, .18);
+        color: #c2cbc5;
+        font-size: 12px;
+    }
+
+    &__pay-icons { display: inline-flex; align-items: center; gap: 7px; }
+    &__pay-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 27px; padding: 4px; border-radius: 3px; background: #fff; }
+}
+
+@media (max-width: 1024px) {
+    .ekastu-header__row { grid-template-columns: 150px minmax(160px, 1fr) auto; gap: 18px; }
+    .ekastu-header__logo { width: 145px; }
+    .ekastu-lang-switcher { gap: 0; }
+    .ekastu-lang-switcher__btn { min-width: 28px; }
+    .ekastu-cat-nav__link { padding-inline: 10px; font-size: 13px; }
+    .ekastu-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+}
+
+@media (max-width: 767px) {
+    .ekastu-topbar__container,
+    .ekastu-topbar__inner,
+    .ekastu-header__container,
+    .ekastu-header__row,
+    .ekastu-cat-nav__container,
+    .ekastu-cat-nav__inner,
+    .ekastu-footer__container { width: calc(100% - 32px); }
+
+    .ekastu-topbar { font-size: 10px; }
+    .ekastu-topbar__inner { min-height: 30px; }
+    .ekastu-topbar__right { display: none; }
+    .ekastu-header__row { min-height: 72px; grid-template-columns: 1fr auto; gap: 8px 14px; padding-block: 10px; }
+    .ekastu-header__logo { width: 132px; max-height: 52px; }
+    .ekastu-header__actions { gap: 2px; }
+    .ekastu-header__account,
+    .ekastu-header__wishlist,
+    .ekastu-lang-switcher { display: none; }
+    .ekastu-icon-btn { width: 38px; height: 38px; }
+    .ekastu-search-wrap { grid-column: 1 / -1; grid-row: 2; }
+    .ekastu-search-bar { min-height: 40px; }
+    .ekastu-search-bar__submit,
+    .ekastu-search-bar__clear { flex-basis: 40px; width: 40px; height: 38px; }
+    .ekastu-search-bar__input { height: 38px; }
+    .ekastu-cat-nav { display: none; }
+    .ekastu-mobile-menu:not([hidden]) {
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        overflow-y: auto;
+        padding: 20px 24px;
+        background: #fff;
+    }
+    .ekastu-mobile-menu__header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
+    .ekastu-mobile-menu__close { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; background: transparent; }
+    .ekastu-mobile-menu__link { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e5e7eb; color: #1a2920; font-weight: 600; text-decoration: none; }
+    .ekastu-footer { padding-top: 44px; }
+    .ekastu-footer__grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; padding-bottom: 32px; }
+    .ekastu-footer__brand-col { grid-column: 1 / -1; }
+    .ekastu-footer__bottom { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .ekastu-header__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .ekastu-footer__grid { grid-template-columns: 1fr; }
+    .ekastu-footer__brand-col { grid-column: auto; }
+}

@@ -39,6 +39,18 @@
             "removeFromWishlist": "Wishlisted",
             "playVideo": "Play video",
             "buyNow": "Buy now"
+        },
+        "header": {
+            "freeDelivery": "Free delivery from € 75 within Germany",
+            "since1933": "Made for safer work since 1933",
+            "searchPlaceholder": "What are you looking for?",
+            "wishlist": "Wishlist",
+            "cart": "Cart",
+            "menu": "Menu",
+            "explore": "Explore EKASTU",
+            "close": "Close",
+            "showAll": "Show all %category%",
+            "languageLabel": "Language"
         }
     }
 }

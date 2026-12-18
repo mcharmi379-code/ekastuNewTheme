@@ -39,6 +39,18 @@
             "removeFromWishlist": "Auf der Merkliste",
             "playVideo": "Video abspielen",
             "buyNow": "Jetzt kaufen"
+        },
+        "header": {
+            "freeDelivery": "Lieferung ab 75 € innerhalb Deutschlands",
+            "since1933": "Seit 1933 für sicheres Arbeiten",
+            "searchPlaceholder": "Was suchen Sie?",
+            "wishlist": "Merkliste",
+            "cart": "Warenkorb",
+            "menu": "Menü",
+            "explore": "EKASTU entdecken",
+            "close": "Schließen",
+            "showAll": "Alle %category% anzeigen",
+            "languageLabel": "Sprache"
         }
     }
 }

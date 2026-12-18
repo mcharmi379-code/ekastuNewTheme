@@ -39,6 +39,18 @@
             "removeFromWishlist": "Nei preferiti",
             "playVideo": "Riproduci video",
             "buyNow": "Acquista ora"
+        },
+        "header": {
+            "freeDelivery": "Spedizione gratuita da € 75 in Germania",
+            "since1933": "Per un lavoro più sicuro dal 1933",
+            "searchPlaceholder": "Cosa stai cercando?",
+            "wishlist": "Lista dei desideri",
+            "cart": "Carrello",
+            "menu": "Menu",
+            "explore": "Scopri EKASTU",
+            "close": "Chiudi",
+            "showAll": "Mostra tutto: %category%",
+            "languageLabel": "Lingua"
         }
     }
 }

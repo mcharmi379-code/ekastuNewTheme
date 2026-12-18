@@ -39,6 +39,18 @@
             "removeFromWishlist": "Dans les favoris",
             "playVideo": "Lire la vidéo",
             "buyNow": "Acheter maintenant"
+        },
+        "header": {
+            "freeDelivery": "Livraison offerte dès 75 € en Allemagne",
+            "since1933": "Au service de la sécurité depuis 1933",
+            "searchPlaceholder": "Que recherchez-vous ?",
+            "wishlist": "Liste de souhaits",
+            "cart": "Panier",
+            "menu": "Menu",
+            "explore": "Découvrir EKASTU",
+            "close": "Fermer",
+            "showAll": "Tout afficher : %category%",
+            "languageLabel": "Langue"
         }
     }
 }
