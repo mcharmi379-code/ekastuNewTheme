@@ -1,0 +1,2 @@
+const e='{% block sw_cms_el_preview_ekastu_newsletter %} <div class="sw-cms-el-preview-ekastu-newsletter"> <span class="sw-cms-el-preview-ekastu-newsletter__title">Newsletter abonnieren</span> <span class="sw-cms-el-preview-ekastu-newsletter__input"></span> <span class="sw-cms-el-preview-ekastu-newsletter__btn"></span> </div> {% endblock %}',s={template:e,compatConfig:Shopware.compatConfig};export{s as default};
+//# sourceMappingURL=index-DLZkUDso.js.map

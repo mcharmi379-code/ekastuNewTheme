@@ -1,0 +1,11 @@
+{% block sw_cms_block_ekastu_gallery_buybox_block %}
+    <div class="sw-cms-block-ekastu-gallery-buybox-block" :class="currentDeviceViewClass">
+        <div class="sw-cms-block-ekastu-gallery-buybox-block__gallery">
+            <slot name="left"></slot>
+        </div>
+        <div class="sw-cms-block-ekastu-gallery-buybox-block__purchase">
+            <slot name="right"></slot>
+            <slot name="highlights"></slot>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% sw_extends '@Storefront/storefront/page/content/product-detail.html.twig' %}
+
+{% block page_content %}
+    {{ parent() }}
+
+    {% set stickyProduct = page.product %}
+    {% set digitalProductType = constant('Shopware\\Core\\Content\\Product\\ProductDefinition::TYPE_DIGITAL') %}
+    {% set stickyShowQuantity = stickyProduct.type is not defined or stickyProduct.type != digitalProductType or (stickyProduct.type == digitalProductType and stickyProduct.maxPurchase !== 1) %}
+
+    {% if stickyProduct.active and stickyProduct.available and stickyProduct.childCount <= 0 and stickyProduct.calculatedMaxPurchase > 0 %}
+        <aside class="pdp-sticky-cart"
+               data-pdp-sticky-cart
+               aria-hidden="true">
+            <div class="pdp-sticky-cart-product">
+                <strong class="pdp-sticky-cart-name" data-pdp-sticky-name>{{ stickyProduct.translated.name }}</strong>
+            </div>
+
+            <div class="pdp-sticky-cart-meta">
+                {% if stickyProduct.productNumber %}
+                    <span class="pdp-sticky-cart-sku-label">{{ 'detail.productNumberLabel'|trans|sw_sanitize }}
+                    <strong class="pdp-sticky-cart-sku" data-pdp-sticky-sku>{{ stickyProduct.productNumber }}</strong></span>
+                {% endif %}
+                <div class="pdp-sticky-cart-price-group">
+                    <strong class="pdp-sticky-cart-price" data-pdp-sticky-price></strong>
+                    <span class="pdp-sticky-cart-tax">({{ 'ekastu.plp.exclVat'|trans|sw_sanitize }})</span>
+                </div>
+            </div>
+
+            {% if stickyShowQuantity %}
+                <div class="pdp-sticky-cart-quantity" data-pdp-sticky-quantity-group>
+                    <span class="pdp-sticky-cart-quantity-label">{{ 'component.product.quantitySelect.label'|trans|sw_sanitize }}
+                    <strong class="pdp-sticky-cart-sku" data-pdp-sticky-sku>{{ "*" }}</strong> </span>
+                    <div class="pdp-sticky-cart-quantity-control">
+                        <button type="button"
+                                data-pdp-sticky-quantity-down
+                                aria-label="{{ 'component.product.quantitySelect.decrease'|trans|striptags }}">−</button>
+                        <output data-pdp-sticky-quantity-value>1</output>
+                        <button type="button"
+                                data-pdp-sticky-quantity-up
+                                aria-label="{{ 'component.product.quantitySelect.increase'|trans|striptags }}">+</button>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="pdp-sticky-cart-actions">
+                <button type="button"
+                        class="btn pdp-sticky-cart-submit"
+                        data-pdp-sticky-submit>
+                    {{ 'detail.addProduct'|trans|sw_sanitize }}
+                </button>
+                <button type="button"
+                        class="btn pdp-sticky-cart-buy-now"
+                        data-pdp-sticky-buy-now>
+                    {{ 'ekastu.pdp.buyNow'|trans|sw_sanitize }}
+                </button>
+            </div>
+        </aside>
+    {% endif %}
+{% endblock %}

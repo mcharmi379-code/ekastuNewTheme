@@ -1,0 +1,31 @@
+{% block block_ekastu_gallery_buybox_block %}
+    {% set galleryElement = block.slots.getSlot('left') %}
+    {% set galleryConfig = galleryElement.fieldConfig.elements %}
+    {% set buyBoxElement = block.slots.getSlot('right') %}
+    {% set highlightsElement = block.slots.getSlot('highlights') %}
+
+    <div class="cms-block-ekastu-gallery-buybox row" data-cms-block-id="{{ block.id }}">
+        <div class="col-lg-7 product-detail-media" data-cms-element-id="{{ galleryElement.id }}">
+            {% sw_include '@Storefront/storefront/element/cms-element-' ~ galleryElement.type ~ '.html.twig' ignore missing with {
+                element: galleryElement,
+                isProduct: galleryConfig.sliderItems.value == 'product.media' and galleryConfig.sliderItems.source == 'mapped',
+                startIndexThumbnails: 1,
+                startIndexSlider: 1
+            } %}
+        </div>
+
+        <div class="col-lg-5 product-detail-buy" data-cms-element-id="{{ buyBoxElement.id }}">
+            {% sw_include '@Storefront/storefront/element/cms-element-' ~ buyBoxElement.type ~ '.html.twig' ignore missing with {
+                element: buyBoxElement
+            } %}
+
+            {% if highlightsElement %}
+                <div class="cms-block-ekastu-product-highlights-block" data-cms-element-id="{{ highlightsElement.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ highlightsElement.type ~ '.html.twig' ignore missing with {
+                        element: highlightsElement
+                    } %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -5,24 +5,20 @@
  */
 export const DEFAULT_CARDS = [
     {
-        title: 'Geprüfte Qualitätsfertigung',
-        text: 'Strenge Qualitätskontrollen in jeder Produktionsphase garantieren Ihre Sicherheit ohne Kompromisse.',
+        title: '90+',
+        text: 'of expertise',
     },
     {
-        title: 'Innovative Produkte',
-        text: 'Modernste Technologien und Materialien für den bestmöglichen Schutz.',
+        title: 'DIN EN',
+        text: 'EN 149 / EN 166',
     },
     {
-        title: 'Für Profis gemacht',
-        text: 'Entwickelt für alle, die im täglichen Einsatz nur das Beste erwarten.',
+        title: 'ISO 18889',
+        text: 'Hand protection',
     },
     {
-        title: 'Schneller, freundlicher Kundenservice',
-        text: 'Unser engagiertes Team hilft Ihnen jederzeit bei Fragen oder Anliegen.',
-    },
-    {
-        title: 'Heute bestellt, morgen geliefert',
-        text: 'Blitzschnelle Lieferung Ihrer Sicherheitsausrüstung – genau dann, wenn Sie sie brauchen.',
+        title: 'BVL',
+        text: 'Directive compliant',
     },
 ];
 
